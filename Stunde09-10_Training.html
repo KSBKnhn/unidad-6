@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training Klausur · Unidad 6</title>
+<style>
+:root{
+  --bg:#F5F5F7;--card:#fff;--txt:#1D1D1F;--sub:#6E6E73;--line:#E5E5EA;
+  --k1:#0A84FF;--k1t:#0060C7;--k21:#30D158;--k21t:#1F8A3B;--k24:#FF375F;--k24t:#C8183D;--k3:#5E5CE6;--k3t:#3D3BB8;--mint:#00C7BE;--mintt:#007D77;
+  --ok:#1F8A3B;--okbg:#E8F8EC;--bad:#C8183D;--badbg:#FDECEF;--tipbg:#FFF8D6;--tip:#5A4700;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Pro Text","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+header{position:sticky;top:0;z-index:10;background:rgba(245,245,247,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
+.hbar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.hbar .back{border:0;background:#E8E8ED;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;color:var(--txt);min-height:40px;font-family:inherit}
+.hbar .title{font-weight:700;font-size:16px}
+.hbar .score{margin-left:auto;background:#1D1D1F;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+h1{font-size:32px;line-height:1.1;margin:22px 0 8px;letter-spacing:-.02em}
+h2{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+p{font-size:16px;line-height:1.5;margin:8px 0}
+.sub{color:var(--sub)}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 2px 14px rgba(0,0,0,.06);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.station{background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);cursor:pointer;border:2px solid transparent;text-align:left;font-family:inherit;color:var(--txt);display:flex;flex-direction:column;gap:6px;min-height:150px}
+.station:hover{border-color:#D1D1D6}
+.station .num{width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.station .name{font-weight:700;font-size:17px}
+.station .meta{font-size:13px;color:var(--sub)}
+.station .state{margin-top:auto;font-size:13px;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--k1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:12px}
+.btn.full{width:100%}
+.btn.sec{background:#E8E8ED;color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:default}
+.opt{display:block;width:100%;min-height:50px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:16px;text-align:left;padding:12px 14px;margin-top:8px;cursor:pointer;color:var(--txt);font-family:inherit;line-height:1.35}
+.opt.sel{border-color:var(--k1);background:#EEF5FF}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg button{min-width:52px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;padding:0 14px;font-family:inherit;color:var(--txt)}
+.seg button.sel{border-color:var(--k1);background:#EEF5FF}
+.seg button.right{border-color:var(--ok);background:var(--okbg)}
+.seg button.wrong{border-color:var(--bad);background:var(--badbg)}
+input[type=text],textarea{width:100%;font-size:17px;font-family:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--txt);margin-top:8px}
+textarea{resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--k1)}
+input.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:14px;padding:11px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.fb.ok{background:var(--okbg);color:#14532D}
+.fb.bad{background:var(--badbg);color:#7A0E24}
+.fb.tip{background:var(--tipbg);color:var(--tip)}
+.text p{font-size:17px;line-height:1.65}
+.pn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1D1D1F;color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:6px;vertical-align:2px}
+.vocab{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:10px;line-height:1.6}
+details.textbox{background:#fff;border-radius:16px;padding:12px 16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+details.textbox summary{font-weight:700;cursor:pointer;font-size:15px}
+.item{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.item:first-of-type{border-top:0;margin-top:4px;padding-top:4px}
+.q{font-size:17px;font-weight:600;line-height:1.45}
+.hint{font-size:14px;color:var(--sub)}
+.verbbox{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.verbbox span{border:1.5px solid #C7C7CC;border-radius:999px;padding:5px 12px;font-size:15px;font-weight:600;background:#fff}
+.verbbox span.used{opacity:.35;text-decoration:line-through}
+.letter{font-size:17px;line-height:2.4}
+.letter input{width:150px;display:inline-block;margin:0 2px;padding:6px 10px;font-size:16px;border-radius:10px}
+.gn{font-size:12px;font-weight:800;color:var(--sub);margin-right:2px}
+.prog{height:8px;background:#E3E3E8;border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--k1),var(--k3));width:0;transition:width .4s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-child{border-top:0}
+.amp{font-weight:700}
+.amp.g{color:var(--ok)}.amp.y{color:#B08A00}.amp.r{color:var(--bad)}
+.big{font-size:64px;font-weight:800;line-height:1;margin:6px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.4;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check .ic{flex:none;width:24px;text-align:center}
+details.merk{border-radius:14px;background:#F2F2F7;padding:10px 14px;margin-top:10px}
+details.merk summary{font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{padding:6px 8px;font-size:14px;text-align:left;border-bottom:1px solid var(--line)}
+.wc{font-size:13px;color:var(--sub);text-align:right;margin-top:4px}
+.shot{background:var(--tipbg);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:15px;color:var(--tip)}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hbar"><button class="back" id="back" hidden>‹ Übersicht</button><span class="title" id="htitle">Training · Unidad 6</span><span class="score" id="hscore">0 / 54</span></div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Speicher (try/catch) ---------- */
+var KEY = 'u6_training_std0910_v1';
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var S = load();
+
+/* ---------- Hilfen ---------- */
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¡!¿?.,;:«»"“”„'’()\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function has(n, re){ return re.test(n); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmt(x){ return (Math.round(x * 2) / 2).toString().replace('.', ','); }
+var app = document.getElementById('app');
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Stationen ---------- */
+var ST = [
+  { id:'lesen', n:1, name:'Lesen', meta:'Text verstehen · richtig/falsch · Kurzantworten', min:'25 Min.', color:'#0A84FF', max:18, klausur:'Teil A' },
+  { id:'verben', n:2, name:'Verben wählen', meta:'Lückentext mit Verbkasten', min:'15 Min.', color:'#30D158', max:10, klausur:'Teil B1' },
+  { id:'fragen', n:3, name:'Fragen beantworten', meta:'Personenwechsel in ganzen Sätzen', min:'12 Min.', color:'#FF375F', max:10, klausur:'Teil B2' },
+  { id:'zeit', n:4, name:'en · hace · desde', meta:'Zeitangaben', min:'8 Min.', color:'#5E5CE6', max:6, klausur:'Teil B3' },
+  { id:'schreiben', n:5, name:'Schreiben', meta:'E-Mail mit Formcheck und Musterlösung', min:'25 Min.', color:'#00C7BE', max:10, klausur:'Teil C' }
+];
+var MAX = ST.reduce(function(a, s){ return a + s.max; }, 0);
+function pts(id){ return (S[id] && S[id].pts) || 0; }
+function done(id){ return !!(S[id] && S[id].done); }
+function total(){ return ST.reduce(function(a, s){ return a + pts(s.id); }, 0); }
+function head(title, showBack){
+  $('htitle').textContent = title;
+  $('back').hidden = !showBack;
+  $('hscore').textContent = fmt(total()) + ' / ' + MAX;
+  window.scrollTo(0, 0);
+}
+$('back').onclick = home;
+
+/* ---------- Merkkarten ---------- */
+var MERK = {
+  lesen: '<b>So löst du Leseaufgaben:</b><br>1. Erst den ganzen Text lesen und fragen: Worum geht es? (Global)<br>2. Bei richtig/falsch die <b>Stelle im Text</b> suchen. Achtung: Falsche Aussagen benutzen oft <b>Wörter aus dem Text</b>, sagen aber etwas anderes.<br>3. Korrektur: Schreib kurz, was <b>wirklich</b> im Text steht – Zahl, Ort oder Person.',
+  verben: '<b>Indefinido – Endungen</b><table><tr><th></th><th>-ar</th><th>-er/-ir</th></tr><tr><td>yo</td><td>-é</td><td>-í</td></tr><tr><td>tú</td><td>-aste</td><td>-iste</td></tr><tr><td>él/ella</td><td>-ó</td><td>-ió</td></tr><tr><td>nosotros</td><td>-amos</td><td>-imos</td></tr><tr><td>vosotros</td><td>-asteis</td><td>-isteis</td></tr><tr><td>ellos</td><td>-aron</td><td>-ieron</td></tr></table><p><b>Unregelmäßig</b> (Endungen -e, -iste, -o, -imos, -isteis, -ieron, <b>ohne Akzent</b>): tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, hacer → hic- (él: hizo). ser/ir: fui, fuiste, fue, fuimos, fuisteis, fueron. ver: vi, vio, vimos.</p><p><b>Reflexiv:</b> Pronomen bleibt: me quedé, se puso. <b>Schreibung yo:</b> llegué, empecé, jugué.</p>',
+  fragen: '<b>Personenwechsel:</b> Die Frage spricht dich an – du antwortest über dich.<br>tú → <b>yo</b> (¿Hablaste? → Hablé) · vosotros → <b>nosotros</b> (¿Volvisteis? → Volvimos) · él/ellos bleiben (¿Compraron? → Compraron).<br>Antworte immer mit einem <b>ganzen Satz</b> und übernimm die Info aus der Klammer.',
+  zeit: '<b>Zeitangaben</b><br><b>en</b> + Jahr = im Jahr (en 1998)<br><b>hace</b> + Zeitraum = vor (hace dos años)<br><b>desde</b> + Zeitpunkt = seit (desde 2021)<br><b>desde hace</b> + Zeitraum = seit (desde hace dos años)<br><b>hasta</b> = bis (hasta las ocho)',
+  schreiben: '<b>So schreibst du eine gute E-Mail:</b><br>Anrede (Hola, …:) – Leitpunkte der Reihe nach – Verben im <b>Indefinido</b> – Verbindungswörter (primero, después, por la tarde, pero, por eso, al final) – Frage am Ende – Gruß (Un abrazo, …).'
+};
+
+/* ================= ÜBERSICHT ================= */
+function home(){
+  head('Training · Unidad 6', false);
+  var allDone = ST.every(function(s){ return done(s.id); });
+  var html = '<h1>Fit für die Klausur 💪</h1><p class="sub">Doppelstunde 5 · Unidad 6 · Arbeite die fünf Stationen der Reihe nach durch. Jede Station trainiert einen Teil der Klausur. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>' +
+    '<div class="prog"><i style="width:' + (ST.filter(function(s){return done(s.id);}).length / ST.length * 100) + '%"></i></div><div class="grid">';
+  ST.forEach(function(s){
+    var st = done(s.id) ? '✅ ' + fmt(pts(s.id)) + ' / ' + s.max + ' Punkte' : (S[s.id] ? '⏳ angefangen' : '○ offen');
+    html += '<button class="station" data-id="' + s.id + '"><span class="num" style="background:' + s.color + '">' + s.n + '</span><span class="name">' + s.name + '</span><span class="meta">' + s.meta + '<br>' + s.klausur + ' · ca. ' + s.min + '</span><span class="state">' + st + '</span></button>';
+  });
+  html += '</div><div class="card"><h3>So funktioniert’s</h3><p>• Jede Antwort wird sofort geprüft. Bei Fehlern siehst du die richtige Lösung und die Regel dazu.<br>• Akzente, Großschreibung und ¿¡ werden beim Tippen toleriert – in der Klausur zählen sie aber!<br>• Am Ende bekommst du eine Auswertung: Was kannst du schon, was musst du noch üben?</p>' +
+    '<button class="btn ' + (allDone ? '' : 'sec') + ' full" id="toEnd">' + (allDone ? '🎯 Zur Auswertung' : 'Auswertung (nach allen Stationen)') + '</button>' +
+    '<button class="btn sec full" id="reset">↺ Alles zurücksetzen</button></div>';
+  app.innerHTML = html;
+  Array.prototype.forEach.call(app.querySelectorAll('.station'), function(b){ b.onclick = function(){ open(b.getAttribute('data-id')); }; });
+  $('toEnd').onclick = function(){ if (allDone || confirmPartial()) result(); };
+  $('reset').onclick = function(){ if (window.confirm('Wirklich alles zurücksetzen?')) { S = {}; save(); home(); } };
+}
+function confirmPartial(){ return window.confirm('Noch nicht alle Stationen fertig. Trotzdem zur Auswertung?'); }
+function open(id){ ({lesen:lesen, verben:verben, fragen:fragen, zeit:zeit, schreiben:schreiben})[id](); }
+function finish(id, p, extra){
+  S[id] = Object.assign(S[id] || {}, { pts: p, done: true }, extra || {});
+  save(); $('hscore').textContent = fmt(total()) + ' / ' + MAX;
+}
+function stationEnd(id, box){
+  var s = ST.filter(function(x){ return x.id === id; })[0];
+  var p = pts(id), q = p / s.max;
+  var c = q >= .8 ? 'g' : q >= .5 ? 'y' : 'r';
+  var txt = q >= .8 ? 'Stark! Das sitzt.' : q >= .5 ? 'Gut – schau dir die Merkkarte noch einmal an.' : 'Hier musst du noch üben. Lies die Merkkarte und mach die Station noch einmal.';
+  var d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = '<h2>Station ' + s.n + ' geschafft</h2><p class="amp ' + c + '">' + fmt(p) + ' / ' + s.max + ' Punkte · ' + txt + '</p><details class="merk"' + (q < .8 ? ' open' : '') + '><summary>📌 Merkkarte</summary><div>' + MERK[id] + '</div></details>' +
+    '<button class="btn full" id="next">Weiter zur Übersicht</button><button class="btn sec full" id="again">↺ Station wiederholen</button>';
+  box.appendChild(d);
+  $('next').onclick = home;
+  $('again').onclick = function(){ delete S[id]; save(); open(id); };
+  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ================= STATION 1 · LESEN ================= */
+var TEXT = '<h2 style="margin-bottom:4px">Rosa Huamán: de Lima a Madrid</h2>' +
+  '<p><span class="pn">1</span>Rosa Huamán tiene 34 años y es de Lima. Hace diez años se fue a vivir a Madrid con su hermano Luis. Al principio<sup>1</sup> no fue fácil: no tuvo trabajo y vivió con otras tres personas en un piso muy pequeño.</p>' +
+  '<p><span class="pn">2</span>Después de unos meses, Rosa encontró trabajo en un restaurante en el centro de Madrid. Allí trabajó en la cocina<sup>2</sup> y aprendió mucho sobre los platos españoles. Pero siempre tuvo una gran idea: un restaurante con platos típicos de Perú.</p>' +
+  '<p><span class="pn">3</span>En 2020 Rosa abrió<sup>3</sup> su restaurante «Sabores del Pacífico». Los primeros meses fueron muy difíciles, porque no llegaron muchos clientes<sup>4</sup>. Rosa y Luis trabajaron mucho, también los fines de semana.</p>' +
+  '<p><span class="pn">4</span>Un día, una periodista<sup>5</sup> de una revista comió en el restaurante. Le encantaron los platos y escribió un artículo<sup>6</sup> muy positivo. Después, muchas personas fueron a probar los platos de Rosa. Hoy trabajan doce personas en el restaurante y siempre tiene muchos clientes.</p>' +
+  '<p><span class="pn">5</span>Rosa está muy contenta. Muchas veces habla por teléfono con su familia en Lima. Ahora Rosa quiere abrir un restaurante en Lima también.</p>' +
+  '<div class="vocab"><b>1</b> al principio am Anfang · <b>2</b> la cocina die Küche · <b>3</b> abrir eröffnen · <b>4</b> el/la cliente/-a der/die Kunde/Kundin · <b>5</b> el/la periodista der/die Journalist/in · <b>6</b> el artículo der Artikel</div>';
+
+var RF = [
+  { s:'Rosa se fue a Madrid con su hermano.', c:true, p:1 },
+  { s:'Al principio Rosa vivió sola en un piso grande.', c:false, opts:['Vivió con otras tres personas en un piso pequeño.','Vivió con su hermano en un hotel.','Vivió sola en el centro de Madrid.'], p:1 },
+  { s:'En su primer trabajo Rosa aprendió sobre los platos españoles.', c:true, p:2 },
+  { s:'Rosa abrió su restaurante en 2018.', c:false, opts:['Lo abrió en 2020.','Lo abrió hace diez años.','Lo abrió en Lima.'], p:3 },
+  { s:'Al principio muchos clientes visitaron el restaurante.', c:false, opts:['Al principio no llegaron muchos clientes.','Al principio Rosa no tuvo trabajo.','Al principio el restaurante estuvo cerrado.'], p:3 },
+  { s:'Una periodista ayudó a Rosa con un artículo.', c:true, p:4 }
+];
+
+function lesen(){
+  head('Station 1 · Lesen', true);
+  var st = { pts: 0 };
+  var html = '<h1>Station 1 · Lesen</h1><p class="sub">Wie Teil A der Klausur. Lies zuerst den ganzen Text in Ruhe (ca. 5 Min.).</p>' +
+    '<div class="card text">' + TEXT + '</div><button class="btn full" id="go1">Ich habe den Text gelesen ›</button><div id="tasks"></div>';
+  app.innerHTML = html;
+  $('go1').onclick = function(){
+    $('go1').remove();
+    var t = $('tasks');
+    t.innerHTML = '<details class="textbox"><summary>📄 Text noch einmal anzeigen</summary><div class="text">' + TEXT + '</div></details>' +
+      '<div class="card" id="a1"><span class="tag" style="background:#0A84FF">A1 · Global · 2 P.</span><p class="q">¿De qué habla el texto? Elige <u>una</u> respuesta.</p></div>' +
+      '<div class="card" id="a2"><span class="tag" style="background:#0A84FF">A2 · richtig/falsch · 12 P.</span><p class="q">¿Correcto o falso? Bei <b>falso</b>: Wähle die richtige Information. Bei <b>correcto</b>: Wähle den Absatz.</p><div id="rf"></div></div>' +
+      '<div class="card" id="a3"><span class="tag" style="background:#0A84FF">A3 · Kurzantworten · 4 P.</span><p class="q">Responde con frases cortas.</p><div id="sa"></div></div>' +
+      '<div id="end1"></div>';
+    var parts = 0, PARTS = 1 + RF.length + 2;
+    function partDone(){ parts++; S.lesen = Object.assign(S.lesen || {}, { pts: st.pts }); save(); $('hscore').textContent = fmt(total()) + ' / ' + MAX; if (parts === PARTS) { finish('lesen', st.pts); stationEnd('lesen', $('end1')); } }
+    // A1
+    var A1 = ['de la historia de un restaurante peruano en Madrid', 'de cómo preparar platos típicos de Perú', 'de un viaje turístico por Perú', 'de los problemas de los restaurantes en Lima'];
+    var a1 = $('a1');
+    A1.forEach(function(o, i){
+      var b = document.createElement('button'); b.className = 'opt'; b.textContent = String.fromCharCode(97 + i) + ') ' + o;
+      b.onclick = function(){
+        Array.prototype.forEach.call(a1.querySelectorAll('.opt'), function(x, k){ x.disabled = true; if (k === 0) x.classList.add('right'); });
+        var f = document.createElement('div');
+        if (i === 0) { st.pts += 2; b.classList.add('right'); f.className = 'fb ok'; f.innerHTML = '<b>¡Muy bien!</b> +2 Punkte. Der Text erzählt die Geschichte von Rosas Restaurant.'; }
+        else { b.classList.add('wrong'); f.className = 'fb bad'; f.innerHTML = '<b>Richtig ist a).</b> Der Text erzählt von Rosas Weg von Lima nach Madrid und ihrem Restaurant. ' + (i === 1 ? 'Es gibt <b>keine</b> Rezepte im Text.' : i === 2 ? 'Es ist <b>keine</b> Reise durch Perú.' : 'Lima wird erwähnt, aber es geht um ein Restaurant <b>in Madrid</b>.') + ' Tipp: Bei Global-Fragen fragst du: Worum geht es im <b>ganzen</b> Text?'; }
+        a1.appendChild(f); partDone();
+      };
+      a1.appendChild(b);
+    });
+    // A2
+    var rf = $('rf');
+    RF.forEach(function(it, i){
+      var d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = '<p class="q">' + (i + 1) + '. ' + it.s + '</p><div class="seg"><button data-v="c">correcto</button><button data-v="f">falso</button></div><div class="step2"></div><div class="fbx"></div>';
+      rf.appendChild(d);
+      var segBtns = d.querySelectorAll('.seg button'), s2 = d.querySelector('.step2'), fbx = d.querySelector('.fbx');
+      Array.prototype.forEach.call(segBtns, function(b){
+        b.onclick = function(){
+          Array.prototype.forEach.call(segBtns, function(x){ x.disabled = true; });
+          var saysC = b.getAttribute('data-v') === 'c';
+          var okCF = saysC === it.c;
+          b.classList.add(okCF ? 'right' : 'wrong');
+          if (!okCF) { segBtns[it.c ? 0 : 1].classList.add('right'); }
+          var p = okCF ? 1 : 0;
+          if (okCF) st.pts += 1;
+          // Schritt 2
+          if (it.c) {
+            s2.innerHTML = '<p class="hint">' + (okCF ? '✓ +1. ' : '✗ Die Aussage ist <b>correcto</b>. ') + 'In welchem Absatz steht das?</p><div class="seg">' + [1,2,3,4,5].map(function(n){ return '<button data-p="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+            Array.prototype.forEach.call(s2.querySelectorAll('button'), function(pb){
+              pb.onclick = function(){
+                Array.prototype.forEach.call(s2.querySelectorAll('button'), function(x){ x.disabled = true; if (+x.getAttribute('data-p') === it.p) x.classList.add('right'); });
+                var okP = +pb.getAttribute('data-p') === it.p;
+                if (okP) { st.pts += 1; p += 1; } else pb.classList.add('wrong');
+                fbx.innerHTML = '<div class="fb ' + (p === 2 ? 'ok' : 'bad') + '">' + (p === 2 ? '<b>¡Perfecto!</b> +2' : '<b>' + p + ' von 2 Punkten.</b> Die Aussage steht in Absatz ' + it.p + '.') + '</div>';
+                partDone();
+              };
+            });
+          } else {
+            s2.innerHTML = '<p class="hint">' + (okCF ? '✓ +1. ' : '✗ Die Aussage ist <b>falso</b>. ') + 'Was steht wirklich im Text?</p>';
+            it.opts.map(function(o, k){ return { o: o, k: k }; }).sort(function(){ return Math.random() - .5; }).forEach(function(x){
+              var ob = document.createElement('button'); ob.className = 'opt'; ob.textContent = x.o;
+              ob.onclick = function(){
+                Array.prototype.forEach.call(s2.querySelectorAll('.opt'), function(y){ y.disabled = true; if (y.textContent === it.opts[0]) y.classList.add('right'); });
+                if (x.k === 0) { st.pts += 1; p += 1; } else ob.classList.add('wrong');
+                fbx.innerHTML = '<div class="fb ' + (p === 2 ? 'ok' : 'bad') + '">' + (p === 2 ? '<b>¡Perfecto!</b> +2' : '<b>' + p + ' von 2 Punkten.</b> Richtig: ' + esc(it.opts[0]) + ' (Absatz ' + it.p + ')') + '</div>';
+                partDone();
+              };
+              s2.appendChild(ob);
+            });
+          }
+        };
+      });
+    });
+    // A3
+    var SA = [
+      { q:'1. ¿Por qué fueron difíciles los primeros meses del restaurante?', check:function(n){ return has(n,/client/) && has(n,/\b(no|pocos|pocas)\b/); }, sol:'Porque no llegaron muchos clientes.', tip:'Lies Absatz 3: Was fehlte am Anfang?' },
+      { q:'2. ¿Qué quiere hacer Rosa ahora?', check:function(n){ return has(n,/restaurante/) && has(n,/lima/); }, sol:'Quiere abrir un restaurante en Lima.', tip:'Lies den letzten Satz von Absatz 5.' }
+    ];
+    var sa = $('sa');
+    SA.forEach(function(it){
+      var d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = '<p class="q">' + it.q + '</p><input type="text" autocomplete="off" spellcheck="false" placeholder="Deine Antwort …"><button class="btn">Prüfen</button><div class="fbx"></div>';
+      sa.appendChild(d);
+      var inp = d.querySelector('input'), btn = d.querySelector('.btn'), fbx = d.querySelector('.fbx'), tries = 0;
+      function chk(){
+        var n = norm(inp.value); if (!n) return; tries++;
+        if (it.check(n)) { var p = tries === 1 ? 2 : 1; st.pts += p; inp.classList.add('ok'); inp.disabled = true; btn.remove(); fbx.innerHTML = '<div class="fb ok"><b>¡Bien!</b> +' + p + ' · Beispiel: ' + it.sol + '</div>'; partDone(); }
+        else if (tries === 1) { fbx.innerHTML = '<div class="fb tip"><b>💡 Noch ein Versuch:</b> ' + it.tip + ' Antworte mit den wichtigen Wörtern aus dem Text.</div>'; }
+        else { inp.classList.add('bad'); inp.disabled = true; btn.remove(); fbx.innerHTML = '<div class="fb bad"><b>Lösung:</b> ' + it.sol + '</div>'; partDone(); }
+      }
+      btn.onclick = chk; inp.onkeydown = function(e){ if (e.key === 'Enter') chk(); };
+    });
+  };
+}
+
+/* ================= STATION 2 · VERBEN ================= */
+var VB = ['viajar','llegar','ver','salir','quedarse','escribir','tener que','ponerse','ser','hacer','estar','vivir'];
+var GAPS = [
+  { a:['viajamos'], sol:'viajamos', inf:'viajar', p:'nosotros (mi clase y yo)', tips:[[/^viajaron$/,'„mi clase y yo“ = <b>nosotros</b>.'],[/^viajemos$/,'-ar, nosotros im Indefinido: <b>-amos</b>.']] },
+  { a:['llegue'], sol:'llegué', inf:'llegar', p:'yo', tips:[[/^llege$/,'Damit das g hart bleibt: <b>gu</b> vor e → lle<b>gu</b>é.'],[/^(llego|llegó)$/,'Gesucht ist <b>yo</b> im Indefinido: Endung -é.']] },
+  { a:['vimos'], sol:'vimos', inf:'ver', p:'nosotros', tips:[[/^(veimos|vemos|vieron)$/,'ver, nosotros → <b>vimos</b> (kurz, ohne Akzent).']] },
+  { a:['salieron'], sol:'salieron', inf:'salir', p:'ellas (mis amigas)', tips:[[/^(salieran|salaron|salio|salimos)$/,'„mis amigas“ = ellas → -ir: <b>-ieron</b>.']] },
+  { a:['me quede'], sol:'me quedé', inf:'quedarse', p:'yo', tips:[[/^quede$/,'quedarse ist reflexiv – das Pronomen <b>me</b> fehlt.'],[/^me (quedo|quedo)$/,'Vergangenheit, yo: <b>-é</b>.']] },
+  { a:['escribi'], sol:'escribí', inf:'escribir', p:'yo', tips:[[/^(escribio|escribe|escribo)$/,'Gesucht: yo im Indefinido, -ir → <b>-í</b>.']] },
+  { a:['tuvimos que','tuvimos'], sol:'tuvimos que', inf:'tener que', p:'nosotros', tips:[[/^(tenimos|tenemos|tuvemos)( que)?$/,'tener ist unregelmäßig: Stamm <b>tuv-</b>, nosotros: tuv<b>imos</b>.']] },
+  { a:['se puso'], sol:'se puso', inf:'ponerse', p:'él (Pablo)', tips:[[/^puso$/,'ponerse ist reflexiv – das Pronomen <b>se</b> fehlt.'],[/^se (ponio|pone|pusó)$/,'poner → Stamm <b>pus-</b>, él: puso (ohne Akzent).']] },
+  { a:['fue'], sol:'fue', inf:'ser', p:'ella (la presentación)', tips:[[/^(fui|era|es|fueron)$/,'la presentación = ella → <b>fue</b>.']] },
+  { a:['hicisteis'], sol:'hicisteis', inf:'hacer', p:'vosotros', tips:[[/^(hacisteis|hicistes|hicieron|hicimos)$/,'hacer → Stamm <b>hic-</b>, vosotros: hic<b>isteis</b>.']] }
+];
+function verben(){
+  head('Station 2 · Verben wählen', true);
+  var st = { pts: 0 };
+  var h = '<h1>Station 2 · Verben wählen</h1><p class="sub">Wie Teil B1 der Klausur. Wähle das passende Verb aus dem Kasten und schreib es im <b>pretérito indefinido</b>. Jedes Verb nur einmal – zwei Verben bleiben übrig. Prüfe jede Lücke einzeln mit ↵ oder dem Häkchen.</p>' +
+    '<div class="card"><div class="verbbox" id="vb">' + VB.map(function(v){ return '<span data-v="' + v + '">' + v + '</span>'; }).join('') + '</div>' +
+    '<div class="letter">Hola, Leo:<br>La semana pasada mi clase y yo <span class="gn">1</span><input data-g="0"> a Bilbao. Yo <span class="gn">2</span><input data-g="1"> un poco tarde a la estación, ¡pero el tren no salió sin mí! El primer día <span class="gn">3</span><input data-g="2"> (nosotros) el museo Guggenheim. Por la tarde mis amigas <span class="gn">4</span><input data-g="3"> a tomar algo. Yo <span class="gn">5</span><input data-g="4"> en el hotel y <span class="gn">6</span><input data-g="5"> un e-mail a mis padres. El segundo día <span class="gn">7</span><input data-g="6"> (nosotros) hacer una presentación en español. Al principio Pablo <span class="gn">8</span><input data-g="7"> muy rojo, pero la presentación <span class="gn">9</span><input data-g="8"> muy buena. ¿Y vosotros? ¿Qué <span class="gn">10</span><input data-g="9"> el fin de semana?<br>Un abrazo, Tim</div>' +
+    '<div id="fb2"></div></div><div id="end2"></div>';
+  app.innerHTML = h;
+  var inputs = app.querySelectorAll('.letter input'), left = GAPS.length, tries = {};
+  Array.prototype.forEach.call(inputs, function(inp){
+    inp.type = 'text'; inp.setAttribute('autocomplete','off'); inp.setAttribute('spellcheck','false');
+    var g = +inp.getAttribute('data-g'), it = GAPS[g];
+    function chk(){
+      var n = norm(inp.value); if (!n || inp.disabled) return;
+      tries[g] = (tries[g] || 0) + 1;
+      var fb = $('fb2');
+      if (it.a.indexOf(n) !== -1) {
+        var p = tries[g] === 1 ? 1 : .5; st.pts += p;
+        inp.value = it.sol; inp.classList.remove('bad'); inp.classList.add('ok'); inp.disabled = true;
+        var sp = app.querySelector('#vb span[data-v="' + it.inf + '"]'); if (sp) sp.classList.add('used');
+        fb.innerHTML = '<div class="fb ok"><b>(' + (g + 1) + ') ¡Bien!</b> ' + it.inf + ' · ' + it.p + ' → <b>' + it.sol + '</b> (+' + fmt(p) + ')</div>';
+        next();
+      } else if (tries[g] === 1) {
+        var tip = null; it.tips.forEach(function(t){ if (!tip && t[0].test(n)) tip = t[1]; });
+        if (!tip) tip = 'Welches Verb passt inhaltlich? Wer ist das Subjekt? Hier: <b>' + it.p + '</b>.';
+        inp.classList.add('bad');
+        fb.innerHTML = '<div class="fb tip"><b>(' + (g + 1) + ') 💡 Noch ein Versuch:</b> ' + tip + '</div>';
+      } else {
+        inp.value = it.sol; inp.classList.add('bad'); inp.disabled = true;
+        var sp2 = app.querySelector('#vb span[data-v="' + it.inf + '"]'); if (sp2) sp2.classList.add('used');
+        fb.innerHTML = '<div class="fb bad"><b>(' + (g + 1) + ') Lösung: ' + it.sol + '</b> – Verb: ' + it.inf + ', Person: ' + it.p + '.</div>';
+        next();
+      }
+    }
+    function next(){ left--; S.verben = { pts: st.pts }; save(); $('hscore').textContent = fmt(total()) + ' / ' + MAX;
+      var nx = Array.prototype.filter.call(inputs, function(x){ return !x.disabled; })[0]; if (nx) nx.focus();
+      if (left === 0) { $('fb2').innerHTML += '<div class="fb tip">Übrig bleiben: <b>estar</b> und <b>vivir</b>.</div>'; finish('verben', st.pts); stationEnd('verben', $('end2')); } }
+    inp.onkeydown = function(e){ if (e.key === 'Enter') chk(); };
+    inp.oninput = function(){ inp.classList.remove('bad'); };
+    inp.onblur = function(){ if (inp.value.trim() && !inp.disabled && !inp.classList.contains('bad')) chk(); };
+  });
+}
+
+/* ================= STATION 3 · FRAGEN ================= */
+var FQ = [
+  { q:'¿Cuándo volvisteis a casa?', c:'a las diez', verb:/\bvolvimos\b/, rest:/\ba las (diez|10)\b/, sol:'Volvimos a casa a las diez.',
+    wrong:[[/\bvolvisteis\b/,'Die Frage hat <b>vosotros</b> – du antwortest mit <b>nosotros</b>: volvimos.'],[/\b(volvemos|volvieron|volvi)\b/,'Gesucht: volver, <b>nosotros</b>, Indefinido → volv<b>imos</b>.']] },
+  { q:'¿Con quién hablaste ayer?', c:'con mi profesora', verb:/\bhable\b/, rest:/\bcon mi profesora\b/, sol:'Hablé con mi profesora.',
+    wrong:[[/\bhablaste\b/,'Die Frage hat <b>tú</b> – du antwortest mit <b>yo</b>: hablé.'],[/\b(hablo)\b/,'<i>hablo</i> ist Präsens (oder él: habló). Gesucht: yo im Indefinido → habl<b>é</b>.']] },
+  { q:'¿Qué compraron tus padres?', c:'un piso nuevo', verb:/\bcompraron\b/, rest:/\bun piso nuevo\b/, sol:'(Mis padres) Compraron un piso nuevo.',
+    wrong:[[/\b(compramos|compre|compraste)\b/,'„tus padres“ = ellos – die Person bleibt gleich: <b>compraron</b>.']] },
+  { q:'¿Dónde estuviste el verano pasado?', c:'en Italia', verb:/\bestuve\b/, rest:/\ben italia\b/, sol:'Estuve en Italia.',
+    wrong:[[/\bestuviste\b/,'tú-Frage → yo-Antwort: <b>estuve</b>.'],[/\b(estuvi|estaba|estoy|estuvo|fui)\b/,'estar, yo im Indefinido → <b>estuve</b> (unregelmäßig, ohne Akzent).']] },
+  { q:'¿Qué hicisteis en la fiesta?', c:'bailar mucho', verb:/\bbailamos\b/, rest:/\bmucho\b/, sol:'Bailamos mucho.',
+    wrong:[[/\bhicimos\b/,'Antworte mit dem Verb aus der Klammer: <b>bailar</b> → bailamos.'],[/\b(bailasteis|bailar|bailaron|baile)\b/,'vosotros-Frage → <b>nosotros</b>: bail<b>amos</b>.']] }
+];
+function fragen(){
+  head('Station 3 · Fragen', true);
+  var st = { pts: 0 }, left = FQ.length;
+  app.innerHTML = '<h1>Station 3 · Fragen beantworten</h1><p class="sub">Wie Teil B2 der Klausur. Antworte mit einem <b>ganzen Satz</b> und benutze die Info in Klammern. Pro Frage: 1 Punkt Verbform + 1 Punkt ganzer Satz.</p><div class="card" id="fq"></div><div id="end3"></div>';
+  var box = $('fq');
+  FQ.forEach(function(it, i){
+    var d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<p class="q">' + (i + 1) + '. ' + it.q + ' <span class="hint">(' + it.c + ')</span></p><input type="text" autocomplete="off" spellcheck="false" placeholder="Ganzer Satz …"><button class="btn">Prüfen</button><div class="fbx"></div>';
+    box.appendChild(d);
+    var inp = d.querySelector('input'), btn = d.querySelector('.btn'), fbx = d.querySelector('.fbx'), tries = 0;
+    function chk(){
+      var n = norm(inp.value); if (!n) return; tries++;
+      var v = it.verb.test(n), r = it.rest.test(n) && n.split(' ').length >= 2;
+      if (v && r) { var p = tries === 1 ? 2 : 1; st.pts += p; end(true, p, '<b>¡Perfecto!</b> +' + p + ' · ' + it.sol); return; }
+      if (tries === 1) {
+        var tip = null; it.wrong.forEach(function(w){ if (!tip && w[0].test(n)) tip = w[1]; });
+        if (!tip) tip = v ? 'Die Verbform stimmt ✓. Ergänze die Info aus der Klammer: <b>' + it.c + '</b>.' : 'Schau dir die Person in der Frage an und denk an den Personenwechsel.';
+        fbx.innerHTML = '<div class="fb tip"><b>💡 Noch ein Versuch:</b> ' + tip + '</div>'; return;
+      }
+      var p2 = v ? 1 : 0; st.pts += p2;
+      end(false, p2, '<b>' + p2 + ' von 2 Punkten.</b> Lösung: ' + it.sol);
+    }
+    function end(ok, p, msg){
+      inp.disabled = true; inp.classList.add(ok ? 'ok' : 'bad'); btn.remove();
+      fbx.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + msg + '</div>';
+      left--; S.fragen = { pts: st.pts }; save(); $('hscore').textContent = fmt(total()) + ' / ' + MAX;
+      if (left === 0) { finish('fragen', st.pts); stationEnd('fragen', $('end3')); }
+    }
+    btn.onclick = chk; inp.onkeydown = function(e){ if (e.key === 'Enter') chk(); };
+  });
+}
+
+/* ================= STATION 4 · ZEIT ================= */
+var ZQ = [
+  { s:'Mi hermana vive en Valencia ___ 2021.', a:'desde', why:'„seit 2021“ – Zeitpunkt bis heute → <b>desde</b>.' },
+  { s:'Mis abuelos llegaron a Alemania ___ cincuenta años.', a:'hace', why:'„vor 50 Jahren“ – Zeitraum, abgeschlossen → <b>hace</b>.' },
+  { s:'___ 1998 mi padre empezó a trabajar en una empresa.', a:'en', why:'Jahreszahl als Zeitpunkt („im Jahr“) → <b>en</b>.' },
+  { s:'Estudio español ___ dos años.', a:'desde hace', why:'„seit zwei Jahren“ – Zeitraum bis heute → <b>desde hace</b>.' },
+  { s:'Ayer trabajé ___ las ocho de la tarde.', a:'hasta', why:'„bis acht Uhr“ → <b>hasta</b>.' },
+  { s:'Rosa abrió su restaurante ___ seis años.', a:'hace', why:'„vor sechs Jahren“ → <b>hace</b> (abrió = abgeschlossen).' }
+];
+function zeit(){
+  head('Station 4 · Zeitangaben', true);
+  var st = { pts: 0 }, left = ZQ.length;
+  app.innerHTML = '<h1>Station 4 · en · hace · desde</h1><p class="sub">Wie Teil B3 der Klausur. Tippe auf das passende Wort.</p><details class="merk"><summary>📌 Merkkarte vorher ansehen</summary><div>' + MERK.zeit + '</div></details><div class="card" id="zq"></div><div id="end4"></div>';
+  var box = $('zq');
+  ZQ.forEach(function(it, i){
+    var d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = '<p class="q">' + (i + 1) + '. ' + it.s.replace('___', '<span style="display:inline-block;min-width:70px;border-bottom:2px solid #C7C7CC" class="sl">&nbsp;</span>') + '</p><div class="seg">' + ['en','hace','desde','desde hace','hasta'].map(function(w){ return '<button>' + w + '</button>'; }).join('') + '</div><div class="fbx"></div>';
+    box.appendChild(d);
+    var bs = d.querySelectorAll('.seg button');
+    Array.prototype.forEach.call(bs, function(b){
+      b.onclick = function(){
+        Array.prototype.forEach.call(bs, function(x){ x.disabled = true; if (x.textContent === it.a) x.classList.add('right'); });
+        var ok = b.textContent === it.a;
+        if (ok) st.pts += 1; else b.classList.add('wrong');
+        d.querySelector('.sl').textContent = it.a;
+        d.querySelector('.fbx').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '<b>¡Exacto!</b> +1 · ' : '<b>Richtig: ' + it.a + '.</b> ') + it.why + '</div>';
+        left--; S.zeit = { pts: st.pts }; save(); $('hscore').textContent = fmt(total()) + ' / ' + MAX;
+        if (left === 0) { finish('zeit', st.pts); stationEnd('zeit', $('end4')); }
+      };
+    });
+  });
+}
+
+/* ================= STATION 5 · SCHREIBEN ================= */
+var IRR = /\b(fui|fuiste|fue|fuimos|fuisteis|fueron|tuve|tuviste|tuvo|tuvimos|tuvisteis|tuvieron|estuve|estuviste|estuvo|estuvimos|estuvisteis|estuvieron|hice|hiciste|hizo|hicimos|hicisteis|hicieron|pude|pudiste|pudo|pudimos|pudieron|puse|puso|pusimos|pusieron|di|dio|dimos|dieron|vi|vio|vimos|vieron)\b/g;
+var REG = /(?<!\p{L})\p{L}{2,}(é|ó|aste|asteis|aron|í|iste|ió|isteis|ieron)(?!\p{L})/gu;
+var CON = ['primero','después','despues','luego','por la mañana','por la tarde','por la noche','pero','por eso','además','ademas','al final','porque','también','tambien'];
+var ERR = [
+  [/\b\w+astes\b/i, 'Die <b>tú</b>-Form im Indefinido endet ohne s: trabaj<b>aste</b>, nicht trabajastes.'],
+  [/\bme acuest[eé](?!\p{L})/iu, 'Kein Stammwechsel im Indefinido: <b>me acosté</b>.'],
+  [/\byo fue\b/i, 'yo → <b>fui</b>, él/ella → fue.'],
+  [/\bantes \d+ (a[ñn]os|d[ií]as|meses)\b/i, '„vor … Jahren/Tagen“ = <b>hace</b> …, nicht antes.'],
+  [/\bjug[eé](?!\p{L})/iu, 'jugar, yo → <b>jugué</b>.'],
+  [/\blleg[eé](?!\p{L})/iu, 'llegar, yo → <b>llegué</b>.'],
+  [/(?<!\p{L})(tení|tenió|tenímos)(?!\p{L})/iu, 'tener ist unregelmäßig: <b>tuve, tuvo, tuvimos</b>.'],
+  [/(?<!\p{L})hació(?!\p{L})/iu, 'hacer, él → <b>hizo</b>.'],
+  [/(?<!\p{L})(tuvé|estuvé|pudé|pusé|hicé)(?!\p{L})/iu, 'Unregelmäßige Formen haben <b>keinen Akzent</b>: tuve, estuve, pude, puse, hice.'],
+  [/\bes en\b/i, 'Bei Ortsangaben („liegt in“) nimmst du <b>estar</b>: está en.']
+];
+function schreiben(){
+  head('Station 5 · Schreiben', true);
+  var prev = (S.schreiben && S.schreiben.text) || '';
+  app.innerHTML = '<h1>Station 5 · Schreiben</h1><p class="sub">Wie Teil C der Klausur (dort: 30 Punkte). Hier bekommst du einen automatischen <b>Formcheck</b> und danach eine Musterlösung zum Vergleichen.</p>' +
+    '<div class="card"><span class="tag" style="background:#00C7BE">Aufgabe · 80–100 Wörter</span><p class="q">Escribe un e-mail a tu amiga Carmen. Cuenta una fiesta o un día especial.</p><p>• cuándo y dónde fue, con quién estuviste<br>• qué hicisteis (mínimo tres cosas)<br>• qué te gustó y qué no te gustó<br>• una sorpresa o un problema<br>Termina con una pregunta a Carmen.</p>' +
+    '<textarea id="tx" rows="11" spellcheck="false" placeholder="Hola, Carmen: …">' + esc(prev) + '</textarea><div class="wc" id="wc">0 Wörter</div><button class="btn full" id="chk5">Formcheck starten</button></div><div id="res5"></div><div id="end5"></div>';
+  var tx = $('tx');
+  function wc(){ var n = tx.value.trim() ? tx.value.trim().split(/\s+/).length : 0; $('wc').textContent = n + ' Wörter'; return n; }
+  tx.oninput = function(){ wc(); S.schreiben = Object.assign(S.schreiben || {}, { text: tx.value }); save(); };
+  wc();
+  $('chk5').onclick = function(){
+    var t = tx.value, low = t.toLowerCase(), w = wc();
+    if (w < 20) { $('res5').innerHTML = '<div class="fb tip">Schreib zuerst deinen Text (mindestens 80 Wörter).</div>'; return; }
+    var p = 0, rows = [];
+    function row(ok, txt){ rows.push('<div class="check"><span class="ic">' + (ok === true ? '✅' : ok === 'half' ? '🟡' : '❌') + '</span><span>' + txt + '</span></div>'); }
+    // Länge
+    if (w >= 80 && w <= 100) { p += 2; row(true, 'Länge: ' + w + ' Wörter – genau richtig.'); }
+    else if (w >= 65 && w <= 120) { p += 1; row('half', 'Länge: ' + w + ' Wörter – Ziel sind 80–100.'); }
+    else row(false, 'Länge: ' + w + ' Wörter – Ziel sind 80–100.');
+    // Anrede, Gruß
+    var anr = /^\s*(hola|querid)/i.test(t), gr = /(abrazo|saludos|besos|hasta pronto)/i.test(t);
+    if (anr) p += 1; row(anr, anr ? 'Anrede vorhanden.' : 'Anrede fehlt: <b>Hola, Carmen:</b>');
+    if (gr) p += 1; row(gr, gr ? 'Gruß vorhanden.' : 'Gruß fehlt: <b>Un abrazo, …</b>');
+    // Frage
+    var fr = /¿[^?]+\?/.test(t) || /\?/.test(t);
+    if (fr) p += 1; row(fr, fr ? 'Frage an Carmen vorhanden.' : 'Frage am Ende fehlt – z. B. <b>¿Y tú? ¿Qué hiciste el fin de semana?</b> (Achte auf ¿ … ?)');
+    // Indefinido
+    var forms = {}; (low.match(IRR) || []).forEach(function(f){ forms[f] = 1; }); (low.match(REG) || []).forEach(function(f){ if (!/^(también|después|aquí|allí|así|está|qué|cómo|más|sí|mí|tú|él|adiós|además|país|aquí|ahí|película|música|sábado|teléfono|número|cumpleaños|guía|día|tía|vía|había|todavía|sí)$/.test(f)) forms[f] = 1; });
+    var nf = Object.keys(forms).length;
+    if (nf >= 6) { p += 3; row(true, 'Indefinido: ' + nf + ' verschiedene Formen erkannt (' + Object.keys(forms).slice(0, 8).join(', ') + ' …).'); }
+    else if (nf >= 3) { p += 2; row('half', 'Indefinido: nur ' + nf + ' Formen erkannt. Erzähle mehr Handlungen in der Vergangenheit.'); }
+    else { p += nf ? 1 : 0; row(false, 'Indefinido: kaum Formen erkannt (' + nf + '). Benutze Verben wie <b>fui, visité, comimos, bailamos, me divertí</b>. Tipp: Akzente setzen (visité), sonst erkennt der Check die Form nicht.'); }
+    // Konnektoren
+    var nc = CON.filter(function(c){ return low.indexOf(c) !== -1; }).length;
+    if (nc >= 3) { p += 2; row(true, nc + ' Verbindungswörter – der Text ist gut gegliedert.'); }
+    else if (nc >= 1) { p += 1; row('half', 'Nur ' + nc + ' Verbindungswort/-wörter. Nutze z. B. <b>primero, después, por la tarde, pero, por eso, al final</b>.'); }
+    else row(false, 'Keine Verbindungswörter. Nutze <b>primero, después, pero, por eso, al final</b>.');
+    // Typische Fehler
+    var errs = ERR.filter(function(e){ return e[0].test(t); });
+    var errHtml = errs.length ? '<div class="fb bad"><b>⚠️ Mögliche typische Fehler gefunden:</b><br>' + errs.map(function(e){ return '• ' + e[1]; }).join('<br>') + '</div>' : '<div class="fb ok">Keine der typischen Fehler gefunden. 👍</div>';
+    // Leitpunkte
+    var lp = [
+      [/\b(ayer|el sábado|el sabado|el domingo|el fin de semana|el año pasado|el ano pasado|hace|en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))\b/i, 'cuándo'],
+      [/\b(en casa|en la casa|en el|en la|en un|en una)\b/i, 'dónde'],
+      [/\bcon (mi|mis|mi\s|unos|unas|mis\s|el|la|los|las)\b/i, 'con quién'],
+      [/(gust|encant)/i, 'qué te gustó / no te gustó'],
+      [/(sorpresa|problema)/i, 'sorpresa / problema']
+    ];
+    var lpHtml = lp.map(function(x){ var ok = x[0].test(t); return '<div class="check"><span class="ic">' + (ok ? '☑️' : '⬜️') + '</span><span>' + x[1] + (ok ? '' : ' – fehlt das noch?') + '</span></div>'; }).join('');
+    S.schreiben = Object.assign(S.schreiben || {}, { text: t });
+    finish('schreiben', p);
+    $('res5').innerHTML = '<div class="card"><h2>Formcheck: ' + p + ' / 10</h2><p class="sub">Der Formcheck prüft Aufbau, Länge und Verbformen. Ob Inhalt und Sprache wirklich stimmen, vergleichst du mit der Musterlösung.</p>' + rows.join('') + errHtml +
+      '<h3 style="margin-top:16px">Leitpunkte – hast du an alles gedacht?</h3>' + lpHtml +
+      '<details class="merk" open><summary>📝 Musterlösung (ca. 95 Wörter)</summary><p><i>Hola, Carmen: ¿Qué tal? El sábado pasado fue el cumpleaños de mi amiga Lea. Hicimos una fiesta en su casa con diez amigos. Primero comimos pizza y después bailamos mucho. Por la noche vimos una película. Me gustó mucho la música, pero no me gustó la pizza: ¡fue horrible! Al final tuvimos una sorpresa: el hermano de Lea llegó de Berlín. Lea se puso muy contenta. Me acosté a las dos y el domingo estuve muy cansada. ¿Y tú? ¿Qué hiciste el fin de semana? Un abrazo, Mia</i></p></details>' +
+      '<p class="hint">Vergleiche: Hast du alle Leitpunkte? Stehen deine Verben im Indefinido? Du kannst deinen Text jetzt noch verbessern und den Check erneut starten.</p></div>';
+    $('chk5').textContent = '↺ Formcheck erneut starten';
+    if (!$('end5').innerHTML) stationEnd('schreiben', $('end5'));
+  };
+}
+
+/* ================= AUSWERTUNG ================= */
+var NOTES = ['6','5−','5','5+','4−','4','4+','3−','3','3+','2−','2','2+','1−','1','1+'];
+var LIM = [95,90,85,80,75,70,65,60,55,50,45,40,33,27,20];
+function np(pct){ for (var i = 0; i < LIM.length; i++) if (pct >= LIM[i]) return 15 - i; return 0; }
+function result(){
+  head('Auswertung', true);
+  var t = total(), pct = t / MAX * 100, n = np(pct);
+  var rows = ST.map(function(s){
+    var q = pts(s.id) / s.max, c = !done(s.id) ? 'r' : q >= .8 ? 'g' : q >= .5 ? 'y' : 'r';
+    var lbl = !done(s.id) ? 'noch nicht bearbeitet' : q >= .8 ? 'kannst du ✓' : q >= .5 ? 'fast – noch üben' : 'noch üben';
+    return '<div class="row"><span><b>' + s.n + ' · ' + s.name + '</b><br><span class="hint">' + s.klausur + '</span></span><span class="amp ' + c + '">' + fmt(pts(s.id)) + ' / ' + s.max + ' · ' + lbl + '</span></div>';
+  }).join('');
+  var weak = ST.filter(function(s){ return !done(s.id) || pts(s.id) / s.max < .8; });
+  var plan = weak.length ? weak.map(function(s){ return '<details class="merk"><summary>📌 ' + s.name + '</summary><div>' + MERK[s.id] + '</div></details>'; }).join('') : '<p>Alles grün – wiederhole die Stationen kurz vor der Klausur noch einmal. 🎉</p>';
+  app.innerHTML = '<div class="card" style="text-align:center"><p class="sub">Deine Klausur-Prognose</p><div class="big">' + n + '</div><p><b>Notenpunkte</b> · Note <b>' + NOTES[n] + '</b></p><p class="sub">' + fmt(t) + ' von ' + MAX + ' Punkten (' + Math.round(pct) + ' %)</p></div>' +
+    '<div class="card"><h2>Deine Stationen</h2>' + rows + '</div>' +
+    '<div class="card"><h2>Das solltest du noch üben</h2>' + plan + '</div>' +
+    '<div class="shot">📸 <b>Mach einen Screenshot von dieser Seite</b> und lade ihn in Teams hoch.</div>' +
+    '<button class="btn sec full" id="h">‹ Zur Übersicht</button>';
+  $('h').onclick = home;
+}
+
+home();
+})();
+</script>
+</body>
+</html>
