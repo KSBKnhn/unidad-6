@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Übungsklausur · Unidad 6</title>
+<style>
+:root{--bg:#F5F5F7;--card:#fff;--txt:#1D1D1F;--sub:#6E6E73;--line:#E5E5EA;--k1:#0A84FF;--k21:#30D158;--k24:#FF375F;--k3:#5E5CE6;--mint:#00C7BE;--ok:#1F8A3B;--okbg:#E8F8EC;--bad:#C8183D;--badbg:#FDECEF;--tipbg:#FFF8D6;--tip:#5A4700}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Pro Text","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header{position:sticky;top:0;z-index:10;background:rgba(245,245,247,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
+.hbar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.hbar .title{font-weight:700;font-size:16px}
+.pill{margin-left:auto;background:#1D1D1F;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.warn{background:var(--bad)}
+nav.tabs{max-width:760px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto}
+nav.tabs button{flex:none;border:0;background:#E8E8ED;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px;font-family:inherit;color:var(--txt)}
+nav.tabs button.on{background:#1D1D1F;color:#fff}
+nav.tabs[hidden]{display:none}
+h1{font-size:30px;line-height:1.1;margin:22px 0 8px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 8px}
+p{font-size:16px;line-height:1.5;margin:8px 0}
+.sub{color:var(--sub)}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 2px 14px rgba(0,0,0,.06);margin-top:14px}
+.tag{display:inline-flex;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;color:#fff;background:var(--k1)}
+.q{font-size:17px;font-weight:600;line-height:1.45;margin:10px 0 4px}
+.hint{font-size:14px;color:var(--sub)}
+.text p{font-size:17px;line-height:1.65}
+.pn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1D1D1F;color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:6px;vertical-align:2px}
+.vocab{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px;margin-top:10px;line-height:1.6}
+.opt{display:block;width:100%;min-height:48px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:16px;text-align:left;padding:11px 14px;margin-top:8px;cursor:pointer;color:var(--txt);font-family:inherit}
+.opt.sel{border-color:var(--k1);background:#EEF5FF}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{min-width:48px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;padding:0 14px;font-family:inherit;color:var(--txt)}
+.seg button.sel{border-color:var(--k1);background:#EEF5FF}
+input[type=text],textarea{width:100%;font-size:17px;font-family:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--txt);margin-top:8px}
+textarea{resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--k1)}
+.item{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.item.first{border-top:0;margin-top:4px;padding-top:0}
+.verbbox{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.verbbox span{border:1.5px solid #C7C7CC;border-radius:999px;padding:5px 12px;font-size:15px;font-weight:600;background:#fff}
+.letter{font-size:17px;line-height:2.4}
+.letter input{width:150px;display:inline-block;margin:0 2px;padding:6px 10px;font-size:16px;border-radius:10px}
+.gn{font-size:12px;font-weight:800;color:var(--sub);margin:0 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:0;border-radius:14px;background:var(--k1);color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:12px;width:100%}
+.btn.sec{background:#E8E8ED;color:var(--txt)}
+.btn.red{background:var(--bad)}
+.wc{font-size:13px;color:var(--sub);text-align:right;margin-top:4px}
+/* Korrektur */
+.res{border-radius:14px;padding:10px 13px;margin-top:8px;font-size:15px;line-height:1.45}
+.res.ok{background:var(--okbg);color:#14532D}
+.res.half{background:var(--tipbg);color:var(--tip)}
+.res.bad{background:var(--badbg);color:#7A0E24}
+.you{font-size:14px;color:var(--sub);margin-top:6px}
+.big{font-size:64px;font-weight:800;line-height:1;margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-child{border-top:0}
+.amp{font-weight:700}.amp.g{color:var(--ok)}.amp.y{color:#B08A00}.amp.r{color:var(--bad)}
+details.merk{border-radius:14px;background:#F2F2F7;padding:10px 14px;margin-top:10px}
+details.merk summary{font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{padding:6px 8px;font-size:14px;text-align:left;border-bottom:1px solid var(--line)}
+.shot{background:var(--tipbg);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:15px;color:var(--tip)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar"><span class="title" id="ht">Übungsklausur · Unidad 6</span><span class="pill" id="timer">90:00</span></div>
+  <nav class="tabs" id="tabs" hidden></nav>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+'use strict';
+var KEY = 'u6_uebungsklausur_std1112_v1';
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var S = load(); S.a = S.a || {};
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¡!¿?.,;:«»"“”„'’()\-–]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmt(x){ return (Math.round(x * 2) / 2).toString().replace('.', ','); }
+var app = document.getElementById('app');
+function $(id){ return document.getElementById(id); }
+
+/* ======================= INHALT ======================= */
+var TEXT = '<h2>Mi verano en Santiago de Chile – el blog de Clara</h2>' +
+ '<p><span class="pn">1</span>¡Hola! Soy Clara, tengo 19 años y soy de Hamburgo. El verano pasado viajé a Santiago de Chile para trabajar como voluntaria<sup>1</sup> en un festival de música. Mi tía vive en Santiago y por eso pude vivir en su casa.</p>' +
+ '<p><span class="pn">2</span>El festival empezó un viernes, pero yo llegué una semana antes. Los primeros días preparamos todo con otros voluntarios: pusimos mesas, llevamos cajas<sup>2</sup> y limpiamos<sup>3</sup> el parque. Fue mucho trabajo, pero conocí a muchos chicos y chicas de diferentes países.</p>' +
+ '<p><span class="pn">3</span>Durante el festival trabajé en el punto de información. Ayudé a los visitantes<sup>4</sup>, contesté preguntas en español y en inglés y vendí camisetas. Un día un grupo de turistas alemanes no encontró su hotel y yo fui con ellos hasta allí.</p>' +
+ '<p><span class="pn">4</span>Por la noche, después del trabajo, pude ver los conciertos gratis. Mi favorito fue el concierto de un grupo chileno: ¡bailamos hasta las tres de la mañana! Pero el último día un grupo no llegó. ¡Qué pena!</p>' +
+ '<p><span class="pn">5</span>Después del festival, mi tía y yo hicimos un viaje al desierto de Atacama, en el norte del país. Allí vimos las estrellas<sup>5</sup> por la noche: ¡fue genial!</p>' +
+ '<p><span class="pn">6</span>Para mí fue una experiencia fantástica. Ahora hablo mucho mejor español y tengo amigos en todo el mundo<sup>6</sup>. El año que viene, mis amigos del festival van a visitarme en Hamburgo.</p>' +
+ '<div class="vocab"><b>1</b> el/la voluntario/-a der/die Freiwillige · <b>2</b> la caja die Kiste · <b>3</b> limpiar putzen · <b>4</b> el/la visitante der/die Besucher/in · <b>5</b> la estrella der Stern · <b>6</b> el mundo die Welt</div>';
+
+/* Aufgaben: type, id, max, area */
+var A1 = { id:'A1', max:2, area:'A', q:'¿Qué cuenta Clara en su blog? Marca <u>una</u> respuesta.',
+  opts:['Cuenta sus vacaciones en la playa con su familia.','Cuenta su trabajo como voluntaria en un festival y su viaje por Chile.','Explica la historia de la música chilena.','Cuenta por qué no le gustó Santiago de Chile.'], right:1,
+  why:'Der Text erzählt von Claras Arbeit beim Festival (Abs. 2–4) und der Reise in die Atacama (Abs. 5). a), c) und d) benutzen Wörter aus dem Text, sind aber nicht das Thema.' };
+var A2 = [
+  { s:'Clara vivió en un hotel en Santiago.', c:false, par:1, key:/(tia|casa)/, sol:'Vivió en casa de su tía.' },
+  { s:'Antes del festival, Clara preparó el parque con otras personas.', c:true, par:2 },
+  { s:'En el festival Clara habló español e inglés.', c:true, par:3 },
+  { s:'Clara pagó mucho dinero por los conciertos.', c:false, par:4, key:/(gratis|no pag)/, sol:'Pudo ver los conciertos gratis.' },
+  { s:'Después del festival Clara viajó al norte de Chile.', c:true, par:5 },
+  { s:'Clara no quiere ver nunca más a sus amigos del festival.', c:false, par:6, key:/(visit|hamburgo|van a)/, sol:'Sus amigos van a visitarla en Hamburgo.' }
+];
+var A3 = [
+  { q:'¿Qué hizo Clara durante el festival? (dos cosas)', keys:[/informacion/, /ayud/, /contest|pregunta/, /vend|camiseta/, /turista|hotel/], sol:'Trabajó en el punto de información, ayudó a los visitantes, contestó preguntas, vendió camisetas, fue con unos turistas a su hotel.' },
+  { q:'¿Qué hizo Clara por la noche? (dos cosas)', keys:[/concierto/, /bail/], sol:'Vio los conciertos gratis y bailó (hasta las tres de la mañana).' },
+  { q:'¿Qué hicieron Clara y su tía después del festival? (dos cosas)', keys:[/viaje|viajaron|fueron/, /atacama|desierto/, /estrella/], sol:'Hicieron un viaje al desierto de Atacama y vieron las estrellas.' }
+];
+var VB = ['pasar','empezar','sacar','jugar','conocer','comprar','escribir','volver','gustar','estar','cantar','vivir'];
+var B1 = [
+  { a:['pase'], sol:'pasé', inf:'pasar', p:'yo', why:'pasar, yo → -é.' },
+  { a:['empece'], sol:'empecé', inf:'empezar', p:'yo', why:'empezar, yo → empe<b>c</b>é (z → c vor e).', tips:[[/^empeze$/,'z → c vor e']] },
+  { a:['sacaron'], sol:'sacaron', inf:'sacar', p:'ellos (mis primos)', why:'sacar, ellos → -aron.' },
+  { a:['jugamos'], sol:'jugamos', inf:'jugar', p:'nosotros (mi primo y yo)', why:'„mi primo y yo“ = nosotros → jugamos.' },
+  { a:['conoci'], sol:'conocí', inf:'conocer', p:'yo', why:'conocer, yo → conocí (-er: -í).' },
+  { a:['compramos'], sol:'compramos', inf:'comprar', p:'nosotros', why:'comprar, nosotros → compramos.' },
+  { a:['escribio'], sol:'escribió', inf:'escribir', p:'ella (mi prima)', why:'escribir, ella → escribió (-ir: -ió).' },
+  { a:['volvimos'], sol:'volvimos', inf:'volver', p:'nosotros', why:'volver, nosotros → volvimos. Kein Stammwechsel im Indefinido.' },
+  { a:['gusto'], sol:'gustó', inf:'gustar', p:'te … (tu viaje = él)', why:'¿Te gustó tu viaje? – gustar richtet sich nach dem, was gefällt: el viaje → gustó.' },
+  { a:['estuviste'], sol:'estuviste', inf:'estar', p:'tú', why:'estar, tú → estuviste (unregelmäßig: estuv-).' }
+];
+var B2 = [
+  { q:'¿Qué comisteis en el restaurante?', c:'paella', verb:/\bcomimos\b/, rest:/\bpaella\b/, sol:'Comimos paella.', why:'vosotros-Frage → nosotros: comimos.' },
+  { q:'¿Cuándo empezaste a estudiar español?', c:'hace dos años', verb:/\bempece\b/, rest:/\bhace (dos|2) anos\b/, sol:'Empecé a estudiar español hace dos años.', why:'tú-Frage → yo: empe<b>c</b>é (z → c vor e).' },
+  { q:'¿Dónde se conocieron tus padres?', c:'en Madrid', verb:/\bse conocieron\b/, rest:/\ben madrid\b/, sol:'(Mis padres) Se conocieron en Madrid.', why:'„tus padres“ = ellos – die Person bleibt: se conocieron.' },
+  { q:'¿Con quién fuiste al cine?', c:'con mi hermano', verb:/\bfui\b/, rest:/\bcon mi hermano\b/, sol:'Fui al cine con mi hermano.', why:'tú-Frage → yo: fui.' }
+];
+var B3 = [
+  { s:'Tengo este móvil ___ 2023.', a:'desde', why:'seit + Jahreszahl → desde.' },
+  { s:'El festival terminó ___ un mes.', a:'hace', why:'vor einem Monat → hace.' },
+  { s:'___ 2015 mi familia compró una casa nueva.', a:'en', why:'im Jahr 2015 (Zeitpunkt) → en.' },
+  { s:'No veo a mi abuela ___ tres meses.', a:'desde hace', why:'seit drei Monaten (Zeitraum bis heute) → desde hace.' }
+];
+
+/* ======================= Rendering Klausur ======================= */
+var PARTS = [['A','Teil A · Lesen'],['B','Teil B · Grammatik'],['C','Teil C · Schreiben']];
+var tab = S.tab || 'start';
+function setTab(t){ tab = t; S.tab = t; save(); render(); window.scrollTo(0, 0); }
+function tabs(){
+  var n = $('tabs'); n.hidden = !(S.started && !S.submitted);
+  n.innerHTML = PARTS.map(function(p){ return '<button data-t="' + p[0] + '" class="' + (tab === p[0] ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '<button data-t="end" class="' + (tab === 'end' ? 'on' : '') + '">✓ Abgeben</button>';
+  Array.prototype.forEach.call(n.querySelectorAll('button'), function(b){ b.onclick = function(){ setTab(b.getAttribute('data-t')); }; });
+}
+function A(id){ return S.a[id]; }
+function setA(id, v){ S.a[id] = v; save(); }
+
+function render(){
+  tabs();
+  if (S.submitted) return results();
+  if (!S.started) return start();
+  if (tab === 'A') return partA();
+  if (tab === 'B') return partB();
+  if (tab === 'C') return partC();
+  if (tab === 'end') return submitView();
+  setTab('A');
+}
+
+function start(){
+  app.innerHTML = '<h1>Übungsklausur · Unidad 6 📝</h1><p class="sub">Doppelstunde 6 · Genau wie die echte Klausur: drei Teile, 72 Punkte, 90 Minuten.</p>' +
+  '<div class="card"><h2>So läuft es ab</h2><p>1. Bearbeite alle drei Teile – du kannst oben zwischen den Teilen wechseln.<br>2. Während der Bearbeitung gibt es <b>keine</b> Rückmeldung – wie in der Klausur.<br>3. Wenn du fertig bist, tippe auf <b>✓ Abgeben</b>. Dann bekommst du die vollständige Korrektur mit Erklärungen und deine Notenprognose.<br>4. Deine Antworten werden auf diesem Gerät gespeichert.</p>' +
+  '<table><tr><th>Teil</th><th>Inhalt</th><th>Punkte</th></tr><tr><td>A</td><td>Comprensión de lectura</td><td>20</td></tr><tr><td>B</td><td>Gramática y vocabulario</td><td>22</td></tr><tr><td>C</td><td>Expresión escrita (E-Mail)</td><td>30</td></tr><tr><td></td><td><b>Gesamt</b></td><td><b>72</b></td></tr></table>' +
+  '<p class="hint">Tipp: Schreibe Akzente und ¿ ¡ wie in der Klausur. Die Korrektur toleriert fehlende Akzente bei Verbformen nur teilweise – genau wie deine Lehrkraft.</p>' +
+  '<p class="q">Dein Vorname</p><input type="text" id="vn" autocomplete="off" value="' + esc(S.name || '') + '" placeholder="Vorname">' +
+  '<button class="btn" id="go">▶︎ Klausur starten (Zeit läuft)</button></div>';
+  $('go').onclick = function(){ var v = $('vn').value.trim(); if (!v) { $('vn').focus(); $('vn').placeholder = 'Bitte Vornamen eintragen'; return; } S.name = v; S.started = Date.now(); save(); setTab('A'); };
+}
+
+function partA(){
+  var h = '<h1>Teil A · Comprensión de lectura</h1><div class="card text">' + TEXT + '</div>';
+  h += '<div class="card"><span class="tag">A1 · 2 P.</span><p class="q">' + A1.q + '</p>' + A1.opts.map(function(o, i){ return '<button class="opt' + (A('A1') === i ? ' sel' : '') + '" data-i="' + i + '">' + String.fromCharCode(97 + i) + ') ' + o + '</button>'; }).join('') + '</div>';
+  h += '<div class="card"><span class="tag">A2 · 12 P.</span><p class="q">¿Correcto o falso? Bei <b>falso</b>: korrigiere mit deinen Worten. Bei <b>correcto</b>: gib den Absatz an.</p>';
+  A2.forEach(function(it, i){
+    var v = A('A2_' + i) || {};
+    h += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + (i + 1) + '. ' + it.s + '</p><div class="seg" data-rf="' + i + '"><button data-v="c" class="' + (v.cf === 'c' ? 'sel' : '') + '">correcto</button><button data-v="f" class="' + (v.cf === 'f' ? 'sel' : '') + '">falso</button></div>';
+    if (v.cf === 'c') h += '<p class="hint">Absatz:</p><div class="seg" data-par="' + i + '">' + [1,2,3,4,5,6].map(function(n){ return '<button data-p="' + n + '" class="' + (v.par === n ? 'sel' : '') + '">' + n + '</button>'; }).join('') + '</div>';
+    if (v.cf === 'f') h += '<input type="text" data-cor="' + i + '" placeholder="Korrektur auf Spanisch …" value="' + esc(v.cor) + '" autocomplete="off" spellcheck="false">';
+    h += '</div>';
+  });
+  h += '</div><div class="card"><span class="tag">A3 · 6 P.</span><p class="q">Responde a las preguntas con frases cortas.</p>';
+  A3.forEach(function(it, i){ h += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + (i + 1) + '. ' + it.q + '</p><input type="text" data-a3="' + i + '" value="' + esc(A('A3_' + i)) + '" autocomplete="off" spellcheck="false"></div>'; });
+  h += '</div><button class="btn" id="nx">Weiter zu Teil B ›</button>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){ b.onclick = function(){ setA('A1', +b.getAttribute('data-i')); partA(); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-rf] button'), function(b){ b.onclick = function(){ var i = b.parentNode.getAttribute('data-rf'); var v = A('A2_' + i) || {}; v.cf = b.getAttribute('data-v'); setA('A2_' + i, v); var y = window.scrollY; partA(); window.scrollTo(0, y); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-par] button'), function(b){ b.onclick = function(){ var i = b.parentNode.getAttribute('data-par'); var v = A('A2_' + i) || {}; v.par = +b.getAttribute('data-p'); setA('A2_' + i, v); var y = window.scrollY; partA(); window.scrollTo(0, y); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-cor]'), function(inp){ inp.oninput = function(){ var i = inp.getAttribute('data-cor'); var v = A('A2_' + i) || {}; v.cor = inp.value; setA('A2_' + i, v); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-a3]'), function(inp){ inp.oninput = function(){ setA('A3_' + inp.getAttribute('data-a3'), inp.value); }; });
+  $('nx').onclick = function(){ setTab('B'); };
+}
+
+function partB(){
+  var h = '<h1>Teil B · Gramática y vocabulario</h1>';
+  h += '<div class="card"><span class="tag" style="background:#30D158">B1 · 10 P.</span><p class="q">Un e-mail de Lena. Elige el verbo correcto y escríbelo en el pretérito indefinido. Usa los verbos solo una vez. ¡Ojo! Hay dos verbos de más.</p><div class="verbbox">' + VB.map(function(v){ return '<span>' + v + '</span>'; }).join('') + '</div>';
+  function g(i){ return '<span class="gn">(' + (i + 1) + ')</span><input type="text" data-b1="' + i + '" value="' + esc(A('B1_' + i)) + '" autocomplete="off" spellcheck="false">'; }
+  h += '<div class="letter">Hola, Marta:<br>En las vacaciones de verano ' + g(0) + ' (yo) dos semanas en Cádiz con mis primos. El primer día ' + g(1) + ' (yo) un curso de surf. ¡Fue difícil! Mis primos ' + g(2) + ' muchas fotos de mí. Por la tarde mi primo y yo ' + g(3) + ' al vóley en la playa. Allí ' + g(4) + ' (yo) a dos chicas de Sevilla muy simpáticas. Un día ' + g(5) + ' (nosotros) camisetas en el mercado. Mi prima ' + g(6) + ' muchos mensajes a sus amigos. El último día ' + g(7) + ' (nosotros) a casa en tren.<br>¿Y tú? ¿Te ' + g(8) + ' tu viaje a Londres? ¿Cuánto tiempo ' + g(9) + ' allí?<br>Un abrazo, Lena</div></div>';
+  h += '<div class="card"><span class="tag" style="background:#FF375F">B2 · 8 P.</span><p class="q">Responde a las preguntas con frases completas. Usa la información entre paréntesis.</p>';
+  B2.forEach(function(it, i){ h += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + (i + 1) + '. ' + it.q + ' <span class="hint">(' + it.c + ')</span></p><input type="text" data-b2="' + i + '" value="' + esc(A('B2_' + i)) + '" autocomplete="off" spellcheck="false"></div>'; });
+  h += '</div><div class="card"><span class="tag" style="background:#5E5CE6">B3 · 4 P.</span><p class="q">Completa con <i>en</i>, <i>hace</i>, <i>desde</i> o <i>desde hace</i>.</p>';
+  B3.forEach(function(it, i){ h += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + (i + 1) + '. ' + it.s.replace('___', '<b>' + (A('B3_' + i) ? esc(A('B3_' + i)) : '______') + '</b>') + '</p><div class="seg" data-b3="' + i + '">' + ['en','hace','desde','desde hace'].map(function(w){ return '<button class="' + (A('B3_' + i) === w ? 'sel' : '') + '">' + w + '</button>'; }).join('') + '</div></div>'; });
+  h += '</div><button class="btn" id="nx">Weiter zu Teil C ›</button>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(app.querySelectorAll('[data-b1]'), function(inp){ inp.oninput = function(){ setA('B1_' + inp.getAttribute('data-b1'), inp.value); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-b2]'), function(inp){ inp.oninput = function(){ setA('B2_' + inp.getAttribute('data-b2'), inp.value); }; });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-b3] button'), function(b){ b.onclick = function(){ setA('B3_' + b.parentNode.getAttribute('data-b3'), b.textContent); var y = window.scrollY; partB(); window.scrollTo(0, y); }; });
+  $('nx').onclick = function(){ setTab('C'); };
+}
+
+function partC(){
+  app.innerHTML = '<h1>Teil C · Expresión escrita</h1><div class="card"><span class="tag" style="background:#00C7BE">C · 30 P.</span><p class="q">Un e-mail a Lucía</p><p>Tu amiga mexicana Lucía quiere saber cómo fue tu primer día en un trabajo, en unas prácticas o en un trabajo de verano. Escríbele un e-mail (80 – 100 palabras). Cuenta:</p><p>• dónde y cuándo trabajaste,<br>• qué hiciste (mínimo tres cosas),<br>• con quién trabajaste,<br>• qué te gustó y qué no te gustó,<br>• un problema o algo especial.</p><p>Termina tu e-mail con una pregunta a Lucía.</p>' +
+    '<textarea id="tx" rows="13" spellcheck="false" placeholder="Hola, Lucía: …">' + esc(A('C')) + '</textarea><div class="wc" id="wc"></div><p class="hint">Deine E-Mail wird nach der Abgabe von deiner Lehrkraft wie in der Klausur korrigiert (Inhalt und Sprache). Du bekommst dazu ein eigenes Rückmeldeblatt.</p></div><button class="btn" id="nx">Weiter zur Abgabe ›</button>';
+  var tx = $('tx');
+  function wc(){ var n = tx.value.trim() ? tx.value.trim().split(/\s+/).length : 0; $('wc').textContent = n + ' Wörter'; }
+  tx.oninput = function(){ setA('C', tx.value); wc(); }; wc();
+  $('nx').onclick = function(){ setTab('end'); };
+}
+
+function submitView(){
+  var open = [];
+  if (A('A1') == null) open.push('A1');
+  A2.forEach(function(_, i){ var v = A('A2_' + i); if (!v || !v.cf || (v.cf === 'c' && !v.par) || (v.cf === 'f' && !norm(v.cor))) open.push('A2.' + (i + 1)); });
+  A3.forEach(function(_, i){ if (!norm(A('A3_' + i))) open.push('A3.' + (i + 1)); });
+  B1.forEach(function(_, i){ if (!norm(A('B1_' + i))) open.push('B1.' + (i + 1)); });
+  B2.forEach(function(_, i){ if (!norm(A('B2_' + i))) open.push('B2.' + (i + 1)); });
+  B3.forEach(function(_, i){ if (!A('B3_' + i)) open.push('B3.' + (i + 1)); });
+  if (!norm(A('C'))) open.push('C');
+  app.innerHTML = '<h1>Abgeben?</h1><div class="card">' + (open.length ? '<p><b>Noch offen:</b> ' + open.join(', ') + '</p><p class="hint">Du kannst oben zurück zu den Teilen wechseln.</p>' : '<p>✅ Du hast alle Aufgaben bearbeitet.</p>') +
+    '<p>Nach der Abgabe kannst du deine Antworten nicht mehr ändern.</p><button class="btn red" id="sub">✓ Jetzt abgeben und Korrektur ansehen</button></div>';
+  $('sub').onclick = function(){ if (!open.length || window.confirm('Es sind noch Aufgaben offen. Trotzdem abgeben?')) { S.submitted = Date.now(); save(); render(); } };
+}
+
+/* ======================= Korrektur ======================= */
+var IRR = /\b(fui|fuiste|fue|fuimos|fuisteis|fueron|tuve|tuviste|tuvo|tuvimos|tuvieron|estuve|estuviste|estuvo|estuvimos|estuvieron|hice|hiciste|hizo|hicimos|hicieron|pude|pudo|pudimos|pudieron|puse|puso|pusimos|di|dio|dimos|dieron|vi|vio|vimos|vieron)\b/g;
+var REG = /(?<!\p{L})\p{L}{2,}(é|ó|aste|asteis|aron|í|iste|ió|isteis|ieron)(?!\p{L})/gu;
+var NOREG = /^(también|después|aquí|allí|así|está|qué|cómo|más|sí|mí|tú|él|adiós|además|país|ahí|película|música|sábado|teléfono|número|cumpleaños|día|tía|todavía|lucía)$/;
+var CON = ['primero','después','despues','luego','por la mañana','por la tarde','al principio','pero','por eso','además','ademas','al final','porque','también','tambien'];
+var ERR = [
+  [/\b\w+astes\b/i, 'tú-Form ohne s: trabaj<b>aste</b>'],
+  [/\bme acuest[eé](?!\p{L})/iu, 'me <b>acosté</b> (kein Stammwechsel)'],
+  [/\byo fue\b/i, 'yo <b>fui</b>'],
+  [/\bantes \d+ (a[ñn]os|d[ií]as|meses|semanas)\b/i, '„vor …“ = <b>hace</b> …'],
+  [/(?<!\p{L})(jug[eé]|lleg[eé]|empez[eé]|sac[eé]|pag[eé])(?!\p{L})/iu, 'yo-Schreibung: ju<b>gu</b>é, lle<b>gu</b>é, empe<b>c</b>é, sa<b>qu</b>é, pa<b>gu</b>é'],
+  [/(?<!\p{L})(tení|tenió|hació|estaba)(?!\p{L})/iu, 'unregelmäßige Formen: tuve, tuvo, hizo, estuve'],
+  [/(?<!\p{L})(tuvé|estuvé|pudé|pusé|hicé)(?!\p{L})/iu, 'unregelmäßige Formen <b>ohne Akzent</b>'],
+  [/\bes en\b/i, 'Ort → <b>está</b> en']
+];
+var MERK = {
+  A: '<b>Lesen:</b> Zuerst global lesen (Worum geht es?). Bei richtig/falsch die Textstelle suchen – Ablenker benutzen Wörter aus dem Text. Korrektur: kurz die richtige Information (Ort, Zahl, Person). Kurzantworten: genau die zwei verlangten Infos.',
+  B1: '<table><tr><th></th><th>-ar</th><th>-er/-ir</th></tr><tr><td>yo</td><td>-é</td><td>-í</td></tr><tr><td>tú</td><td>-aste</td><td>-iste</td></tr><tr><td>él</td><td>-ó</td><td>-ió</td></tr><tr><td>nosotros</td><td>-amos</td><td>-imos</td></tr><tr><td>vosotros</td><td>-asteis</td><td>-isteis</td></tr><tr><td>ellos</td><td>-aron</td><td>-ieron</td></tr></table><p>Unregelmäßig (ohne Akzent): tuve, estuve, pude, puse, hice/hizo, di, fui/fue. Schreibung yo: llegué, jugué, empecé, saqué. Reflexiv: me quedé, se puso. <b>Zuerst Subjekt klären:</b> mi primo y yo = nosotros!</p>',
+  B2: '<b>Personenwechsel:</b> tú → yo (¿Fuiste? → Fui) · vosotros → nosotros (¿Comisteis? → Comimos) · él/ellos bleiben (¿Se conocieron? → Se conocieron). Immer ganzer Satz + Info aus der Klammer.',
+  B3: '<b>en</b> + Jahr (im Jahr) · <b>hace</b> + Zeitraum (vor) · <b>desde</b> + Zeitpunkt (seit) · <b>desde hace</b> + Zeitraum (seit)',
+  C: '<b>E-Mail:</b> Anrede – alle Leitpunkte der Reihe nach – Indefinido – Verbindungswörter (primero, después, pero, por eso, al final) – Frage – Gruß. 80–100 Wörter.'
+};
+var NOTES = ['6','5−','5','5+','4−','4','4+','3−','3','3+','2−','2','2+','1−','1','1+'];
+var LIM = [68,64.5,61,57.5,54,50,46.5,43,39.5,36,32,28.5,23.5,19,14];
+function np(p){ for (var i = 0; i < LIM.length; i++) if (p >= LIM[i]) return 15 - i; return 0; }
+function block(cls, html){ return '<div class="res ' + cls + '">' + html + '</div>'; }
+function verbAccentOK(raw, sol){ // Akzent auf Endung prüfen (wie in der Klausur: ½ P. Abzug)
+  var r = String(raw || '').trim().toLowerCase(); return r === sol.toLowerCase();
+}
+
+function grade(){
+  var R = { A:0, B1:0, B2:0, B3:0, C:0, html:{ A:'', B:'', C:'' } };
+  // A1
+  var a1 = A('A1'), ok1 = a1 === A1.right; R.A += ok1 ? 2 : 0;
+  R.html.A += '<div class="item first"><p class="q">A1 · ' + A1.q + '</p>' + block(ok1 ? 'ok' : 'bad', (ok1 ? '<b>Richtig (+2).</b> ' : '<b>0 P. Richtig ist b).</b> ') + A1.why) + '</div>';
+  // A2
+  A2.forEach(function(it, i){
+    var v = A('A2_' + i) || {}, p = 0, msg = '';
+    var cfOK = (v.cf === 'c') === it.c && !!v.cf;
+    if (cfOK) p++;
+    if (it.c) {
+      if (cfOK && v.par === it.par) { p++; msg = 'Richtig: correcto, Absatz ' + it.par + '.'; }
+      else msg = 'Lösung: <b>correcto</b> – steht in Absatz ' + it.par + '.' + (v.cf === 'c' && v.par !== it.par ? ' (Du hast Absatz ' + (v.par || '–') + ' angegeben.)' : '');
+    } else {
+      var cn = norm(v.cor);
+      if (cfOK && it.key.test(cn)) { p++; msg = 'Richtig: falso. Deine Korrektur passt.'; }
+      else msg = 'Lösung: <b>falso</b> – ' + it.sol + ' (Absatz ' + it.par + ')' + (cfOK ? ' Deine Korrektur enthält die entscheidende Information nicht.' : '');
+    }
+    R.A += p;
+    R.html.A += '<div class="item"><p class="q">A2.' + (i + 1) + ' · ' + it.s + '</p><p class="you">Deine Antwort: ' + (v.cf ? (v.cf === 'c' ? 'correcto' + (v.par ? ', Absatz ' + v.par : '') : 'falso – „' + esc(v.cor || '') + '“') : '—') + '</p>' + block(p === 2 ? 'ok' : p === 1 ? 'half' : 'bad', '<b>' + p + ' / 2.</b> ' + msg) + '</div>';
+  });
+  // A3
+  A3.forEach(function(it, i){
+    var n = norm(A('A3_' + i)), hits = it.keys.filter(function(k){ return k.test(n); }).length, p = Math.min(2, hits);
+    R.A += p;
+    R.html.A += '<div class="item"><p class="q">A3.' + (i + 1) + ' · ' + it.q + '</p><p class="you">Deine Antwort: „' + esc(A('A3_' + i) || '—') + '“</p>' + block(p === 2 ? 'ok' : p === 1 ? 'half' : 'bad', '<b>' + p + ' / 2.</b> Mögliche Antwort: ' + it.sol) + '</div>';
+  });
+  // B1
+  R.html.B += '<h2>B1 · Verben wählen</h2>';
+  B1.forEach(function(it, i){
+    var raw = A('B1_' + i), n = norm(raw), p = 0, msg;
+    if (it.a.indexOf(n) !== -1) { p = verbAccentOK(raw, it.sol) ? 1 : .5; msg = p === 1 ? 'Richtig.' : 'Richtige Form, aber Akzent fehlt: <b>' + it.sol + '</b> (½ P.). In der Klausur zählt der Akzent!'; }
+    else msg = 'Lösung: <b>' + it.sol + '</b> (' + it.inf + ' · ' + it.p + '). ' + it.why;
+    R.B1 += p;
+    R.html.B += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">(' + (i + 1) + ') Deine Antwort: „' + esc(raw || '—') + '“</p>' + block(p === 1 ? 'ok' : p ? 'half' : 'bad', '<b>' + fmt(p) + ' / 1.</b> ' + msg) + '</div>';
+  });
+  // B2
+  R.html.B += '<h2 style="margin-top:18px">B2 · Fragen beantworten</h2>';
+  B2.forEach(function(it, i){
+    var n = norm(A('B2_' + i)), v = it.verb.test(n), r = it.rest.test(n), p = (v ? 1 : 0) + (v && r ? 1 : 0);
+    R.B2 += p;
+    R.html.B += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + it.q + ' (' + it.c + ')</p><p class="you">Deine Antwort: „' + esc(A('B2_' + i) || '—') + '“</p>' + block(p === 2 ? 'ok' : p ? 'half' : 'bad', '<b>' + p + ' / 2.</b> ' + (p === 2 ? 'Richtig.' : 'Lösung: ' + it.sol + ' – ' + it.why + (v && !r ? ' Die Information aus der Klammer fehlt.' : ''))) + '</div>';
+  });
+  // B3
+  R.html.B += '<h2 style="margin-top:18px">B3 · Zeitangaben</h2>';
+  B3.forEach(function(it, i){
+    var ok = A('B3_' + i) === it.a; R.B3 += ok ? 1 : 0;
+    R.html.B += '<div class="item' + (i === 0 ? ' first' : '') + '"><p class="q">' + it.s.replace('___', '<b>' + esc(A('B3_' + i) || '___') + '</b>') + '</p>' + block(ok ? 'ok' : 'bad', '<b>' + (ok ? 1 : 0) + ' / 1.</b> ' + (ok ? 'Richtig. ' : 'Lösung: <b>' + it.a + '</b>. ') + it.why) + '</div>';
+  });
+  // C – Schätzung
+  var t = A('C') || '', low = t.toLowerCase(), w = t.trim() ? t.trim().split(/\s+/).length : 0;
+  var forms = {}; (low.match(IRR) || []).forEach(function(f){ forms[f] = 1; }); (low.match(REG) || []).forEach(function(f){ if (!NOREG.test(f)) forms[f] = 1; });
+  var nf = Object.keys(forms).length, nc = CON.filter(function(c){ return low.indexOf(c) !== -1; }).length;
+  var errs = ERR.filter(function(e){ return e[0].test(t); });
+  var inh = [
+    ['Anrede und Gruß', /^\s*(hola|querid)/i.test(t) && /(abrazo|saludos|besos|hasta pronto)/i.test(t), 1],
+    ['Wo und wann', /\b(en un|en una|en el|en la)\b/i.test(t) && /\b(ayer|el lunes|el martes|el sábado|el sabado|el verano|el año pasado|el ano pasado|la semana pasada|hace|en (junio|julio|agosto))\b/i.test(t), 2],
+    ['Mindestens drei Tätigkeiten im Indefinido', nf >= 5, 3],
+    ['Mit wem', /\bcon (mi|mis|un|una|unos|unas|el|la|los|las|otros|otras)\b/i.test(t), 1],
+    ['Was gefallen und was nicht gefallen hat', /gust|encant/i.test(t) && /no me gust/i.test(t), 1],
+    ['Problem oder etwas Besonderes', /problema|especial|sorpresa/i.test(t), 1],
+    ['Frage an Lucía', /\?/.test(t), 1]
+  ];
+  var pInh = inh.reduce(function(a, x){ return a + (x[1] ? x[2] : 0); }, 0);
+  var korr = w < 30 ? 0 : Math.max(0, Math.min(10, (nf >= 8 ? 8 : nf >= 5 ? 6 : nf >= 3 ? 4 : 2) + (w >= 80 ? 2 : 0) - errs.length * 2));
+  var wort = w < 30 ? 0 : (w >= 80 ? 4 : w >= 60 ? 3 : 2);
+  var aufbau = w < 30 ? 0 : Math.min(5, 1 + nc);
+  R.C = pInh + korr + wort + aufbau;
+  R.html.C = '<div class="item first"><p class="hint">Das ist eine <b>erste Einschätzung</b> nach dem Klausurraster. Die vollständige Korrektur mit allen Fehlern bekommst du von deiner Lehrkraft, wenn du deinen Text unten abgibst.</p></div>' +
+    '<h2>Inhalt · ' + pInh + ' / 10</h2>' + inh.map(function(x){ return '<div class="check"><span>' + (x[1] ? '✅' : '❌') + '</span><span>' + x[0] + ' (' + x[2] + ' P.)</span></div>'; }).join('') +
+    '<h2 style="margin-top:14px">Sprache · ' + (korr + wort + aufbau) + ' / 20 (geschätzt)</h2>' +
+    '<div class="check"><span>📏</span><span>Länge: ' + w + ' Wörter ' + (w >= 80 && w <= 100 ? '✓' : '(Ziel 80–100)') + '</span></div>' +
+    '<div class="check"><span>⏪</span><span>' + nf + ' verschiedene Indefinido-Formen erkannt' + (nf ? ': ' + Object.keys(forms).slice(0, 10).join(', ') : '') + '</span></div>' +
+    '<div class="check"><span>🔗</span><span>' + nc + ' Verbindungswörter</span></div>' +
+    (errs.length ? block('bad', '<b>Typische Fehler gefunden (je −2 P. Korrektheit):</b><br>' + errs.map(function(e){ return '• ' + e[1]; }).join('<br>')) : block('ok', 'Keine typischen Fehler gefunden.')) +
+    '<details class="merk" open><summary>📝 Musterlösung</summary><p><i>Hola, Lucía: ¿Qué tal? El verano pasado trabajé dos semanas en un supermercado en mi barrio. El primer día empecé a las ocho. Primero llevé cajas y después preparé la fruta. Por la tarde trabajé en la caja con una compañera muy simpática. Me gustó mucho el equipo, pero no me gustó el horario: ¡terminé a las nueve de la noche! Al final tuve un problema: un cliente no pudo pagar con su tarjeta y yo no pude ayudarlo. Mi jefe me ayudó. ¿Y tú? ¿Ya trabajaste en vacaciones? Un abrazo, Tom</i></p><p class="hint">Wörter: la caja (hier) die Kasse · el equipo das Team · el horario die Arbeitszeit · la tarjeta die Karte</p></details>';
+  return R;
+}
+
+function results(){
+  $('timer').textContent = 'abgegeben'; $('timer').classList.remove('warn');
+  $('ht').textContent = 'Korrektur · Übungsklausur';
+  var R = grade(), B = R.B1 + R.B2 + R.B3, T = R.A + B + R.C, n = np(T);
+  var areas = [['A','Teil A · Lesen',R.A,20],['B1','B1 · Verbformen',R.B1,10],['B2','B2 · Fragen beantworten',R.B2,8],['B3','B3 · Zeitangaben',R.B3,4],['C','Teil C · Schreiben (vorläufig)',R.C,30]];
+  var rows = areas.map(function(a){ var q = a[2] / a[3], c = q >= .8 ? 'g' : q >= .5 ? 'y' : 'r'; return '<div class="row"><span>' + a[1] + '</span><span class="amp ' + c + '">' + fmt(a[2]) + ' / ' + a[3] + ' · ' + (q >= .8 ? 'kannst du ✓' : q >= .5 ? 'fast' : 'noch üben') + '</span></div>'; }).join('');
+  var weak = areas.filter(function(a){ return a[2] / a[3] < .8; });
+  var plan = weak.length ? weak.map(function(a){ return '<details class="merk"><summary>📌 ' + a[1] + '</summary><div>' + MERK[a[0]] + '</div></details>'; }).join('') : '<p>Alles grün – super vorbereitet! 🎉</p>';
+  var mins = S.started ? Math.round(((S.submitted || Date.now()) - S.started) / 60000) : 0;
+  app.innerHTML = '<div class="card" style="text-align:center"><p class="sub">Ergebnis der Übungsklausur</p><div class="big">' + n + '</div><p><b>Notenpunkte</b> · Note <b>' + NOTES[n] + '</b></p><p class="sub">' + fmt(T) + ' von 72 Punkten · Bearbeitungszeit ' + mins + ' Min.</p></div>' +
+    '<div class="card"><h2>Deine Bereiche</h2>' + rows + '</div>' +
+    '<div class="card"><h2>Das übst du bis zur Klausur</h2>' + plan + '</div>' +
+    '<div class="card"><h2>Teil A · Lesen · ' + fmt(R.A) + ' / 20</h2>' + R.html.A + '</div>' +
+    '<div class="card"><h2 style="margin-bottom:0">Teil B · Grammatik · ' + fmt(B) + ' / 22</h2>' + R.html.B + '</div>' +
+    '<div class="card"><h2>Teil C · Schreiben · ' + fmt(R.C) + ' / 30</h2>' + R.html.C + '</div>' +
+    '<div class="card" style="border:2px solid #00C7BE"><h2>✉️ Deine E-Mail abgeben</h2><p>Damit deine Lehrkraft Teil C vollständig korrigieren kann, gib deinen Text in Teams ab:</p><p>1. Tippe auf <b>Text kopieren</b> (oder <b>Als Datei speichern</b>).<br>2. Füge ihn in der Teams-Aufgabe „Übungsklausur – Teil C“ ein bzw. lade die Datei hoch.</p><button class="btn" id="cp">📋 Text kopieren</button><button class="btn sec" id="dl">⬇︎ Als Datei speichern</button><div id="cpfb"></div></div>' +
+    '<div class="shot">📸 <b>Mach außerdem einen Screenshot vom Ergebnis oben</b> und lade ihn in Teams hoch.</div>' +
+    '<button class="btn sec" id="again">↺ Übungsklausur neu starten</button>';
+  var payload = 'Übungsklausur Unidad 6 – Teil C\nVorname: ' + (S.name || '') + '\nAbgabe: ' + new Date(S.submitted).toLocaleString('de-DE') + '\nWörter: ' + ((A('C') || '').trim() ? (A('C') || '').trim().split(/\s+/).length : 0) + '\nPunkte Teil A+B (automatisch): ' + fmt(R.A + B) + ' / 42\n\n' + (A('C') || '');
+  $('cp').onclick = function(){
+    function okMsg(){ $('cpfb').innerHTML = block('ok', '✓ Kopiert! Jetzt in Teams einfügen.'); }
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = payload; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); okMsg(); } catch (e) { $('cpfb').innerHTML = block('half', 'Kopieren hat nicht geklappt – markiere den Text in Teil C und kopiere ihn von Hand.'); } ta.remove(); }
+    try { navigator.clipboard.writeText(payload).then(okMsg, fallback); } catch (e) { fallback(); }
+  };
+  $('dl').onclick = function(){
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'text/plain;charset=utf-8' })); a.download = 'Uebungsklausur_TeilC_' + String(S.name || 'Name').replace(/[^\p{L}0-9]+/gu, '_') + '.txt'; document.body.appendChild(a); a.click(); a.remove(); $('cpfb').innerHTML = block('ok', '✓ Datei gespeichert. Lade sie in Teams hoch.'); }
+    catch (e) { $('cpfb').innerHTML = block('half', 'Speichern nicht möglich – nutze „Text kopieren“.'); }
+  };
+  $('again').onclick = function(){ if (window.confirm('Alle Antworten löschen und neu starten?')) { S = { a: {} }; save(); tab = 'start'; render(); } };
+}
+
+/* ======================= Timer ======================= */
+setInterval(function(){
+  if (!S.started || S.submitted) return;
+  var left = 90 * 60 - Math.floor((Date.now() - S.started) / 1000);
+  var el = $('timer'), neg = left < 0, a = Math.abs(left);
+  el.textContent = (neg ? '+' : '') + Math.floor(a / 60) + ':' + ('0' + (a % 60)).slice(-2);
+  el.classList.toggle('warn', left < 600);
+}, 1000);
+
+render();
+})();
+</script>
+</body>
+</html>
