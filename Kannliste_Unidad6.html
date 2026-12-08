@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>Klausur-Check · Unidad 6 · Perú – un país andino</title>
+<style>
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#6E6E73; --ink3:#AEAEB2; --line:#E5E5EA; --soft:#F2F2F7;
+  --blue:#0066CC; --blueBg:#E8F1FD; --green:#1E7A35; --greenBg:#E7F6EC; --orange:#B84A00; --orangeBg:#FFF2E5;
+  --red:#C9142B; --redBg:#FDECEE; --purple:#6A3FB5; --purpleBg:#F1ECFB;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;font-size:17px}
+body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:620px;margin:0 auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:14px}
+a{color:var(--blue);text-decoration:none}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.02em}
+h2{font-size:22px;letter-spacing:-.01em}
+h3{font-size:17px}
+.es{font-weight:650}
+.small{font-size:14px;color:var(--ink2)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px}
+.anim{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:13px;font-weight:650;white-space:nowrap}
+.chip.blue{background:var(--blueBg);color:var(--blue)} .chip.green{background:var(--greenBg);color:var(--green)}
+.chip.orange{background:var(--orangeBg);color:var(--orange)} .chip.red{background:var(--redBg);color:var(--red)}
+.chip.dark{background:var(--ink);color:#fff} .chip.purple{background:var(--purpleBg);color:var(--purple)}
+.primary{min-height:54px;border-radius:16px;border:none;background:var(--ink);color:#fff;font:700 17px var(--font);cursor:pointer;width:100%;padding:0 18px}
+.primary.blue{background:var(--blue)}
+.primary:disabled{opacity:.25;cursor:default}
+.secondary{min-height:50px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 16px var(--font);cursor:pointer;width:100%;padding:0 16px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:none;background:none;color:var(--blue);font:600 17px var(--font);cursor:pointer;padding:0 4px}
+.rule{border-left:5px solid var(--blue);background:var(--blueBg);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}
+.rule.orange{border-color:var(--orange);background:var(--orangeBg)}
+.rule.green{border-color:var(--green);background:var(--greenBg)}
+table.t{border-collapse:collapse;width:100%}
+table.t td,table.t th{padding:7px 8px;border-top:1px solid var(--line);font-size:15px;text-align:left;vertical-align:top}
+table.t th{border-top:none;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+table.t tr:first-child td{border-top:none}
+.ring{position:relative;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bar .track{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;transition:width .8s ease}
+.alert{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.alert.warn{background:var(--orangeBg);color:#6B2A00;border:1.5px solid #FFD2AD}
+.alert.good{background:var(--greenBg);color:#0F4D21}
+.alert b{font-size:17px} .alert p{font-size:15px;line-height:1.45}
+/* task engine */
+.prompt{font-size:20px;line-height:1.35;font-weight:650;letter-spacing:-.01em}
+.prompt .es{color:var(--blue)}
+.sub{font-size:14px;color:var(--ink2);line-height:1.4;margin-top:-6px}
+.sentence{font-size:20px;line-height:1.55;font-weight:500;background:var(--soft);border-radius:14px;padding:14px}
+.blank{display:inline-block;min-width:64px;border-bottom:2.5px solid var(--ink3);text-align:center;color:var(--blue);font-weight:700;padding:0 4px;line-height:1.3}
+.blank.ok{color:var(--green);border-color:var(--green)} .blank.no{color:var(--red);border-color:var(--red)}
+.opts{display:flex;flex-direction:column;gap:9px} .opts.chips{flex-direction:row;flex-wrap:wrap}
+.btn-opt{display:flex;align-items:center;gap:10px;min-height:52px;width:100%;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:600 17px var(--font);color:var(--ink);text-align:left;cursor:pointer;transition:all .2s}
+.chips .btn-opt{width:auto;min-width:68px;justify-content:center;padding:10px 16px}
+.btn-opt.ok{border-color:var(--green);background:var(--greenBg);color:#0F4D21}
+.btn-opt.no{border-color:var(--red);background:var(--redBg);color:var(--red)}
+.btn-opt.dim{opacity:.4}
+input.txt{width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:600 19px var(--font);color:var(--ink);outline:none}
+input.txt:focus{border-color:var(--blue)} input.txt.ok{border-color:var(--green);background:var(--greenBg)} input.txt.no{border-color:var(--red);background:var(--redBg)}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;animation:in .3s ease}
+.fb.ok{background:var(--greenBg);color:#0F4D21} .fb.no{background:var(--redBg);color:#7A0C1B}
+.fb b{font-size:17px} .fb p{font-size:15px;line-height:1.45}
+.fb .acc{background:#fff;border-radius:10px;padding:7px 10px;font-size:14px;color:var(--orange);font-weight:600}
+.segs{display:grid;gap:4px} .seg{height:6px;border-radius:3px;background:#E1E1E6} .seg.cur{background:var(--ink3)} .seg.ok{background:var(--green)} .seg.no{background:var(--red)}
+.foot{text-align:center;font-size:13px;color:var(--ink3);padding:10px 0}
+
+
+.hero{display:flex;gap:16px;align-items:center}
+.hero .txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.topics{display:flex;flex-direction:column;gap:10px}
+.topic{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px;border:1.5px solid transparent;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.topic:active{transform:scale(.99)}
+.topic .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.topic .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.topic .mid b{font-size:16px;line-height:1.25}
+.topic .meta{display:flex;gap:6px;flex-wrap:wrap}
+.topic .pct{flex:none;text-align:right;font-weight:800;font-size:18px;min-width:52px}
+.topic .pct span{display:block;font-size:12px;color:var(--ink2);font-weight:600}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lnk{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);color:var(--ink)}
+.lnk .em{font-size:28px}
+.lnk b{font-size:16px}
+.games{display:flex;flex-direction:column;gap:6px}
+.game{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.game .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--ink2)}
+.game.off{opacity:.45}
+.game .t{flex:1;font-size:15px;font-weight:600}
+.game .go{color:var(--blue);font-weight:700}
+.sheet{display:flex;flex-direction:column;gap:10px}
+.sheet h4{font-size:15px;margin-top:4px}
+.sheet p,.sheet li{font-size:15px;line-height:1.5}
+.sheet ul{padding-left:18px}
+.prog{display:flex;flex-direction:column;gap:6px}
+.stufe{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);font-weight:600}
+
+/* Lernteil */
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;margin-right:8px}
+.sec h3{display:flex;align-items:center;font-size:18px}
+.ex{margin-top:8px;background:#fff;border:1.5px dashed var(--ink3);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.5}
+.ex u{text-decoration:none;border-bottom:2px solid var(--green);color:var(--green);font-weight:700}
+.kbox{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}
+.steps{display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:12px;align-items:flex-start}
+.st .n{flex:none;width:30px;height:30px;border-radius:10px;background:var(--blueBg);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center}
+.st div{font-size:15px;line-height:1.5}
+.st div b:first-child{display:block;font-size:16px;margin-bottom:2px}
+.merk{background:linear-gradient(160deg,#FFFFFF,#F7F8FC);border:2px solid var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.merk .mt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.mb-cap{font-size:15px;line-height:1.5;text-align:center}
+.mb-box{border-radius:14px;padding:12px 14px;background:var(--soft);font-size:15px;line-height:1.55}
+.mb-box.orange{background:var(--orangeBg)} .mb-box.blue{background:var(--blueBg)} .mb-box.green{background:var(--greenBg)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pills span{background:#fff;border-radius:999px;padding:5px 12px;font-weight:750;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boot{display:flex;flex-direction:column;gap:6px}
+.boot .bt{font-weight:800;font-size:17px;text-align:center}
+.boot .bt span{color:var(--orange);font-size:14px}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.bc{padding:7px 6px;text-align:center;display:flex;flex-direction:column;border:1px solid transparent}
+.bc span{font-size:11px;color:var(--ink2)} .bc b{font-size:16px}
+.bc.in{background:var(--orangeBg)} .bc.in b{color:var(--orange)}
+.bc.in.t{border-radius:12px 12px 0 0} .bc.in.r{border-radius:0 12px 12px 0}
+.bc.out b{color:var(--ink)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.door{border-radius:18px 18px 8px 8px;padding:14px 6px 10px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.door .di{font-size:30px} .door b{font-size:21px} .door span{font-size:13px;font-weight:650} .door small{font-size:11px;color:var(--ink2);line-height:1.3}
+.door.g{background:var(--greenBg)} .door.g b{color:var(--green)}
+.door.o{background:var(--orangeBg)} .door.o b{color:var(--orange)}
+.door.b{background:var(--blueBg)} .door.b b{color:var(--blue)}
+.cg{color:var(--green)} .co{color:var(--orange)} .cb{color:var(--blue)}
+.col-el,.col-la{display:flex;flex-direction:column;gap:5px;border-radius:16px;padding:10px}
+.col-el{background:var(--blueBg)} .col-la{background:var(--redBg)}
+.col-el .ch,.col-la .ch{font-size:22px;font-weight:900;text-align:center;letter-spacing:.05em}
+.col-el .ch{color:var(--blue)} .col-la .ch{color:var(--red)}
+.col-el span,.col-la span{background:#fff;border-radius:10px;padding:5px 8px;font-size:14px;font-weight:650}
+.mb-tab{border-collapse:separate;border-spacing:0 4px;width:100%}
+.mb-tab th{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 8px}
+.mb-tab td{background:var(--soft);padding:8px;font-size:15px;font-weight:650}
+.mb-tab td:first-child{border-radius:10px 0 0 10px;color:var(--ink2);font-weight:600} .mb-tab td:last-child{border-radius:0 10px 10px 0}
+.mb-tab td b{color:var(--orange)}
+.mb-tab tr.cham td{background:var(--greenBg)} .mb-tab tr.cham td b{color:var(--green)}
+.quad{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px}
+.quad .qh{font-size:12px;font-weight:800;color:var(--ink2);text-transform:uppercase;display:flex;align-items:center;justify-content:center}
+.quad .qc{border-radius:14px;padding:16px 6px;text-align:center;font-size:19px;font-weight:650}
+.quad .qc b{font-size:22px}
+.quad .qc.m{background:var(--blueBg)} .quad .qc.m b{color:var(--blue)}
+.quad .qc.f{background:var(--redBg)} .quad .qc.f b{color:var(--red)}
+.eqs{display:flex;flex-direction:column;gap:8px}
+.eq{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700;color:var(--ink2)}
+.eq span{background:var(--soft);border-radius:12px;padding:6px 14px;color:var(--ink)}
+.eq b{background:var(--ink);color:#fff;border-radius:12px;padding:6px 16px;font-size:26px}
+.eq.lite b{background:var(--soft);color:var(--ink);font-size:22px}
+.pinrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pin{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.pin div{font-size:18px} .pin b{font-size:15px} .pin span{font-size:12px;color:var(--ink2)}
+.flow3{display:flex;align-items:center;gap:4px}
+.flow3 div{flex:1;background:var(--soft);border-radius:14px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.flow3 span{font-size:24px} .flow3 b{font-size:14px} .flow3 small{font-size:11px;color:var(--ink2)}
+.flow3 i{font-style:normal;color:var(--ink3);font-weight:800}
+.ficha{border:2px solid var(--ink);border-radius:14px;padding:12px;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.ficha b{letter-spacing:.1em} .ficha span{font-weight:800} .ficha em{color:var(--ink2);font-size:13px}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.lr{display:flex;align-items:center;gap:12px;border-radius:14px;padding:10px 14px}
+.lr b{font-size:20px;min-width:70px} .lr span{font-size:15px}
+.lr.a{background:var(--blueBg)} .lr.b{background:var(--purpleBg);margin-left:16px} .lr.c{background:var(--greenBg);margin-left:32px} .lr.d{background:var(--orangeBg);margin-left:48px}
+.err{display:flex;flex-direction:column;gap:8px}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.er .w,.er .r{border-radius:12px;padding:8px 10px;font-size:15px;font-weight:650}
+.er .w{background:var(--redBg);color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.er .r{background:var(--greenBg);color:var(--green)}
+.er .why{grid-column:1 / -1;font-size:13px;color:var(--ink2);margin:-2px 2px 4px}
+details.more{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+details.more summary{font-weight:700;cursor:pointer;min-height:30px;display:flex;align-items:center}
+.ktab{display:flex;flex-direction:column;gap:6px}
+.krow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:15px}
+.krow .kn{flex:none;width:34px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.krow .kt{flex:1} .krow .kp{font-weight:800;font-size:14px}
+.howto{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.howto div{background:var(--soft);border-radius:14px;padding:10px;font-size:14px;line-height:1.4}
+.howto b{display:block;font-size:15px}
+
+
+.groups{display:flex;flex-direction:column;gap:18px}
+.decks{display:flex;flex-direction:column;gap:8px}
+.deck{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);border:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.deck .ic{flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--soft)}
+.deck .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.deck .mid b{font-size:16px}
+.deck .cnt{flex:none;font-weight:800;font-size:15px;color:var(--ink2)}
+.flip{perspective:1200px;height:300px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--blueBg)}
+.face .lbl{position:absolute;top:14px;left:16px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.face .big{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.2}
+.face .mid2{font-size:19px;font-weight:600;line-height:1.4}
+.face .note{font-size:15px;color:var(--ink2);line-height:1.45}
+.face .tap{position:absolute;bottom:14px;font-size:13px;color:var(--ink3)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns button{min-height:58px;border-radius:16px;border:none;font:700 17px var(--font);cursor:pointer}
+.no2{background:var(--orangeBg);color:var(--orange)} .yes2{background:var(--greenBg);color:var(--green)}
+.btns button:disabled{opacity:.35}
+.dir{display:flex;gap:6px;background:var(--soft);border-radius:12px;padding:4px}
+.dir button{flex:1;min-height:40px;border:none;border-radius:9px;background:none;font:650 14px var(--font);color:var(--ink2);cursor:pointer}
+.dir button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.speak{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 14px var(--font);color:var(--ink2);cursor:pointer}
+
+
+.top{position:sticky;top:0;z-index:5;background:rgba(245,245,247,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0 -16px;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;min-width:0}
+.top .ttl b{display:block;font-size:15px}
+.top .ttl span{font-size:12px;color:var(--ink2)}
+.timer{font:800 18px var(--font);font-variant-numeric:tabular-nums;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:none;cursor:pointer;color:var(--ink)}
+.timer.run{color:var(--blue)} .timer.over{color:#fff;background:var(--red)}
+.pts{font:800 15px var(--font);background:var(--ink);color:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.aufg{gap:14px}
+.aufg .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.aufg .head h2{font-size:19px;line-height:1.25}
+.aufg .head .p{flex:none;font-weight:800;font-size:14px;background:var(--soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.aufg .head .p.done{background:var(--greenBg);color:var(--green)}
+.instr{font-size:15px;color:var(--ink2);line-height:1.45}
+.instr i{color:var(--ink)}
+.text{background:var(--soft);border-radius:16px;padding:16px;font-size:16px;line-height:1.6}
+.text .post{background:#fff;border-radius:12px;padding:12px;margin-top:10px}
+.text .post b{color:var(--blue)}
+.fn{font-size:13px;color:var(--ink2);line-height:1.5}
+textarea,input.gi,select{font:600 16px var(--font);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
+textarea{width:100%;min-height:74px;padding:10px 12px;resize:vertical;line-height:1.4}
+textarea:focus,input.gi:focus{border-color:var(--blue)}
+input.gi{min-width:96px;width:auto;padding:5px 8px;margin:2px 0;font-size:16px;text-align:center}
+input.gi.ok{border-color:var(--green);background:var(--greenBg)} input.gi.no{border-color:var(--red);background:var(--redBg)}
+.gaptext{font-size:17px;line-height:2.25}
+.gaptext .hint{font-size:13px;color:var(--ink2);font-style:italic}
+.gaptext .sol{font-size:13px;color:var(--green);font-weight:700;margin-left:3px}
+.q{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:none}
+.q .ql{font-weight:650;font-size:16px}
+.mcopt{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.mcopt input{width:20px;height:20px;accent-color:var(--blue)}
+.mcopt.ok{border-color:var(--green);background:var(--greenBg)} .mcopt.no{border-color:var(--red);background:var(--redBg)}
+.musterbox{display:none;flex-direction:column;gap:8px;background:var(--greenBg);border-radius:14px;padding:12px 14px}
+.musterbox.show{display:flex}
+.musterbox .m{font-size:15px;line-height:1.5;color:#0F4D21}
+.crit{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;padding:6px 0;cursor:pointer}
+.crit input{width:22px;height:22px;flex:none;accent-color:var(--green);margin-top:1px}
+.crit .cp{flex:none;font-weight:800;color:var(--green)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pic{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:8px}
+.pic .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pic .e{font-size:26px;flex:none}
+.pic .de{font-size:11px;color:var(--ink2);display:block}
+.pic input.gi{width:100%;text-align:left;min-width:0}
+.row6{display:flex;flex-direction:column;gap:4px}
+.row6 label{font-size:14px;font-weight:700;color:var(--ink2)}
+.row6 input.gi{width:100%;text-align:left}
+.row6 .msg{font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:140px}
+.override{font-size:13px;color:var(--blue);background:none;border:none;text-decoration:underline;cursor:pointer;padding:2px 0;text-align:left;font-family:var(--font)}
+.res-bar{display:flex;flex-direction:column;gap:4px}
+.res-bar .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink2)}
+.teacher{display:none}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .top,.actions,.override,.noprint,.foot{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;page-break-inside:avoid;border-radius:8px;padding:10px 14px}
+  .text{background:#fff;border:1px solid #ddd}
+  .text .post{border:1px solid #eee}
+  textarea{border:none;border-bottom:1px solid #999;border-radius:0;min-height:70px;background:repeating-linear-gradient(#fff 0 26px,#bbb 26px 27px)}
+  input.gi{border:none;border-bottom:1px solid #555;border-radius:0;background:#fff!important}
+  .mcopt{border:none;min-height:0;padding:2px 0}
+  .pic{background:#fff;border:1px solid #ddd}
+  .musterbox{display:none!important}
+  body.loesung .musterbox{display:flex!important}
+  .teacher{display:block}
+}
+/* ---------- App-Rahmen ---------- */
+.wrap{padding-bottom:110px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:620px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:var(--ink2);font-size:11.5px;font-weight:650}
+.tabs a span{font-size:22px;line-height:1;filter:grayscale(1);opacity:.65}
+.tabs a.on{color:var(--blue);background:var(--blueBg)}
+.tabs a.on span{filter:none;opacity:1}
+@media print{.tabs{display:none!important}.wrap{padding-bottom:0}}
+
+/* ---------- Lernweg ---------- */
+.hero2{display:flex;gap:16px;align-items:center}
+.hero2 .txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.calm{font-size:16px;line-height:1.5}
+.now{background:linear-gradient(150deg,#0066CC,#3A8DFF);color:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,102,204,.25)}
+.now .kicker{color:rgba(255,255,255,.8)}
+.now h2{font-size:24px;display:flex;gap:10px;align-items:center}
+.now p{font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.now .go{min-height:56px;border-radius:16px;border:none;background:#fff;color:var(--blue);font:800 18px var(--font);cursor:pointer;width:100%}
+.now.done{background:linear-gradient(150deg,#1E7A35,#2FA24D);box-shadow:0 10px 30px rgba(30,122,53,.25)}
+.now.done .go{color:var(--green)}
+.path{display:flex;flex-direction:column;position:relative}
+.stn{display:flex;gap:14px;align-items:stretch;text-align:left;background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0;width:100%}
+.stn .rail{flex:none;width:44px;display:flex;flex-direction:column;align-items:center}
+.stn .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--ink2);flex:none;position:relative;z-index:1}
+.stn .line{flex:1;width:3px;background:var(--line);margin:2px 0;min-height:14px}
+.stn:last-child .line{visibility:hidden}
+.stn .box{flex:1;min-width:0;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;align-items:center;gap:10px}
+.stn .box .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.stn .box b{font-size:16px}
+.stn .box .meta{font-size:13px;color:var(--ink2)}
+.stn .st2{flex:none;font-size:13px;font-weight:800;text-align:right}
+.stn.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.stn.done .line{background:var(--green)}
+.stn.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--blueBg)}
+.stn.cur .box{box-shadow:0 0 0 2px var(--blue),0 6px 18px rgba(0,102,204,.12)}
+.stn.goal .dot{background:var(--ink);border-color:var(--ink);color:#fff}
+.tips{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tips div{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.tips div span:first-child{flex:none;font-size:20px}
+
+/* ---------- Schritt-für-Schritt ---------- */
+.flowtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fsegs{display:flex;gap:4px}
+.fsegs i{flex:1;height:6px;border-radius:3px;background:#E1E1E6}
+.fsegs i.ok{background:var(--green)} .fsegs i.cur{background:var(--blue)}
+.flabel{display:flex;justify-content:space-between;font-size:13px;font-weight:650;color:var(--ink2)}
+.goalbox{background:var(--greenBg);color:#0F4D21;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}
+.big2{font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.stepbody{font-size:17px;line-height:1.6}
+.stepbody .small{font-size:14px}
+.known{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.known span{font-size:14px;color:var(--ink2)} .known span b{color:var(--green)}
+.navbtns{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.navbtns.one{grid-template-columns:1fr}
+.pair{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.pair:first-of-type{border-top:none}
+.pair .pq{font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .two button{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:650 16px var(--font);color:var(--ink);cursor:pointer;padding:8px 10px}
+.pair .two button.ok{border-color:var(--green);background:var(--greenBg);color:#0F4D21}
+.pair .two button.no{border-color:var(--red);background:var(--redBg);color:var(--red);text-decoration:line-through}
+.pair .why2{font-size:14px;color:var(--ink2);display:none}
+.pair.answered .why2{display:block}
+.linkrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:600;min-height:48px}
+.linkrow .ic2{font-size:20px} .linkrow .t2{flex:1} .linkrow .r2{color:var(--ink2);font-weight:800}
+
+/* ---------- Spiele ---------- */
+.glist{display:flex;flex-direction:column;gap:8px}
+.grow2{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04);color:var(--ink);min-height:58px}
+.grow2 .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.grow2 .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-weight:650;font-size:15px}
+.grow2 .t span{font-size:12px;color:var(--ink2);font-weight:600}
+.grow2 .np2{flex:none;font-weight:800;font-size:15px;min-width:48px;text-align:right}
+.levels{display:flex;flex-direction:column;gap:8px}
+.lv{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.lv i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;font-size:14px}
+.lv div{display:flex;flex-direction:column} .lv b{font-size:15px} .lv span{font-size:13px;color:var(--ink2)}
+.stufe2{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);font-weight:650}
+.kind2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+
+/* ---------- Zuordnen und Satzbau ---------- */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.tile{min-height:54px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:600 16px var(--font);color:var(--ink);cursor:pointer;transition:all .2s;text-align:center}
+.tile.sel{border-color:var(--blue);background:var(--blueBg);color:var(--blue)}
+.tile.done{border-color:var(--green);background:var(--greenBg);color:#0F4D21;opacity:.75;cursor:default}
+.tile.bad{animation:shake .4s ease;border-color:var(--red);background:var(--redBg)}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.build{min-height:62px;border-radius:14px;border:2px dashed #D1D1D6;padding:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft)}
+.build:empty::before{content:"Tippe die Bausteine in der richtigen Reihenfolge an";font-size:14px;color:var(--ink3);padding:0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tok{min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 17px var(--font);color:var(--ink);cursor:pointer}
+.build .tok{border-color:var(--blue);color:var(--blue)}
+.build.ok{border-style:solid;border-color:var(--green);background:var(--greenBg)}
+.build.no{border-style:solid;border-color:var(--red);background:var(--redBg)}
+.listen{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;border:none;background:var(--blue);color:#fff;font:700 18px var(--font);cursor:pointer;width:100%}
+
+/* ---------- Unidad 6: neue Merkbild-Bausteine ---------- */
+.tl{display:flex;flex-direction:column;gap:8px}
+.tlr{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center}
+.tlr b{font-size:16px;line-height:1.1}
+.trk{position:relative;height:30px;border-radius:8px;background:var(--soft);overflow:hidden}
+.trk .hoy{position:absolute;right:6px;top:7px;font-size:11px;font-weight:800;color:var(--ink2)}
+.trk i{position:absolute;top:6px;height:18px;border-radius:9px}
+.trk i.pt{width:14px;height:14px;top:8px;border-radius:50%}
+.trk em{position:absolute;top:7px;font-size:12px;font-style:normal;font-weight:800;white-space:nowrap}
+.text p + p{margin-top:10px}
+.compass{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.compass div{background:var(--soft);border-radius:12px;padding:12px 4px;text-align:center;font-weight:750;font-size:15px;color:var(--ink2)}
+.compass .m{background:var(--blueBg);color:var(--blue);font-size:17px}
+.compass .c{background:var(--ink);color:#fff}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcopt.thm{flex-wrap:wrap}
+.mcopt.x{opacity:.55}
+/* lange Titel nicht ausbrechen lassen */
+.flowtop .chip{min-width:0;overflow:hidden;text-overflow:ellipsis}
+select.par{min-height:40px;padding:4px 8px;border-radius:10px;font:600 15px var(--font)}
+@media print{.tfrow{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs"><div class="in">
+<a href="#/"><span>🧭</span>Lernweg</a>
+<a href="#/spiele"><span>🎮</span>Spiele</a>
+<a href="#/karten"><span>🃏</span>Karten</a>
+<a href="#/probe"><span>📝</span>Probeklausur</a>
+</div></nav>
+<script>
+// gemeinsame Helfer für Kannliste, Probeklausur, Lernkarten (Unidad 6)
+var U = (function(){
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clean(s){ return String(s).toLowerCase().replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function base(s){ return clean(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  // Notenpunkte nach Oberstufen-Schlüssel
+  function np(pct){
+    var t = [[95,15],[90,14],[85,13],[80,12],[75,11],[70,10],[65,9],[60,8],[55,7],[50,6],[45,5],[40,4],[33,3],[27,2],[20,1]];
+    for (var i = 0; i < t.length; i++) if (pct >= t[i][0]) return t[i][1];
+    return 0;
+  }
+  function npColor(n){ return n >= 10 ? '#1E7A35' : (n >= 5 ? '#B84A00' : '#C9142B'); }
+  function get(k, d){ try { var v = localStorage.getItem('u6:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }
+  function set(k, v){ try { localStorage.setItem('u6:' + k, JSON.stringify(v)); } catch(e){} }
+  function ring(size, stroke, pct, color, inner){
+    var r = (size - stroke) / 2, C = 2 * Math.PI * r;
+    return '<div class="ring" style="width:' + size + 'px;height:' + size + 'px"><svg width="' + size + '" height="' + size + '">' +
+      '<circle cx="' + size/2 + '" cy="' + size/2 + '" r="' + r + '" fill="none" stroke="#F2F2F7" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + size/2 + '" cy="' + size/2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct / 100)) + '" style="transition:stroke-dashoffset 1s ease"/></svg>' +
+      '<div class="in">' + inner + '</div></div>';
+  }
+  // Freitext prüfen: exakt, ohne Akzente (zählt, mit Hinweis), Artikel fehlt (Hinweis)
+  function check(v, answers, article){
+    for (var k = 0; k < answers.length; k++){
+      if (clean(v) === clean(answers[k])) return {ok:true};
+      if (base(v) === base(answers[k])) return {ok:true, acc:'Achte auf die Schreibweise: <b>' + esc(answers[k]) + '</b>'};
+    }
+    if (article){
+      for (var j = 0; j < answers.length; j++){
+        if (base(v) === base(answers[j]).replace(/^(el|la|los|las)\s+/, '')) return {ok:false, hint:'Fast! Der Artikel fehlt.'};
+      }
+    }
+    return {ok:false};
+  }
+  var OK = ['¡Muy bien!','¡Genial!','¡Perfecto!','¡Fenomenal!'];
+  var voice = null;
+  function pickVoice(){ if (!('speechSynthesis' in window)) return; var vs = speechSynthesis.getVoices(); voice = vs.filter(function(v){ return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function(v){ return /^es/i.test(v.lang); })[0] || null; }
+  if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function speak(t){
+    if (!('speechSynthesis' in window)) return false;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g, ' ')); u.lang = 'es-ES'; if (voice) u.voice = voice; u.rate = .85;
+    speechSynthesis.speak(u); return true;
+  }
+
+  // eine Aufgabe darstellen; done(ok) wird nach der Antwort aufgerufen
+  function task(it, box, done){
+    box.innerHTML = '';
+    box.appendChild(el('div', 'prompt', it.q));
+    if (it.sub) box.appendChild(el('div', 'sub', it.sub));
+    var body = el('div'); body.style.cssText = 'display:flex;flex-direction:column;gap:12px'; box.appendChild(body);
+    var fbBox = el('div'); box.appendChild(fbBox);
+    function finish(ok, sol, acc, hint){
+      var fb = el('div', 'fb ' + (ok ? 'ok' : 'no'));
+      var h = '<b>' + (ok ? OK[Math.floor(Math.random() * OK.length)] : 'Leider nicht richtig') + '</b>';
+      if (!ok && sol) h += '<p>Richtig ist: <b>' + sol + '</b></p>';
+      if (hint) h += '<p>' + hint + '</p>';
+      if (it.x) h += '<p>' + it.x + '</p>';
+      if (acc) h += '<div class="acc">' + acc + '</div>';
+      fb.innerHTML = h; fbBox.appendChild(fb);
+      done(ok);
+    }
+    var sentence = it.s, blanks = [];
+    if (sentence){
+      var parts = sentence.split('___'), s = el('div', 'sentence');
+      parts.forEach(function(p, i){ s.appendChild(document.createTextNode(p)); if (i < parts.length - 1){ var b = el('span', 'blank', '&nbsp;'); blanks.push(b); s.appendChild(b); } });
+      body.appendChild(s);
+    }
+    if (it.say){
+      var lb = el('button', 'listen', '🔊 Anhören'), fbk = el('p', 'small', '');
+      lb.onclick = function(){ if (!speak(it.say)) fbk.innerHTML = 'Keine Sprachausgabe verfügbar. Lies: <b>' + esc(it.say) + '</b>'; };
+      body.appendChild(lb); body.appendChild(fbk);
+    }
+    if (it.t === 'ma'){
+      var m = el('div', 'match'), L = el('div', 'mcol'), R = el('div', 'mcol');
+      var sel = null, mistakes = 0, nDone = 0;
+      shuffle(it.pairs.map(function(p, k){ return {t:p[0], k:k}; })).forEach(function(x){
+        var t = el('button', 'tile', esc(x.t)); t._k = x.k;
+        t.onclick = function(){ if (t.classList.contains('done')) return; if (sel) sel.classList.remove('sel'); sel = t; t.classList.add('sel'); };
+        L.appendChild(t);
+      });
+      shuffle(it.pairs.map(function(p, k){ return {t:p[1], k:k}; })).forEach(function(x){
+        var t = el('button', 'tile', esc(x.t)); t._k = x.k;
+        t.onclick = function(){
+          if (t.classList.contains('done') || !sel) return;
+          if (sel._k === t._k){
+            sel.classList.remove('sel'); sel.classList.add('done'); t.classList.add('done'); sel.disabled = t.disabled = true; sel = null;
+            if (++nDone === it.pairs.length) finish(mistakes === 0, null, null, mistakes === 0 ? 'Alles ohne Fehler zugeordnet.' : mistakes + ' Fehlversuch' + (mistakes > 1 ? 'e' : '') + '. Der Punkt zählt nur, wenn alles im ersten Versuch passt.');
+          } else {
+            mistakes++; var a = sel, b = t; a.classList.add('bad'); b.classList.add('bad');
+            setTimeout(function(){ a.classList.remove('bad', 'sel'); b.classList.remove('bad'); }, 450); sel = null;
+          }
+        };
+        R.appendChild(t);
+      });
+      body.appendChild(el('div', 'sub', it.sub || 'Tippe links, dann rechts das passende Gegenstück.'));
+      m.appendChild(L); m.appendChild(R); body.appendChild(m);
+    } else if (it.t === 'or'){
+      var build = el('div', 'build'), pool = el('div', 'pool');
+      shuffle(it.tokens.concat(it.distractors || [])).forEach(function(w){
+        var t = el('button', 'tok', esc(w)); t._w = w;
+        t.onclick = function(){ if (t._locked) return; (t.parentNode === pool ? build : pool).appendChild(t); chk2.disabled = build.children.length === 0; };
+        pool.appendChild(t);
+      });
+      body.appendChild(build); body.appendChild(pool);
+      var chk2 = el('button', 'primary blue', 'Prüfen'); chk2.disabled = true;
+      chk2.onclick = function(){
+        var ans = Array.prototype.map.call(build.children, function(t){ return t._w; }).join(' ');
+        var ok = ans === it.tokens.join(' ');
+        build.classList.add(ok ? 'ok' : 'no');
+        Array.prototype.forEach.call(box.querySelectorAll('.tok'), function(t){ t._locked = true; t.disabled = true; });
+        chk2.remove(); finish(ok, esc(it.tokens.join(' ')));
+      };
+      body.appendChild(chk2);
+    } else if (it.t === 'mc' || it.t === 'cl'){
+      var box2 = el('div', 'opts' + (it.t === 'cl' || it.chips ? ' chips' : ''));
+      var opts = shuffle(it.o.map(function(o, k){ return {t:o, ok:k === (it.a || 0)}; })), btns = [];
+      opts.forEach(function(o){
+        var b = el('button', 'btn-opt', esc(o.t.split('|').join(' … '))); btns.push({b:b, o:o});
+        b.onclick = function(){
+          btns.forEach(function(x){ x.b.disabled = true; if (x.o.ok) x.b.classList.add('ok'); else if (x.b !== b) x.b.classList.add('dim'); });
+          if (!o.ok) b.classList.add('no');
+          var fill = o.t.split('|');
+          blanks.forEach(function(bl, k){ bl.textContent = fill[k] || ''; bl.classList.add(o.ok ? 'ok' : 'no'); });
+          var right = it.o[it.a || 0], sol = esc(right.split('|').join(' … '));
+          if (sentence){ var full = esc(sentence); right.split('|').forEach(function(f){ full = full.replace('___', '<u>' + esc(f) + '</u>'); }); sol = full; }
+          finish(o.ok, sol);
+        };
+        box2.appendChild(b);
+      });
+      body.appendChild(box2);
+    } else if (it.t === 'tx'){
+      var inp = el('input', 'txt');
+      inp.type = 'text'; ['autocomplete','autocorrect','autocapitalize'].forEach(function(a){ inp.setAttribute(a, 'off'); });
+      inp.setAttribute('spellcheck', 'false'); inp.setAttribute('enterkeyhint', 'done');
+      inp.placeholder = it.ph || 'Antwort eingeben';
+      body.appendChild(inp);
+      var chk = el('button', 'primary blue', 'Prüfen'); chk.disabled = true;
+      inp.oninput = function(){ chk.disabled = clean(inp.value) === ''; if (blanks[0]) blanks[0].textContent = inp.value || ' '; };
+      inp.onkeydown = function(e){ if (e.key === 'Enter' && !chk.disabled){ e.preventDefault(); chk.click(); } };
+      chk.onclick = function(){
+        var r = check(inp.value, it.a, it.art);
+        inp.disabled = true; inp.classList.add(r.ok ? 'ok' : 'no'); inp.blur(); chk.remove();
+        if (blanks[0]){ blanks[0].textContent = r.ok ? it.a[0] : inp.value; blanks[0].classList.add(r.ok ? 'ok' : 'no'); }
+        finish(r.ok, esc(it.a[0]), r.acc, r.hint);
+      };
+      body.appendChild(chk);
+      setTimeout(function(){ try { inp.focus({preventScroll:true}); } catch(e){} }, 200);
+    }
+  }
+  return {speak:speak, el:el, esc:esc, shuffle:shuffle, clean:clean, base:base, np:np, npColor:npColor, get:get, set:set, ring:ring, check:check, task:task};
+})();
+
+// Lernteil pro Thema: Klausurbeispiel, Schritte, Merkbild, typische Fehler
+function BOOT(verb, forms, change){
+  var c = function(i, cls){ return '<div class="bc ' + cls + '"><span>' + ['yo','tú','él/ella','nosotros','vosotros','ellos'][i] + '</span><b>' + forms[i] + '</b></div>'; };
+  return '<div class="boot"><div class="bt">' + verb + ' <span>' + change + '</span></div><div class="bg">' +
+    c(0, 'in t') + c(3, 'out') + c(1, 'in') + c(4, 'out') + c(2, 'in') + c(5, 'in r') + '</div></div>';
+}
+var LEARN = {
+ zeit:{
+  klausur:'Ein Kasten mit <i>en · hace · desde · desde hace · durante</i>. Du setzt jedes Wort <b>genau einmal</b> in einen Satz ein. Zeitangaben brauchst du auch im Schreibteil.<div class="ex">Mi tía vive en Madrid <u>&nbsp;desde&nbsp;</u> 2020.</div>',
+  steps:[
+   ['Wann genau? → en','Ein bestimmter Zeitpunkt, zum Beispiel ein Jahr: <b>en</b> 1975 · <b>en</b> el siglo XVI. „Im Jahr …“ heißt einfach <b>en</b> (el año) …'],
+   ['Wie lange ist das her? → hace','<b>hace</b> + Zeitraum = „vor“: <b>hace</b> tres años = vor drei Jahren. Nie <i>antes</i>! Das Verb steht dann im Indefinido: <b>Hace</b> dos días <b>llegué</b>.'],
+   ['Seit wann? → desde oder desde hace','Seit einem <b>Zeitpunkt</b> (Jahr, Tag): <b>desde</b> 2019 · <b>desde</b> el lunes.<br>Seit einem <b>Zeitraum</b> (Dauer): <b>desde hace</b> dos años. Das Verb steht im Präsens, weil es bis heute so ist: Vivo aquí <b>desde hace</b> dos años.'],
+   ['Während → durante · Jahrhunderte und große Zahlen','<b>durante</b> + Nomen: <b>durante</b> el viaje. Jahrhunderte mit römischen Zahlen: el <b>siglo XV</b> = das 15. Jahrhundert. Große Zahlen: <b>más de</b> 100 · tres <b>millones de</b> habitantes.']
+  ],
+  merk:'<div class="tl">' +
+    '<div class="tlr"><b style="color:var(--blue)">en</b><div class="trk"><i class="pt" style="left:28%;background:var(--blue)"></i><em style="left:38%;color:var(--blue)">1990</em><span class="hoy">hoy ▸</span></div></div>' +
+    '<div class="tlr"><b style="color:var(--orange)">hace</b><div class="trk"><i style="left:40%;right:16%;background:var(--orange)"></i><em style="left:46%;color:#fff">◂ 3 años</em><span class="hoy">hoy ▸</span></div></div>' +
+    '<div class="tlr"><b style="color:var(--green)">desde</b><div class="trk"><i class="pt" style="left:30%;background:var(--green)"></i><i style="left:32%;right:16%;height:5px;top:13px;background:var(--green)"></i><em style="left:6%;color:var(--green)">2019</em><span class="hoy">hoy ▸</span></div></div>' +
+    '<div class="tlr"><b style="color:var(--purple)">desde hace</b><div class="trk"><i style="left:48%;right:16%;background:var(--purple)"></i><em style="left:52%;color:#fff">2 años</em><span class="hoy">hoy ▸</span></div></div>' +
+    '<div class="tlr"><b style="color:var(--red)">durante</b><div class="trk"><i style="left:12%;width:30%;background:var(--red)"></i><em style="left:15%;color:#fff">el viaje</em><span class="hoy">hoy ▸</span></div></div></div>' +
+   '<p class="mb-cap">Ein <b style="color:var(--blue)">Punkt</b> = <b>en</b> / <b>desde</b>. Eine <b style="color:var(--purple)">Strecke</b> = <b>hace</b> / <b>desde hace</b> / <b>durante</b>.</p>' +
+   '<div class="mb-box orange"><b>Eselsbrücke:</b> In <b>desde hace</b> steckt <b>hace</b>, und nach hace kommt immer eine <b>Dauer</b>: desde hace <u>dos años</u>. Nach <b>desde</b> allein kommt ein <b>Datum</b>: desde <u>2019</u>.</div>' +
+   '<div class="mb-box blue"><b>Jahrhunderte</b><div class="pills"><span>XV = 15.</span><span>XVI = 16.</span><span>XIX = 19.</span><span>XX = 20.</span><span>XXI = 21.</span></div></div>',
+  fehler:[['antes de tres años','hace tres años','„vor … Jahren“ = hace.'],['Vivo aquí desde hace 2019.','Vivo aquí desde 2019.','Nach einer Jahreszahl: nur desde.'],['tres millones habitantes','tres millones de habitantes','Nach millones steht de.'],['más que 100 turistas','más de 100 turistas','Vor einer Zahl: más de.']]
+ },
+ regular:{
+  klausur:'Ein Text zur Geschichte mit <b>10 Lücken</b>. Hinter jeder Lücke steht der Infinitiv. Meist brauchst du die er/sie-Form oder die sie-Form (Plural).<div class="ex">En 1525 Rodrigo de Bastidas <u>&nbsp;fundó&nbsp;</u> (fundar) Santa Marta.</div>',
+  steps:[
+   ['Wofür ist das Indefinido?','Für Handlungen, die in der Vergangenheit <b>abgeschlossen</b> sind: Was ist passiert? Signalwörter: <b>ayer, el año pasado, en 1990, hace dos años</b>.'],
+   ['Verben auf -ar','Stamm + Endung: visit-ar → visit<b>é</b>, visit<b>aste</b>, visit<b>ó</b>, visit<b>amos</b>, visit<b>asteis</b>, visit<b>aron</b>.'],
+   ['Verben auf -er und -ir','Beide haben dieselben Endungen: com<b>í</b>, com<b>iste</b>, com<b>ió</b>, com<b>imos</b>, com<b>isteis</b>, com<b>ieron</b>. Genauso: viv<b>í</b> … viv<b>ieron</b>.'],
+   ['Der Akzent macht den Unterschied','<b>yo</b> und <b>él/ella</b> haben einen Akzent: visit<b>é</b>, visit<b>ó</b>. Ohne Akzent ist es Präsens: <b>tomo</b> = ich nehme · <b>tomó</b> = er/sie nahm.']
+  ],
+  merk:'<table class="mb-tab"><tr><th></th><th>-ar · visitar</th><th>-er/-ir · comer</th></tr>' +
+   '<tr class="cham"><td>🙋 yo</td><td>visit<b>é</b></td><td>com<b>í</b></td></tr><tr><td>👉 tú</td><td>visit<b>aste</b></td><td>com<b>iste</b></td></tr><tr class="cham"><td>🧍 él / ella</td><td>visit<b>ó</b></td><td>com<b>ió</b></td></tr>' +
+   '<tr><td>👥 nosotros</td><td>visit<b>amos</b></td><td>com<b>imos</b></td></tr><tr><td>🫵 vosotros</td><td>visit<b>asteis</b></td><td>com<b>isteis</b></td></tr><tr><td>👥 ellos</td><td>visit<b>aron</b></td><td>com<b>ieron</b></td></tr></table>' +
+   '<p class="mb-cap">🟢 Die grünen Zeilen tragen den <b>Akzent-Stempel</b>: é und ó sagen „vorbei!“.<br>-er und -ir sind <b>Zwillinge</b>: gleiche Endungen.</p>' +
+   '<div class="mb-box orange"><b>Merksatz:</b> tom<b>o</b> = ich nehme (jetzt) · tom<b>ó</b> = er nahm (vorbei). Der kleine Strich ändert die ganze Bedeutung!</div>',
+  fehler:[['Rodrigo llego a Colombia.','Rodrigo llegó a Colombia.','Ohne Akzent heißt es „ich komme an“ (Präsens).'],['Ellos visitieron Cuzco.','Ellos visitaron Cuzco.','-ar → -aron.'],['Ella comó tapas.','Ella comió tapas.','-er/-ir → -ió.'],['Ayer (yo) trabajó mucho.','Ayer trabajé mucho.','yo → -é, él/ella → -ó.']]
+ },
+ orto:{
+  klausur:'Keine eigene Aufgabe, aber in jedem Lückentext: Verben auf <b>-gar, -car, -zar</b> und <b>-uir</b> ändern beim Schreiben einen Buchstaben.<div class="ex">El lunes <u>&nbsp;llegué&nbsp;</u> (llegar) a Puno y <u>&nbsp;saqué&nbsp;</u> (sacar) muchas fotos.</div>',
+  steps:[
+   ['Warum ändert sich etwas?','Die <b>Aussprache</b> soll gleich bleiben. Vor einem <b>e</b> würde sich der Laut ändern. Das passiert nur bei der <b>yo</b>-Form (-é).'],
+   ['-gar → -gué','lle<b>g</b>ar → lle<b>gu</b>é. Ohne u würde man „lleché“ sprechen. Genauso: jugar → ju<b>gu</b>é.'],
+   ['-car → -qué · -zar → -cé','sa<b>c</b>ar → sa<b>qu</b>é · bus<b>c</b>ar → bus<b>qu</b>é · empe<b>z</b>ar → empe<b>c</b>é. Nur bei <b>yo</b>! Er/sie: sacó, empezó.'],
+   ['-uir und leer: i → y','constr<b>uir</b>, destr<b>uir</b>: Bei <b>él/ella</b> und <b>ellos</b> wird das i zu <b>y</b>: constru<b>yó</b>, constru<b>yeron</b>, destru<b>yó</b>. Genauso: le<b>yó</b>, le<b>yeron</b>.']
+  ],
+  merk:'<div class="doors"><div class="door g"><div class="di">🎸</div><b>g → gu</b><span>llegué</span><small>jugué</small></div>' +
+   '<div class="door o"><div class="di">📸</div><b>c → qu</b><span>saqué</span><small>busqué</small></div>' +
+   '<div class="door b"><div class="di">🏁</div><b>z → c</b><span>empecé</span><small>nur yo!</small></div></div>' +
+   '<p class="mb-cap">🛡️ <b>Nur das yo braucht den Lautschutz</b>, weil nur dort ein <b>e</b> folgt: llegu<b>é</b>, saqu<b>é</b>, empec<b>é</b>.</p>' +
+   '<div class="mb-box blue"><b>🏗️ i → y</b> bei él und ellos<div class="pills"><span>construyó</span><span>construyeron</span><span>destruyó</span><span>leyó</span><span>leyeron</span></div></div>',
+  fehler:[['Ayer llegé tarde.','Ayer llegué tarde.','g vor e → gu.'],['Saqé muchas fotos.','Saqué muchas fotos.','c vor e → qu.'],['Empezé a trabajar.','Empecé a trabajar.','z vor e → c.'],['Mis abuelos construieron una casa.','Mis abuelos construyeron una casa.','-uir: i → y.']]
+ },
+ serir:{
+  klausur:'In jedem Lückentext stecken unregelmäßige Formen, zum Beispiel <b>fue, fuimos, tuve que, hice, vimos</b>.<div class="ex">El concierto <u>&nbsp;fue&nbsp;</u> (ser) genial y después <u>&nbsp;fuimos&nbsp;</u> (ir) a tomar algo.</div>',
+  steps:[
+   ['ser und ir haben dieselben Formen','fui · fuiste · fue · fuimos · fuisteis · fueron. Ob „war“ oder „ging“, zeigt der Satz: Fui <b>a</b> Lima = ich ging · Fue <b>genial</b> = es war.'],
+   ['fui oder fue?','<b>fui</b> = ich · <b>fue</b> = er/sie/es. Eselsbrücke: <b>i</b> wie <b>I</b>ch.'],
+   ['Neuer Stamm, eigene Endungen','tener → <b>tuv</b>- · estar → <b>estuv</b>- · poder → <b>pud</b>- · poner → <b>pus</b>- · hacer → <b>hic</b>-. Endungen: -e, -iste, -o, -imos, -isteis, -ieron. <b>Kein Akzent!</b> Achtung: hacer, él → <b>hizo</b>.'],
+   ['dar und ver','Kurz und ohne Akzent: di, diste, dio, dimos, disteis, dieron · vi, viste, vio, vimos, visteis, vieron.']
+  ],
+  merk:'<div class="eqs"><div class="eq"><b>fu<u style="text-decoration:none;color:#FFD60A">i</u></b>=<span>🙋 ich</span></div><div class="eq lite"><b>fue</b>=<span>🧍 er · sie · es</span></div></div>' +
+   '<p class="mb-cap"><b>i</b> wie <b>I</b>ch: Fui al cine. · Fue genial.</p>' +
+   '<table class="mb-tab"><tr><th>Infinitiv</th><th>neuer Stamm</th><th>yo · él</th></tr><tr><td>tener</td><td><b>tuv-</b></td><td>tuve · tuvo</td></tr><tr><td>estar</td><td><b>estuv-</b></td><td>estuve · estuvo</td></tr><tr><td>poder</td><td><b>pud-</b></td><td>pude · pudo</td></tr><tr><td>poner</td><td><b>pus-</b></td><td>puse · puso</td></tr><tr class="cham"><td>hacer</td><td><b>hic-</b></td><td>hice · hi<b>z</b>o</td></tr></table>' +
+   '<div class="mb-box orange"><b>Gleiche Endungen für alle:</b><div class="pills"><span>-e</span><span>-iste</span><span>-o</span><span>-imos</span><span>-isteis</span><span>-ieron</span></div><p style="margin-top:8px">🚫 <b>Kein Akzent!</b> tuve, pudo, hizo</p></div>',
+  fehler:[['Ayer yo fue al cine.','Ayer fui al cine.','fui = ich, fue = er/sie.'],['Tuvé que trabajar.','Tuve que trabajar.','Unregelmäßige Formen haben keinen Akzent.'],['Mi hermano hició la comida.','Mi hermano hizo la comida.','hacer, él → hizo.'],['Ellos tenieron problemas.','Ellos tuvieron problemas.','tener → tuv-.']]
+ },
+ reflex:{
+  klausur:'Eine Ich-Erzählung mit <b>15 Lücken</b>. Viele Verben sind reflexiv, zum Beispiel <i>levantarse, quedarse, acostarse</i>. Im Kasten-Text (B4) kommen auch <i>irse</i> oder <i>ponerse</i> vor.<div class="ex">El domingo <u>&nbsp;me levanté&nbsp;</u> (levantarse) a las diez.</div>',
+  steps:[
+   ['Reflexiv erkennen','Am <b>-se</b> am Ende des Infinitivs: levantar<b>se</b>, quedar<b>se</b>, acostar<b>se</b>, ir<b>se</b>, divertir<b>se</b>, poner<b>se</b>.'],
+   ['Das Pronomen kommt nach vorn','Aus -se wird das passende Pronomen <b>vor</b> dem Verb: <b>me</b> · <b>te</b> · <b>se</b> · <b>nos</b> · <b>os</b> · <b>se</b>. Yo <b>me</b> levanté. Ellos <b>se</b> fueron.'],
+   ['Das Verb ganz normal ins Indefinido','levantarse → <b>me</b> levant<b>é</b> · quedarse → <b>se</b> qued<b>ó</b> · irse → <b>nos</b> fuimos · ponerse → <b>me</b> puse.'],
+   ['Kein Stiefel im Indefinido','Im Präsens heißt es me acuesto, me divierto. Im Indefinido bleibt der Stamm bei yo, tú, nosotros: <b>me acosté</b>, <b>me divertí</b>, <b>me dormí</b>.']
+  ],
+  merk:'<table class="mb-tab"><tr><th>Person</th><th>🎒 Pronomen</th><th>levantarse</th></tr>' +
+   '<tr><td>yo</td><td><b>me</b></td><td>me levant<b>é</b></td></tr><tr><td>tú</td><td><b>te</b></td><td>te levant<b>aste</b></td></tr><tr><td>él / ella</td><td><b>se</b></td><td>se levant<b>ó</b></td></tr>' +
+   '<tr><td>nosotros</td><td><b>nos</b></td><td>nos levant<b>amos</b></td></tr><tr><td>vosotros</td><td><b>os</b></td><td>os levant<b>asteis</b></td></tr><tr><td>ellos</td><td><b>se</b></td><td>se levant<b>aron</b></td></tr></table>' +
+   '<p class="mb-cap">🎒 Das Pronomen ist der <b>Rucksack</b> der Person: Er reist immer mit und passt zur Endung.</p>' +
+   '<div class="mb-box"><b>Diese Verben brauchen den Rucksack</b><div class="pills"><span>levantarse</span><span>acostarse</span><span>quedarse</span><span>irse</span><span>divertirse</span><span>ponerse</span><span>dormirse</span></div></div>',
+  fehler:[['El sábado levanté tarde.','El sábado me levanté tarde.','Das Pronomen me nicht vergessen.'],['Me acuesté a las once.','Me acosté a las once.','Im Indefinido kein ue.'],['Nosotros se quedamos en casa.','Nosotros nos quedamos en casa.','nosotros → nos.'],['Mis padres me fueron a Bolivia.','Mis padres se fueron a Bolivia.','ellos → se.']]
+ },
+ tiempo:{
+  klausur:'<b>B6:</b> Ein Signalwort entscheidet: Präsens oder Indefinido? <b>B4:</b> Du wählst das passende Verb selbst aus einem Kasten und setzt es ins Indefinido.<div class="ex"><b>Ayer</b> mi hermano <u>&nbsp;cocinó&nbsp;</u> (cocinar) para todos.</div>',
+  steps:[
+   ['Signalwort suchen','Markiere das Zeitwort. <b>ayer, el año pasado, la semana pasada, hace …, en 2019</b> → Vergangenheit. <b>normalmente, siempre, todos los días, ahora</b> → Gegenwart.'],
+   ['Präsens: was immer so ist oder gerade ist','<b>Normalmente</b> com<b>o</b> en casa. <b>Ahora</b> mi tía viv<b>e</b> en Lima.'],
+   ['Indefinido: was einmal passiert ist','<b>Ayer</b> com<b>í</b> en un restaurante. <b>El año pasado</b> mi tía viv<b>ió</b> en Lima.'],
+   ['Verb aus dem Kasten wählen','1. Ganzen Satz lesen: Was passiert? 2. Welches Verb passt zum Sinn (z. B. <i>tomar</i> el tren, <i>sacar</i> fotos)? 3. Wer handelt? 4. Form bilden. Benutzte Verben <b>durchstreichen</b>, zwei bleiben übrig.']
+  ],
+  merk:'<div class="mb-grid2"><div class="col-el"><div class="ch">⏺ HOY</div><span>Präsens</span><span>normalmente</span><span>siempre</span><span>todos los días</span><span>ahora</span><span>a veces</span></div>' +
+   '<div class="col-la"><div class="ch">⏮ AYER</div><span>Indefinido</span><span>ayer</span><span>el año pasado</span><span>la semana pasada</span><span>hace dos días</span><span>en 2015</span></div></div>' +
+   '<p class="mb-cap"><b style="color:var(--blue)">Blau</b> = immer oder jetzt · <b style="color:var(--red)">Rot</b> = vorbei und abgeschlossen.</p>' +
+   '<div class="mb-box orange"><b>✂️ Kasten-Trick:</b> Benutzte Verben sofort durchstreichen. Zwei Verben passen nie. Wenn am Ende ein falsches übrig bleibt, prüfe noch einmal.</div>',
+  fehler:[['Ayer como en casa de mi abuela.','Ayer comí en casa de mi abuela.','ayer → Indefinido.'],['Normalmente fui al gimnasio.','Normalmente voy al gimnasio.','normalmente → Präsens.'],['Ahora mi hermano vivió en Madrid.','Ahora mi hermano vive en Madrid.','ahora → Präsens.'],['Sacamos el tren a Cuzco.','Tomamos el tren a Cuzco.','den Zug nehmen = tomar el tren.']]
+ },
+ preguntas:{
+  klausur:'6 Fragen in der Vergangenheit. Hinter jeder Frage steht ein Stichwort. Du antwortest in einem <b>ganzen Satz</b> und in der richtigen Person.<div class="ex">¿Cuándo volvisteis? → el lunes<br>→ <u>&nbsp;Volvimos el lunes.&nbsp;</u></div>',
+  steps:[
+   ['Wer fragt wen?','Die Person wechselt: <b>tú → yo</b> · <b>vosotros → nosotros</b>. Bei él/ella und ellos bleibt sie gleich: ¿Cuándo llegó Ana? → Ana llegó …'],
+   ['Das Verb umbauen','¿Viaj<b>aste</b>? → Viaj<b>é</b>. · ¿Viaj<b>asteis</b>? → Viaj<b>amos</b>. · ¿Fu<b>iste</b>? → Fu<b>i</b>. · ¿Hic<b>isteis</b>? → <b>Hicimos</b>.'],
+   ['Das Stichwort einbauen','Stichwort und Rest der Frage benutzen: ¿Cómo fuiste <b>a Cuzco</b>? → en autobús → Fui a Cuzco en autobús. Steht ein Verb im Stichwort, nimmst du dieses: ¿Qué hicisteis? → <i>comprar</i> / fruta → <b>Compramos</b> fruta.'],
+   ['Kleine Fallen','a + el = <b>al</b>: Fui <b>al</b> mercado. Statt das Ding zu wiederholen: <b>lo / la / los / las</b> vor das Verb: ¿Dónde compraste el libro? → <b>Lo</b> compré en Lima.']
+  ],
+  merk:'<table class="mb-tab"><tr><th>Frage</th><th>🪞</th><th>Antwort</th></tr><tr class="cham"><td>¿viaj<b>aste</b>? (tú)</td><td>→</td><td>viaj<b>é</b> (yo)</td></tr><tr class="cham"><td>¿viaj<b>asteis</b>? (vosotros)</td><td>→</td><td>viaj<b>amos</b> (nosotros)</td></tr><tr><td>¿viaj<b>ó</b> Ana?</td><td>=</td><td>Ana viaj<b>ó</b></td></tr><tr><td>¿viaj<b>aron</b>?</td><td>=</td><td>viaj<b>aron</b></td></tr></table>' +
+   '<p class="mb-cap">🪞 <b>Spiegel-Regel:</b> du → ich, ihr → wir. Alles andere bleibt.</p>' +
+   '<div class="flow3"><div><span>🔄</span><b>Person</b><small>tauschen</small></div><i>→</i><div><span>🔧</span><b>Verb</b><small>umbauen</small></div><i>→</i><div><span>🧩</span><b>Stichwort</b><small>einbauen</small></div></div>',
+  fehler:[['¿Viajasteis en tren? – Sí, viajasteis en tren.','Sí, viajamos en tren.','vosotros → nosotros.'],['Fui a el museo.','Fui al museo.','a + el = al.'],['Compré la en Lima.','La compré en Lima.','Das Pronomen steht vor dem Verb.'],['¿Cuándo llegó Ana? – Llegué el lunes.','Ana llegó el lunes.','Bei él/ella bleibt die Person.']]
+ },
+ lesen:{
+  klausur:'Ein Sachtext mit <b>5 Absätzen</b> (ca. 450 Wörter). A1: richtige Themen ankreuzen · A2: Themen finden und dem Absatz zuordnen · A3: Details ankreuzen · A4: correcto oder falso, falsche Sätze korrigieren.<div class="ex">❒ correcto &nbsp; ☒ falso → <u>&nbsp;muchos turistas&nbsp;</u></div>',
+  steps:[
+   ['👀 Zuerst überfliegen','Titel, erster und letzter Satz jedes Absatzes: Worum geht es? Schreib an den Rand <b>ein Stichwort pro Absatz</b> (1 = Ort, 2 = Turismo …). Das ist deine Landkarte für A2.'],
+   ['🎯 Genau so viele Kreuze wie verlangt','„Marca las <b>tres</b> respuestas“ heißt genau 3 Kreuze. Ein Kreuz zu viel kostet einen Punkt.'],
+   ['🪤 Ablenker erkennen','Falsche Antworten benutzen oft <b>Wörter aus dem Text</b>, sagen aber etwas anderes. Frag dich: Steht <b>genau das</b> im Text? Allgemeinwissen zählt nicht.'],
+   ['✍️ falso korrigieren','Kurz, mit Wörtern aus dem Text: „Pocos turistas visitan …“ → falso → <b>muchos turistas</b>. Ein paar Wörter reichen, aber die Korrektur bringt einen eigenen Punkt.']
+  ],
+  merk:'<div class="flow3"><div><span>👀</span><b>Überfliegen</b><small>Titel · Anfänge</small></div><i>→</i><div><span>🗺️</span><b>Landkarte</b><small>1 Wort pro Absatz</small></div><i>→</i><div><span>🎯</span><b>Kreuze</b><small>genau zählen</small></div></div>' +
+   '<div class="ficha"><b>ABSATZ-LANDKARTE</b><div><span>1</span> ¿Qué es? ¿Dónde está?</div><div><span>2</span> turistas: ¿qué hacen?</div><div><span>3</span> dinero, trabajo</div><div><span>4</span> problemas, peligros</div><div><span>5</span> ¿Qué hacer? <em>(Fragen, Lösungen)</em></div></div>' +
+   '<div class="mb-box green"><b>🪤 Ablenker-Alarm:</b> gleiche Wörter ≠ gleiche Aussage. Prüfe jede Antwort mit der Textstelle.</div>',
+  fehler:[['4 Kreuze bei „marca tres“','genau 3 Kreuze','Jedes Kreuz zu viel kostet einen Punkt.'],['ankreuzen, was ich selbst weiß','nur ankreuzen, was im Text steht','Allgemeinwissen zählt nicht.'],['falso – ohne Korrektur','falso → muchos turistas','Die Korrektur bringt einen eigenen Punkt.']]
+ },
+ peru:{
+  klausur:'6 deutsche Sätze zu Geschichte und Geografie gibst du <b>sinngemäß auf Spanisch</b> wieder, dazu eigene Infos. Bewertet werden Inhalt (8), Sprache (16) und Extra (2).<div class="ex">Chile liegt im Westen von Südamerika.<br>→ <u>&nbsp;Chile está en el oeste de Sudamérica.&nbsp;</u></div>',
+  steps:[
+   ['Nicht Wort für Wort','Frag dich: Was ist die Information? Dann baue einen einfachen spanischen Satz. „erst 1824“ → <b>solo en</b> 1824 · „erreichen“ (ein Ziel) → <b>lograr</b> · „wurde zu“ → <b>pasó a ser</b>.'],
+   ['liegen = estar','Bei Orten immer <b>estar</b>: Bogotá <b>está</b> en el centro del país. Himmelsrichtungen klein: el <b>norte</b>, el <b>sur</b>, el <b>este</b>, el <b>oeste</b>, el <b>noroeste</b>.'],
+   ['Daten und Zahlen','<b>en</b> + Jahr · <b>hace</b> + Zeitraum · <b>desde</b> + Jahr · <b>más de</b> + Zahl · <b>millones de</b> + Nomen · el <b>siglo</b> XVI.'],
+   ['Indefinido und eigene Infos','Alles, was einmal passiert ist, steht im Indefinido: <b>llegaron, fundó, terminó, logró</b>. Für die eigenen Infos: Was kennst du aus dem Buch? Essen, Orte, Personen, Sprachen.']
+  ],
+  merk:'<div class="compass"><div>noroeste</div><div class="m">norte</div><div>noreste</div><div class="m">oeste</div><div class="c">el centro</div><div class="m">este</div><div>suroeste</div><div class="m">sur</div><div>sureste</div></div>' +
+   '<p class="mb-cap">🧭 Lima está en el <b>oeste</b> de Perú, al lado del Pacífico. Himmelsrichtungen schreibt man <b>klein</b>.</p>' +
+   '<table class="mb-tab"><tr><th>Deutsch</th><th>Spanisch</th></tr><tr class="cham"><td>X liegt in …</td><td>X <b>está</b> en …</td></tr><tr><td>im Jahr 1818</td><td><b>en</b> 1818</td></tr><tr><td>vor 500 Jahren</td><td><b>hace</b> 500 años</td></tr><tr><td>mehr als 50 Mio.</td><td><b>más de</b> 50 millones <b>de</b></td></tr><tr><td>erreichen</td><td><b>lograr</b></td></tr><tr><td>wurde zu …</td><td><b>pasó a ser</b> …</td></tr><tr><td>erst 1824</td><td><b>solo en</b> 1824</td></tr></table>' +
+   '<div class="mb-box orange"><b>📍 Wo? → está.</b> Wer, was, wie? → es. „Bogotá <s>es</s> en …“ kostet in jeder Klausur Punkte.</div>',
+  fehler:[['Bogotá es en el centro.','Bogotá está en el centro.','liegen = estar.'],['antes de 500 años','hace 500 años','„vor … Jahren“ = hace.'],['en el Norte de Chile','en el norte de Chile','Himmelsrichtungen klein.'],['Chile logro su independencia en 1818.','Chile logró su independencia en 1818.','Indefinido: Akzent auf -ó.']]
+ }
+};
+var KLAUSUR = [
+ ['A1','Lesen: Globalverstehen',3,'lesen'],['A2','Lesen: Themen und Absätze',10,'lesen'],['A3','Lesen: Detailverstehen',4,'lesen'],['A4','Lesen: correcto oder falso',10,'lesen'],
+ ['B1','Indefinido: Text zur Geschichte',10,'regular'],['B2','Indefinido: Ich-Erzählung, reflexiv',15,'reflex'],['B3','Fragen beantworten',6,'preguntas'],
+ ['B4','Verb aus dem Kasten wählen',6,'tiempo'],['B5','en · hace · desde · durante',5,'zeit'],['B6','Präsens oder Indefinido?',5,'tiempo'],['C','Ein Land auf Spanisch vorstellen',26,'peru']
+];
+
+var TOPICS = [
+ {id:'zeit', ic:'📅', col:'#E8F1FD', name:'Zeitangaben und Jahreszahlen', aufg:'Aufgabe B5 und Teil C', pts:5, ab:'',
+  sheet:'<table class="t"><tr><th></th><th>Bedeutung</th><th>Beispiel</th></tr><tr><td><b>en</b></td><td>im Jahr / im</td><td>en 1975 · en el siglo XV</td></tr><tr><td><b>hace</b></td><td>vor + Zeitraum</td><td>hace tres años</td></tr><tr><td><b>desde</b></td><td>seit + Zeitpunkt</td><td>desde 2019 · desde el lunes</td></tr><tr><td><b>desde hace</b></td><td>seit + Zeitraum</td><td>desde hace dos años</td></tr><tr><td><b>durante</b></td><td>während</td><td>durante el viaje</td></tr></table><div class="rule">Mit <b>desde / desde hace</b> steht das Verb meist im <b>Präsens</b> (gilt bis heute). Mit <b>en / hace</b> meist im <b>Indefinido</b>.</div><h4>Jahrhunderte</h4><p>el siglo XV (15.) · XVI (16.) · XVII (17.) · XVIII (18.) · XIX (19.) · XX (20.) · XXI (21.)</p><h4>Große Zahlen</h4><p><b>más de</b> 100 · <b>mil</b> · dos <b>millones de</b> habitantes</p>',
+  pool:[
+   {t:'cl', q:'Welche Zeitangabe passt?', s:'Mi padre trabaja en Colonia ___ 2015.', o:['desde','desde hace','hace','durante'], x:'Jahreszahl = Zeitpunkt → desde.'},
+   {t:'cl', q:'Welche Zeitangabe passt?', s:'___ dos semanas visité a mis abuelos.', o:['Hace','Desde','En','Durante'], x:'„vor zwei Wochen“ → hace.'},
+   {t:'cl', q:'Welche Zeitangabe passt?', s:'Aprendo a bailar salsa ___ dos meses.', o:['desde hace','desde','en','hace'], x:'seit + Zeitraum → desde hace.'},
+   {t:'cl', q:'Welche Zeitangabe passt?', s:'Hernán Cortés llegó a México ___ 1519.', o:['en','desde','hace','durante'], x:'im Jahr → en.'},
+   {t:'cl', q:'Welche Zeitangabe passt?', s:'___ el viaje conocí a mucha gente.', o:['Durante','Desde','Hace','En'], x:'während + Nomen → durante.'},
+   {t:'mc', q:'„im 16. Jahrhundert“ heißt …', o:['en el siglo XVI','en el XVI. siglo','en el año XVI','hace el siglo XVI']},
+   {t:'mc', q:'Was ist <span class="es">el siglo XIX</span>?', o:['das 19. Jahrhundert','das 14. Jahrhundert','das 21. Jahrhundert','das 9. Jahrhundert']},
+   {t:'mc', q:'„mehr als 200 Jahre“ heißt …', o:['más de 200 años','más que 200 años','mucho 200 años','hace 200 años'], x:'Vor einer Zahl: más de.'},
+   {t:'tx', q:'Ergänze die Zeitangabe (zwei Wörter).', s:'Mi amiga vive en Bonn ___ cinco años.', a:['desde hace'], ph:'Zeitangabe'},
+   {t:'tx', q:'Ergänze die Zeitangabe.', s:'¿Cuzco? Lo visité ___ tres años.', a:['hace'], ph:'ein Wort'},
+   {t:'tx', q:'Schreibe auf Spanisch: „im Jahr 1810“', a:['en 1810','en el año 1810'], ph:'en …'},
+   {t:'tx', q:'Schreibe auf Spanisch: „20 Millionen Einwohner“', a:['20 millones de habitantes','veinte millones de habitantes'], ph:'… millones …'}
+  ]},
+ {id:'regular', ic:'🟢', col:'#E7F6EC', name:'Indefinido regelmäßig', aufg:'Aufgabe B1', pts:10, ab:'',
+  sheet:'<table class="t"><tr><th></th><th>hablar</th><th>comer</th><th>vivir</th></tr><tr><td>yo</td><td>hablé</td><td>comí</td><td>viví</td></tr><tr><td>tú</td><td>hablaste</td><td>comiste</td><td>viviste</td></tr><tr><td>él/ella</td><td>habló</td><td>comió</td><td>vivió</td></tr><tr><td>nosotros</td><td>hablamos</td><td>comimos</td><td>vivimos</td></tr><tr><td>vosotros</td><td>hablasteis</td><td>comisteis</td><td>vivisteis</td></tr><tr><td>ellos</td><td>hablaron</td><td>comieron</td><td>vivieron</td></tr></table><div class="rule orange">Akzent bei <b>yo</b> (-é / -í) und <b>él/ella</b> (-ó / -ió). tomo = ich nehme · tomó = er nahm.</div><div class="rule">Signalwörter: ayer · el año pasado · la semana pasada · hace … · en + Jahr</div>',
+  pool:[
+   {t:'cl', q:'Wähle die richtige Form.', s:'Ayer (yo) ___ con mi abuela por teléfono.', o:['hablé','habló','hablo','hablaste'], x:'yo → -é.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'En 1541 Pedro de Valdivia ___ Santiago de Chile.', o:['fundó','fundo','fundaron','fundé'], x:'eine Person (él) → -ó.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'El año pasado mis primos ___ en Barcelona.', o:['vivieron','vivaron','vivió','viven'], x:'-ir, ellos → -ieron.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'¿___ (tú) a tus abuelos el fin de semana pasado?', o:['Visitaste','Visitó','Visitas','Visitasteis']},
+   {t:'cl', q:'Wähle die richtige Form.', s:'El sábado pasado (nosotros) ___ tapas en un bar.', o:['comimos','comemos','comieron','comímos']},
+   {t:'mc', q:'Welche Form ist <b>Präsens</b>, nicht Indefinido?', o:['tomo','tomé','tomó','tomaron'], x:'tomo ohne Akzent = ich nehme.'},
+   {t:'mc', q:'<span class="es">aprendisteis</span> ist …', o:['vosotros · aprender','nosotros · aprender','ellos · aprender','tú · aprender'], chips:false},
+   {t:'tx', q:'Setze <b>trabajar</b> ein.', s:'El año pasado mi madre ___ en un hotel.', a:['trabajó'], ph:'Form von trabajar'},
+   {t:'tx', q:'Setze <b>escribir</b> ein.', s:'Mis amigos me ___ una postal desde Bolivia.', a:['escribieron'], ph:'Form von escribir'},
+   {t:'tx', q:'Setze <b>viajar</b> ein (nosotros).', s:'En julio ___ a Chile.', a:['viajamos'], ph:'Form von viajar'},
+   {t:'tx', q:'Setze <b>vivir</b> ein (yo).', s:'Hace dos años ___ en Sevilla.', a:['viví'], ph:'Form von vivir'},
+   {t:'tx', q:'Setze <b>conocer</b> ein (vosotros).', s:'¿Dónde ___ a Pablo?', a:['conocisteis'], ph:'Form von conocer'},
+   {t:'tx', q:'Setze <b>aprender</b> ein (ellos).', s:'En el curso los chicos ___ a bailar cumbia.', a:['aprendieron'], ph:'Form von aprender'}
+  ]},
+ {id:'orto', ic:'✏️', col:'#FFF2E5', name:'Schreibweise: llegué, saqué', aufg:'steckt in Aufgabe B1, B2 und B4', pts:0, ab:'',
+  sheet:'<table class="t"><tr><th>Typ</th><th>Infinitiv</th><th>yo</th><th>él</th></tr><tr><td>-gar → gu</td><td>llegar, jugar</td><td><b>llegué</b>, <b>jugué</b></td><td>llegó</td></tr><tr><td>-car → qu</td><td>sacar, buscar</td><td><b>saqué</b>, <b>busqué</b></td><td>sacó</td></tr><tr><td>-zar → c</td><td>empezar</td><td><b>empecé</b></td><td>empezó</td></tr></table><div class="rule">Nur die <b>yo</b>-Form ändert sich, weil dort ein e folgt.</div><table class="t"><tr><th></th><th>construir</th><th>destruir</th><th>leer</th></tr><tr><td>yo</td><td>construí</td><td>destruí</td><td>leí</td></tr><tr><td>él/ella</td><td><b>construyó</b></td><td><b>destruyó</b></td><td><b>leyó</b></td></tr><tr><td>ellos</td><td><b>construyeron</b></td><td><b>destruyeron</b></td><td><b>leyeron</b></td></tr></table>',
+  pool:[
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'El lunes pasado (yo) ___ a Madrid.', o:['llegué','llegé','llegó','llegüé'], x:'g vor e → gu.'},
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'En Nazca (yo) ___ muchas fotos de las figuras.', o:['saqué','sacé','saqé','sacó'], x:'c vor e → qu.'},
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'Ayer (yo) ___ a estudiar a las ocho.', o:['empecé','empezé','empiecé','empezó'], x:'z vor e → c, kein ie im Indefinido.'},
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'Mis padres ___ una casa en el pueblo.', o:['construyeron','construieron','construyieron','construyó'], x:'-uir: i → y.'},
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'El turismo ___ parte del parque nacional.', o:['destruyó','destruió','destrució','destruyeron'], x:'el turismo = es → destruyó.'},
+   {t:'cl', q:'Wähle die richtige Schreibweise.', s:'Mi hermano ___ un libro sobre los incas.', o:['leyó','leió','leyeron','leó'], x:'leer, él → leyó.'},
+   {t:'mc', q:'Welche Form ist richtig geschrieben?', o:['jugué','jugé','juguó','jugúe'], chips:true},
+   {t:'mc', q:'Bei welcher Person wird aus <b>-car</b> ein <b>-qué</b>?', o:['nur bei yo','bei allen Personen','nur bei él/ella','bei nosotros']},
+   {t:'tx', q:'Setze <b>llegar</b> ein (yo).', s:'___ a casa muy tarde.', a:['Llegué'], ph:'Form von llegar'},
+   {t:'tx', q:'Setze <b>buscar</b> ein (yo).', s:'___ un hotel barato en Cuzco.', a:['Busqué'], ph:'Form von buscar'},
+   {t:'tx', q:'Setze <b>empezar</b> ein (él).', s:'Mi primo ___ a trabajar en una tienda.', a:['empezó'], ph:'Form von empezar'},
+   {t:'tx', q:'Setze <b>construir</b> ein (ellos).', s:'En el pueblo ___ una escuela nueva.', a:['construyeron'], ph:'Form von construir'},
+   {t:'tx', q:'Setze <b>leer</b> ein (ella).', s:'Lucía ___ el texto dos veces.', a:['leyó'], ph:'Form von leer'}
+  ]},
+ {id:'serir', ic:'🧡', col:'#FFF2E5', name:'ser, ir und Co.', aufg:'steckt in Aufgabe B1, B2 und B4', pts:0, ab:'',
+  sheet:'<table class="t"><tr><th></th><th>ser / ir</th><th>tener</th><th>estar</th><th>hacer</th></tr><tr><td>yo</td><td>fui</td><td>tuve</td><td>estuve</td><td>hice</td></tr><tr><td>tú</td><td>fuiste</td><td>tuviste</td><td>estuviste</td><td>hiciste</td></tr><tr><td>él/ella</td><td>fue</td><td>tuvo</td><td>estuvo</td><td>hizo</td></tr><tr><td>nosotros</td><td>fuimos</td><td>tuvimos</td><td>estuvimos</td><td>hicimos</td></tr><tr><td>vosotros</td><td>fuisteis</td><td>tuvisteis</td><td>estuvisteis</td><td>hicisteis</td></tr><tr><td>ellos</td><td>fueron</td><td>tuvieron</td><td>estuvieron</td><td>hicieron</td></tr></table><table class="t"><tr><th></th><th>poder</th><th>poner</th><th>dar</th><th>ver</th></tr><tr><td>yo</td><td>pude</td><td>puse</td><td>di</td><td>vi</td></tr><tr><td>él/ella</td><td>pudo</td><td>puso</td><td>dio</td><td>vio</td></tr><tr><td>nosotros</td><td>pudimos</td><td>pusimos</td><td>dimos</td><td>vimos</td></tr><tr><td>ellos</td><td>pudieron</td><td>pusieron</td><td>dieron</td><td>vieron</td></tr></table><div class="rule orange">Unregelmäßige Formen haben <b>keinen Akzent</b>. <b>tener que</b> + Infinitiv: tuve que estudiar = ich musste lernen.</div>',
+  pool:[
+   {t:'cl', q:'ser oder ir? Wähle die richtige Form.', s:'El viaje a Bolivia ___ muy bonito.', o:['fue','fui','fueron','fuimos'], x:'el viaje = es → fue.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'El verano pasado (yo) ___ a Chile con mis padres.', o:['fui','fue','fuiste','fuimos'], x:'yo → fui (i wie Ich).'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'¿Dónde ___ (tú) ayer? Te llamé tres veces.', o:['estuviste','estuvo','estuvimos','estuve']},
+   {t:'cl', q:'Wähle die richtige Form.', s:'Mis padres no ___ venir a la fiesta.', o:['pudieron','podieron','pudo','pudimos'], x:'poder → pud-.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'Ayer (yo) ___ que estudiar mucho.', o:['tuve','tuvé','tení','tuvo'], x:'kein Akzent!'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'¿Qué ___ (vosotros) el fin de semana?', o:['hicisteis','hacisteis','hicimos','hizo']},
+   {t:'mc', q:'<span class="es">vimos</span> ist …', o:['ver · nosotros','venir · nosotros','vivir · nosotros','ver · vosotros']},
+   {t:'mc', q:'Welche Form ist richtig?', o:['él hizo','él hició','él hizó','él hació']},
+   {t:'tx', q:'Setze <b>dar</b> ein (ellos).', s:'Mis abuelos me ___ un regalo.', a:['dieron'], ph:'Form von dar'},
+   {t:'tx', q:'Setze <b>ponerse</b> ein (yo).', s:'Antes del examen ___ muy nerviosa.', a:['me puse'], ph:'Form von ponerse'},
+   {t:'tx', q:'Setze <b>ser</b> ein.', s:'Las vacaciones en Chile ___ muy bonitas.', a:['fueron'], ph:'Form von ser'},
+   {t:'tx', q:'Setze <b>ver</b> ein (yo).', s:'Ayer ___ una película muy buena.', a:['vi'], ph:'Form von ver'},
+   {t:'tx', q:'Setze <b>estar</b> ein (nosotros).', s:'___ dos semanas en Bolivia.', a:['Estuvimos'], ph:'Form von estar'}
+  ]},
+ {id:'reflex', ic:'🪞', col:'#F1ECFB', name:'Reflexive Verben', aufg:'Aufgabe B2 (und B4)', pts:15, ab:'',
+  sheet:'<table class="t"><tr><th></th><th>levantarse</th><th>quedarse</th><th>irse</th></tr><tr><td>yo</td><td>me levanté</td><td>me quedé</td><td>me fui</td></tr><tr><td>tú</td><td>te levantaste</td><td>te quedaste</td><td>te fuiste</td></tr><tr><td>él/ella</td><td>se levantó</td><td>se quedó</td><td>se fue</td></tr><tr><td>nosotros</td><td>nos levantamos</td><td>nos quedamos</td><td>nos fuimos</td></tr><tr><td>vosotros</td><td>os levantasteis</td><td>os quedasteis</td><td>os fuisteis</td></tr><tr><td>ellos</td><td>se levantaron</td><td>se quedaron</td><td>se fueron</td></tr></table><div class="rule orange">Kein Stiefel bei yo: <b>me acosté</b> (nicht acuesté), <b>me divertí</b>, <b>me dormí</b>.</div><h4>Wichtige reflexive Verben</h4><p>levantarse aufstehen · acostarse ins Bett gehen · quedarse bleiben · irse weggehen · divertirse Spaß haben · ponerse + Adj. werden · dormirse einschlafen</p>',
+  pool:[
+   {t:'cl', q:'Wähle die richtige Form.', s:'El domingo (yo) ___ muy tarde.', o:['me levanté','levanté','me levantó','se levanté'], x:'yo → me + -é.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'Ayer mi hermana ___ en casa todo el día.', o:['se quedó','me quedé','se quedé','te quedó'], x:'ella → se + -ó.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'En la fiesta (nosotros) ___ muchísimo.', o:['nos divertimos','se divertimos','nos divertieron','divertimos'], x:'nosotros → nos.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'Después de la comida mis padres ___ a casa.', o:['se fueron','me fueron','fueron se','se fue'], x:'ellos → se fueron.'},
+   {t:'cl', q:'Wähle die richtige Form.', s:'El viernes (yo) ___ a las doce.', o:['me acosté','me acuesté','me acostó','acosté'], x:'Im Indefinido kein ue.'},
+   {t:'mc', q:'Welches Pronomen gehört zu <span class="es">vosotros</span>?', o:['os','nos','se','te'], chips:true},
+   {t:'mc', q:'Welche Frage ist richtig?', o:['¿Te levantaste temprano?','¿Te levantó temprano?','¿Se levantaste temprano?','¿Levantaste te temprano?']},
+   {t:'tx', q:'Setze <b>quedarse</b> ein (nosotros).', s:'El fin de semana ___ en un hotel en Cuzco.', a:['nos quedamos'], ph:'Pronomen + Verb'},
+   {t:'tx', q:'Setze <b>levantarse</b> ein (ella).', s:'Lucía ___ a las siete.', a:['se levantó'], ph:'Pronomen + Verb'},
+   {t:'tx', q:'Setze <b>acostarse</b> ein (yo).', s:'El sábado ___ muy tarde.', a:['me acosté'], ph:'Pronomen + Verb'},
+   {t:'tx', q:'Setze <b>irse</b> ein (ellos).', s:'Mis amigos ___ a las diez.', a:['se fueron'], ph:'Pronomen + Verb'},
+   {t:'tx', q:'Setze <b>ponerse</b> ein (él).', s:'Por la altura mi padre ___ mal.', a:['se puso'], ph:'Pronomen + Verb'},
+   {t:'tx', q:'Setze <b>divertirse</b> ein (yo).', s:'En la discoteca ___ mucho.', a:['me divertí'], ph:'Pronomen + Verb'}
+  ]},
+ {id:'tiempo', ic:'⚖️', col:'#FDECEE', name:'Präsens oder Indefinido?', aufg:'Aufgaben B4 und B6', pts:11, ab:'',
+  sheet:'<div class="rule"><b>Präsens</b> (immer, jetzt): normalmente · siempre · todos los días · a veces · ahora</div><div class="rule orange"><b>Indefinido</b> (abgeschlossen): ayer · el año pasado · la semana pasada · el sábado pasado · hace … · en + Jahr</div><table class="t"><tr><th></th><th>Präsens</th><th>Indefinido</th></tr><tr><td>yo · comer</td><td>como</td><td>comí</td></tr><tr><td>él · vivir</td><td>vive</td><td>vivió</td></tr><tr><td>ellos · salir</td><td>salen</td><td>salieron</td></tr><tr><td>yo · ir</td><td>voy</td><td>fui</td></tr></table><h4>Verb-Partner (Kasten-Aufgabe)</h4><p>tomar el tren / un café · sacar fotos · subir a pie · perder el autobús · probar la comida · ponerse mal / nervioso</p>',
+  pool:[
+   {t:'cl', q:'Präsens oder Indefinido?', s:'Siempre mi padre ___ (trabajar) los sábados.', o:['trabaja','trabajó','trabajé','trabajamos'], x:'siempre → Präsens.'},
+   {t:'cl', q:'Präsens oder Indefinido?', s:'El año pasado mi padre ___ (trabajar) en Chile.', o:['trabajó','trabaja','trabajo','trabajan'], x:'el año pasado → Indefinido.'},
+   {t:'cl', q:'Präsens oder Indefinido?', s:'Todos los días (yo) ___ (estudiar) en la biblioteca.', o:['estudio','estudié','estudió','estudia'], x:'todos los días → Präsens.'},
+   {t:'cl', q:'Präsens oder Indefinido?', s:'Hace dos años mis primos ___ (vivir) en Bolivia.', o:['vivieron','viven','vivimos','vivió'], x:'hace dos años → Indefinido.'},
+   {t:'cl', q:'Welches Verb passt?', s:'En Nazca (nosotros) ___ una avioneta para ver las líneas.', o:['tomamos','sacamos','fundamos','destruimos'], x:'tomar una avioneta.'},
+   {t:'cl', q:'Welches Verb passt?', s:'En el mercado mi madre ___ fruta.', o:['compró','construyó','bailó','perdió']},
+   {t:'mc', q:'Welches Signalwort verlangt das <b>Indefinido</b>?', o:['el mes pasado','normalmente','ahora','siempre']},
+   {t:'mc', q:'Welches Signalwort verlangt das <b>Präsens</b>?', o:['todos los días','ayer','hace tres años','en 2015']},
+   {t:'tx', q:'Präsens oder Indefinido? Setze <b>comer</b> ein.', s:'Ayer mis amigos ___ pizza.', a:['comieron'], ph:'Form von comer'},
+   {t:'tx', q:'Präsens oder Indefinido? Setze <b>comer</b> ein.', s:'Normalmente mis amigos ___ en la cafetería.', a:['comen'], ph:'Form von comer'},
+   {t:'tx', q:'Präsens oder Indefinido? Setze <b>bailar</b> ein (yo).', s:'El sábado pasado ___ cumbia.', a:['bailé'], ph:'Form von bailar'},
+   {t:'tx', q:'Präsens oder Indefinido? Setze <b>estar</b> ein (nosotros).', s:'Ahora ___ en clase.', a:['estamos'], ph:'Form von estar'},
+   {t:'tx', q:'Wähle aus <i>perder · subir · sacar</i> und setze ein (yo).', s:'¡Qué pena! Ayer ___ el autobús.', a:['perdí'], ph:'Verbform'}
+  ]},
+ {id:'preguntas', ic:'💬', col:'#FDECEE', name:'Fragen beantworten', aufg:'Aufgabe B3', pts:6, ab:'',
+  sheet:'<table class="t"><tr><th>Frage</th><th>Antwort</th></tr><tr><td>¿Viajaste …? (tú)</td><td>Viajé … (yo)</td></tr><tr><td>¿Viajasteis …? (vosotros)</td><td>Viajamos … (nosotros)</td></tr><tr><td>¿Fuiste …?</td><td>Fui …</td></tr><tr><td>¿Hicisteis …?</td><td>Hicimos …</td></tr><tr><td>¿Estuvisteis …?</td><td>Estuvimos …</td></tr><tr><td>¿Viajó Ana …?</td><td>Ana viajó …</td></tr></table><div class="rule">a + el = <b>al</b> · de + el = <b>del</b></div><div class="rule orange">Objekt ersetzen: el libro → <b>lo</b> · la fruta → <b>la</b> · los libros → <b>los</b> · las fotos → <b>las</b>. Das Pronomen steht <b>vor</b> dem Verb.</div>',
+  pool:[
+   {t:'mc', q:'¿Viajasteis a Bolivia? → Sí, …', o:['Sí, viajamos a Bolivia.','Sí, viajasteis a Bolivia.','Sí, viajaron a Bolivia.','Sí, viajé a Bolivia.'], x:'vosotros → nosotros.'},
+   {t:'mc', q:'¿Qué hiciste el sábado? → <i>ir</i> / la playa', o:['Fui a la playa.','Fue a la playa.','Fui al playa.','Hice a la playa.']},
+   {t:'mc', q:'¿Cómo fueron tus padres a Cuzco? → en tren', o:['Fueron a Cuzco en tren.','Fuimos a Cuzco en tren.','Fuisteis a Cuzco en tren.','Fue a Cuzco en tren.'], x:'ellos bleibt ellos.'},
+   {t:'mc', q:'¿Dónde compraste la camiseta? → en el mercado', o:['La compré en el mercado.','Lo compré en el mercado.','Compré la en el mercado.','La compraste en el mercado.'], x:'la camiseta → la, vor dem Verb.'},
+   {t:'cl', q:'Antworte richtig.', s:'¿Cuándo llegasteis a Chile? – ___ el martes.', o:['Llegamos','Llegasteis','Llegaron','Llegué']},
+   {t:'cl', q:'Antworte richtig.', s:'¿Adónde fue Pablo? – Pablo fue ___ cine.', o:['al','a el','a la','del'], x:'a + el = al.'},
+   {t:'cl', q:'Antworte richtig.', s:'¿Dónde visteis los libros? – ___ vimos en la biblioteca.', o:['Los','Las','Lo','Les'], x:'los libros → los.'},
+   {t:'tx', q:'Antworte: ¿Qué comiste? → una pizza', s:'___ una pizza.', a:['Comí'], ph:'Verbform'},
+   {t:'tx', q:'Antworte: ¿Dónde estuvisteis ayer? → en casa', s:'___ en casa.', a:['Estuvimos'], ph:'Verbform'},
+   {t:'tx', q:'Antworte: ¿Qué hicisteis en la playa? → <i>descansar</i>', s:'___ todo el día.', a:['Descansamos'], ph:'Verbform'},
+   {t:'tx', q:'Antworte: ¿Cuándo volvió Ana? → el domingo', s:'Ana ___ el domingo.', a:['volvió'], ph:'Verbform'},
+   {t:'tx', q:'Antworte: ¿Adónde fuiste? → el parque', s:'Fui ___ parque.', a:['al'], ph:'ein Wort'}
+  ]},
+ {id:'lesen', ic:'📖', col:'#E8F1FD', name:'Leseverstehen', aufg:'Teil A (A1–A4)', pts:27, ab:'',
+  sheet:'<h4>So gehst du vor</h4><ul><li><b>Überfliegen:</b> Titel und erster Satz jedes Absatzes.</li><li><b>Landkarte:</b> ein Stichwort pro Absatz an den Rand (hilft bei A2b).</li><li><b>Kreuze zählen:</b> genau so viele wie verlangt. Jedes Kreuz zu viel kostet einen Punkt.</li><li><b>Ablenker:</b> gleiche Wörter, andere Aussage. Nur ankreuzen, was im Text steht.</li><li><b>correcto/falso:</b> Bei falso kurz korrigieren, mit Wörtern aus dem Text.</li><li><b>Unbekannte Wörter:</b> Fußnoten lesen, andere Sprachen (E/F), Wortfamilie, Kontext.</li></ul>',
+  pool:[
+   {t:'mc', q:'«Arequipa es una ciudad en el sur de Perú. Es famosa por sus casas blancas¹ y por su comida.»', sub:'¹ blanco/-a weiß<br>¿De qué habla el texto?', o:['de una ciudad peruana','de la comida de Lima','del desierto de Nazca','de los incas']},
+   {t:'mc', q:'«Muchos jóvenes peruanos se van a vivir a Lima, porque allí hay más trabajo.»', sub:'¿Por qué se van a Lima?', o:['porque allí hay más trabajo','porque Lima es bonita','porque estudian allí','porque tienen familia allí']},
+   {t:'mc', q:'«En el mercado de Cuzco hay frutas, ropa y productos artesanales. Muchos turistas compran allí sus regalos.»', sub:'«Los turistas compran sus regalos en un centro comercial.» ¿Correcto o falso?', o:['falso – en el mercado','correcto','falso – en el hotel','falso – en Lima']},
+   {t:'mc', q:'Im Text steht: «El hotel no está lejos de la playa.»', sub:'Welche Aussage stimmt?', o:['El hotel está cerca de la playa.','El hotel está lejos de la playa.','El hotel está en la playa.','No hay playa.'], x:'Ablenker benutzen dieselben Wörter (lejos), sagen aber das Gegenteil.'},
+   {t:'mc', q:'„Marca las <b>cuatro</b> respuestas correctas.“ Wie viele Kreuze machst du?', o:['genau vier','so viele, wie richtig erscheinen','mindestens vier','drei oder vier']},
+   {t:'mc', q:'«Hoy el turismo trae dinero al pueblo: hay hoteles nuevos, restaurantes y trabajo para los jóvenes.»', sub:'Welches Thema hat dieser Absatz?', o:['las ventajas del turismo','los problemas del turismo','la historia del pueblo','la comida típica']},
+   {t:'mc', q:'«En la Amazonía viven muchos animales. Pero todos los años se destruyen miles de kilómetros de selva¹.»', sub:'¹ la selva der Urwald<br>¿Cuál es el problema?', o:['Der Urwald wird zerstört.','Es gibt zu viele Tiere.','Es gibt keine Touristen.','Die Tiere sind gefährlich.']},
+   {t:'mc', q:'Was ist ein <b>Ablenker</b>?', o:['eine falsche Antwort mit Wörtern aus dem Text','eine richtige Antwort mit anderen Wörtern','eine Frage ohne Antwort','ein unbekanntes Wort']},
+   {t:'mc', q:'«Hace tres años, Rosa abrió¹ un hotel pequeño en Puno. Ahora trabajan allí cinco personas.»', sub:'¹ abrir öffnen<br>¿Cuántas personas trabajan en el hotel?', o:['cinco','tres','una','ocho'], chips:true},
+   {t:'mc', q:'«El tren de Cuzco a Puno es caro, pero el paisaje¹ es impresionante.»', sub:'¹ el paisaje die Landschaft<br>¿Qué dice el texto sobre el tren?', o:['Es caro, pero el viaje es muy bonito.','Es barato y rápido.','Es caro y el paisaje es feo.','No hay tren a Puno.']},
+   {t:'mc', q:'Du kennst <span class="es">la contaminación</span> nicht. Was hilft am meisten?', o:['Ähnliche Wörter: Kontamination, contamination → Verschmutzung','Das Wort überspringen und raten','Den Text Wort für Wort übersetzen','Die Aufgabe weglassen']}
+  ]},
+ {id:'peru', ic:'🗺️', col:'#E7F6EC', name:'Ein Land vorstellen', aufg:'Teil C · Schreiben', pts:26, ab:'',
+  sheet:'<table class="t"><tr><th>Deutsch</th><th>Spanisch</th></tr><tr><td>X liegt in …</td><td>X <b>está</b> en …</td></tr><tr><td>im Norden / Süden / Osten / Westen</td><td>en el norte / sur / este / oeste</td></tr><tr><td>im Nordwesten des Landes</td><td>en el noroeste del país</td></tr><tr><td>in der Mitte des Landes</td><td>en el centro del país</td></tr><tr><td>im Jahr 1818</td><td>en 1818</td></tr><tr><td>vor 500 Jahren</td><td>hace 500 años</td></tr><tr><td>seit 1818</td><td>desde 1818</td></tr><tr><td>mehr als 50 Millionen Einwohner</td><td>más de 50 millones de habitantes</td></tr><tr><td>die Unabhängigkeit erreichen</td><td>lograr la independencia</td></tr><tr><td>wurde zu …</td><td>pasó a ser …</td></tr><tr><td>erst 1824</td><td>solo en 1824</td></tr><tr><td>die Hauptstadt</td><td>la capital</td></tr></table><div class="rule orange">Bewertung: Inhalt 8 · Sprache 16 · Extra 2. Sprache zählt doppelt: Verbformen, estar, Akzente!</div>',
+  pool:[
+   {t:'mc', q:'„Santiago liegt in der Mitte von Chile.“', o:['Santiago está en el centro de Chile.','Santiago es en el centro de Chile.','Santiago hay en el centro de Chile.','Santiago está en la mitad Chile.']},
+   {t:'mc', q:'„Kolumbien hat mehr als 50 Millionen Einwohner.“', o:['Colombia tiene más de 50 millones de habitantes.','Colombia tiene más que 50 millones habitantes.','Colombia es más de 50 millones de habitantes.','Colombia hay 50 millones de habitantes.']},
+   {t:'mc', q:'„Vor fast 500 Jahren kamen die Spanier nach Mexiko.“', o:['Hace casi 500 años los españoles llegaron a México.','Antes casi 500 años los españoles llegaron a México.','Hace casi 500 años los españoles llegan a México.','Desde casi 500 años los españoles llegaron a México.']},
+   {t:'mc', q:'„Erst 1824 wurde Mexiko eine Republik.“', o:['Solo en 1824 México pasó a ser una república.','Primero 1824 México fue a ser una república.','Hace 1824 México pasó a ser una república.','En 1824 México pasa a ser una república.']},
+   {t:'cl', q:'Welches Verb passt?', s:'La Paz ___ en el oeste de Bolivia.', o:['está','es','hay','son'], x:'liegen = estar.'},
+   {t:'cl', q:'Welches Wort passt?', s:'Chile logró la independencia ___ 1818.', o:['en','hace','desde hace','durante']},
+   {t:'cl', q:'Wähle die richtige Form.', s:'Los aztecas¹ ___ Tenochtitlan en el siglo XIV.', sub:'¹ los aztecas die Azteken', o:['fundaron','fundó','fundan','fundamos']},
+   {t:'cl', q:'Ecuador liegt nördlich von Peru.', s:'Ecuador está en el ___ de Perú.', o:['norte','sur','este','oeste']},
+   {t:'tx', q:'Himmelsrichtung auf Spanisch: der Süden', a:['el sur','sur'], ph:'el …'},
+   {t:'tx', q:'Schreibe auf Spanisch: „erreichen“ (ein Ziel)', a:['lograr'], ph:'Infinitiv'},
+   {t:'tx', q:'Schreibe auf Spanisch: „im 16. Jahrhundert“', a:['en el siglo XVI','en el siglo 16'], ph:'en el …'},
+   {t:'tx', q:'Ergänze: „Bolivien liegt in den Anden.“', s:'Bolivia ___ en los Andes.', a:['está'], ph:'ein Wort'}
+  ]}
+];
+
+// Karten: [Vorderseite (es), Rückseite (de), Notiz]
+function V(list){ return list.map(function(x){ return {f:x[0], b:x[1], n:x[2] || ''}; }); }
+var GROUPS = [
+ {name:'Vokabeln nach Wortfeld', decks:[
+  {id:'v-historia', ic:'🏛️', name:'Geschichte', dir:true, cards:V([
+   ['el siglo','das Jahrhundert','el siglo XV = das 15. Jh.'],['la conquista','die Eroberung'],['el conquistador','der Eroberer'],['el imperio','das Reich, das Imperium'],['el Imperio inca','das Inkareich'],
+   ['matar a alguien','jdn töten'],['pasar a ser algo','zu etw. werden'],['la colonia','die Kolonie'],['lograr algo','etw. erreichen'],['la independencia','die Unabhängigkeit'],
+   ['ganar algo','etw. gewinnen, verdienen'],['las elecciones','die Wahlen'],['el presidente / la presidenta','der Präsident / die Präsidentin'],['indígena','indigen'],['la historia','die Geschichte'],
+   ['el escritor / la escritora','der Schriftsteller / die Schriftstellerin'],['el/la habitante','der Einwohner / die Einwohnerin'],['fundar algo','etw. gründen'],['destruir algo','etw. zerstören','i → y: destruyó'],['construir algo','etw. bauen','i → y: construyeron']])},
+  {id:'v-viaje', ic:'✈️', name:'Un viaje por Perú (Texto A)', dir:true, cards:V([
+   ['el viaje','die Reise'],['el plato nacional','das Nationalgericht'],['la playa','der Strand'],['la fruta','das Obst'],['la papa (lat. am.)','die Kartoffel','= la patata'],
+   ['divertirse','Spaß haben','me divertí'],['pasado/-a','letzte/r/s','la semana pasada'],['ayer','gestern'],['la iglesia','die Kirche'],['los restos','die Reste, Überreste'],
+   ['la arquitectura','die Architektur'],['histórico/-a','historisch'],['lindo/-a (lat. am.)','schön','= bonito/-a'],['el/la turista','der Tourist / die Touristin'],['la altura','die Höhe'],
+   ['el desierto','die Wüste'],['la figura','die Figur, Abbildung'],['dibujar algo','etw. zeichnen'],['nadie','niemand'],['el lago','der See'],['la avioneta','das kleine Flugzeug']])},
+  {id:'v-lago', ic:'🛶', name:'Un lago, dos países (Texto B)', dir:true, cards:V([
+   ['durante + Nomen','während'],['el fotógrafo / la fotógrafa','der Fotograf / die Fotografin'],['la cámara','die Kamera'],['sacar fotos','Fotos machen','yo: saqué'],['impresionante','beeindruckend'],
+   ['inmenso/-a','riesig'],['unir algo','etw. vereinen, verbinden'],['la isla','die Insel'],['flotante','schwimmend'],['la planta','die Pflanze'],
+   ['crecer','wachsen'],['adaptarse a algo','sich an etw. anpassen'],['ponerse + Adjektiv','werden','me puse mal'],['el alimento','das Nahrungsmittel'],['el bote','das Boot'],
+   ['artesanal','kunsthandwerklich'],['el turismo','der Tourismus'],['la fuente de ingresos','die Einnahmequelle'],['el estilo de vida','der Lebensstil'],['diferente','anders, verschieden'],['tradicional','traditionell']])},
+  {id:'v-geo', ic:'🧭', name:'Lage und große Zahlen', dir:true, cards:V([
+   ['el país','das Land'],['andino/-a','Anden-'],['el norte','der Norden'],['el sur','der Süden'],['el este','der Osten'],['el oeste','der Westen'],['el noroeste','der Nordwesten'],
+   ['el centro del país','die Mitte des Landes'],['América Latina','Lateinamerika'],['los Andes','die Anden'],['la región','die Region'],['X está en …','X liegt in …','liegen = estar!'],
+   ['el millón, los millones','die Million(en)','dos millones de habitantes'],['más de + Zahl','mehr als','más de cien'],['mil','tausend'],['el primer / la primera + Nomen','der/die/das erste']])},
+  {id:'v-tiempo', ic:'⏳', name:'Zeitangaben', dir:true, cards:V([
+   ['hace + Zeitraum','vor','hace tres años'],['desde + Zeitpunkt','seit','desde 2019'],['desde hace + Zeitraum','seit','desde hace dos años'],['en + Jahr','im Jahr','en 1810'],['durante','während'],
+   ['ayer','gestern'],['la semana pasada','letzte Woche'],['el año pasado','letztes Jahr'],['el fin de semana pasado','letztes Wochenende'],['primero','zuerst'],['después','danach'],
+   ['un día','eines Tages'],['la primera semana','die erste Woche'],['normalmente','normalerweise','→ Präsens'],['siempre','immer','→ Präsens'],['todos los días','jeden Tag','→ Präsens']])},
+  {id:'v-preguntas', ic:'❓', name:'Fragewörter', dir:true, cards:V([
+   ['¿cuándo?','wann?'],['¿dónde?','wo?'],['¿adónde?','wohin?'],['¿cómo?','wie?'],['¿qué?','was?'],['¿quién? / ¿quiénes?','wer?'],['¿cuánto tiempo?','wie lange?'],['¿por qué?','warum?'],['¿en qué año?','in welchem Jahr?']])}
+ ]},
+ {name:'Verbformen im Indefinido', decks:[]},
+ {name:'Grammatikregeln', decks:[
+  {id:'g-reglas', ic:'💡', name:'Regeln für die Klausur', cards:[
+   {f:'Wofür benutzt man das Indefinido?', b:'abgeschlossene Handlungen', n:'Ayer comí en casa. En 1541 Valdivia fundó Santiago.'},
+   {f:'Endungen -ar im Indefinido?', b:'é · aste · ó · amos · asteis · aron', n:'visité, visitaste, visitó …'},
+   {f:'Endungen -er/-ir im Indefinido?', b:'í · iste · ió · imos · isteis · ieron', n:'comí, viví …'},
+   {f:'Welche Personen haben einen Akzent?', b:'yo und él/ella', n:'hablé, habló · comí, comió'},
+   {f:'tomo oder tomó: „er nahm“?', b:'<b>tomó</b>', n:'tomo = ich nehme (Präsens)'},
+   {f:'llegar, yo, Indefinido?', b:'<b>llegué</b>', n:'g → gu vor e'},
+   {f:'sacar / empezar, yo?', b:'<b>saqué · empecé</b>', n:'c → qu · z → c'},
+   {f:'construir, ellos?', b:'<b>construyeron</b>', n:'i → y bei él und ellos'},
+   {f:'fui oder fue: „ich ging“?', b:'<b>fui</b>', n:'i wie Ich · fue = er/sie/es'},
+   {f:'ser und ir im Indefinido?', b:'gleiche Formen', n:'fui, fuiste, fue, fuimos, fuisteis, fueron'},
+   {f:'Haben unregelmäßige Formen einen Akzent?', b:'<b>Nein!</b>', n:'tuve, pudo, hizo, dio'},
+   {f:'hacer, él/ella?', b:'<b>hizo</b>', n:'mit z!'},
+   {f:'levantarse, yo, Indefinido?', b:'<b>me levanté</b>', n:'Pronomen vor das Verb'},
+   {f:'acostarse, yo, Indefinido?', b:'<b>me acosté</b>', n:'kein ue im Indefinido'},
+   {f:'Frage mit vosotros → Antwort mit …?', b:'<b>nosotros</b>', n:'¿Viajasteis? – Viajamos.'},
+   {f:'„vor drei Jahren“?', b:'<b>hace</b> tres años', n:'nie antes'},
+   {f:'„seit 2019“ / „seit zwei Jahren“?', b:'desde 2019 · desde hace dos años', n:'Zeitpunkt → desde · Zeitraum → desde hace'},
+   {f:'„liegen“ (Ort) auf Spanisch?', b:'<b>estar</b>', n:'Lima está en el oeste de Perú.'},
+   {f:'„mehr als 100“?', b:'<b>más de</b> 100', n:'vor Zahlen: más de'},
+   {f:'Signalwörter für das Präsens?', b:'normalmente · siempre · ahora · todos los días', n:'Ayer, el año pasado → Indefinido'}
+  ]}
+ ]}
+];
+// Verbkarten erzeugen (Indefinido)
+var PERS = ['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+var VERBS = [
+ ['hablar','sprechen (regelmäßig -ar)',['hablé','hablaste','habló','hablamos','hablasteis','hablaron'],'-ar: é · aste · ó · amos · asteis · aron'],
+ ['comer','essen (regelmäßig -er)',['comí','comiste','comió','comimos','comisteis','comieron'],'-er/-ir: í · iste · ió · imos · isteis · ieron'],
+ ['vivir','leben, wohnen (regelmäßig -ir)',['viví','viviste','vivió','vivimos','vivisteis','vivieron'],'-er/-ir: í · iste · ió · imos · isteis · ieron'],
+ ['ser / ir','sein / gehen',['fui','fuiste','fue','fuimos','fuisteis','fueron'],'gleiche Formen · fui = ich','ser-ir'],
+ ['tener','haben',['tuve','tuviste','tuvo','tuvimos','tuvisteis','tuvieron'],'Stamm tuv- · kein Akzent'],
+ ['estar','sein, sich befinden',['estuve','estuviste','estuvo','estuvimos','estuvisteis','estuvieron'],'Stamm estuv-'],
+ ['poder','können',['pude','pudiste','pudo','pudimos','pudisteis','pudieron'],'Stamm pud-'],
+ ['hacer','machen',['hice','hiciste','hizo','hicimos','hicisteis','hicieron'],'Stamm hic- · él: hizo'],
+ ['dar','geben',['di','diste','dio','dimos','disteis','dieron'],'kurz, ohne Akzent'],
+ ['ver','sehen',['vi','viste','vio','vimos','visteis','vieron'],'kurz, ohne Akzent'],
+ ['llegar','ankommen',['llegué','llegaste','llegó','llegamos','llegasteis','llegaron'],'yo: g → gu'],
+ ['sacar','herausnehmen (Fotos machen)',['saqué','sacaste','sacó','sacamos','sacasteis','sacaron'],'yo: c → qu'],
+ ['empezar','anfangen',['empecé','empezaste','empezó','empezamos','empezasteis','empezaron'],'yo: z → c · kein ie'],
+ ['construir','bauen',['construí','construiste','construyó','construimos','construisteis','construyeron'],'él, ellos: i → y'],
+ ['levantarse','aufstehen',['me levanté','te levantaste','se levantó','nos levantamos','os levantasteis','se levantaron'],'reflexiv'],
+ ['quedarse','bleiben',['me quedé','te quedaste','se quedó','nos quedamos','os quedasteis','se quedaron'],'reflexiv'],
+ ['irse','weggehen',['me fui','te fuiste','se fue','nos fuimos','os fuisteis','se fueron'],'reflexiv · wie ir'],
+ ['acostarse','ins Bett gehen',['me acosté','te acostaste','se acostó','nos acostamos','os acostasteis','se acostaron'],'kein ue im Indefinido']
+];
+GROUPS[1].decks = VERBS.map(function(v){
+  return {id:'verb-' + (v[4] || v[0]), ic:'🔁', name:v[0] + ' · ' + v[1], cards:v[2].map(function(f, i){
+    return {f:'<span class="es">' + v[0] + '</span><br><span style="font-size:20px;color:var(--ink2)">' + PERS[i] + ' · indefinido</span>', b:'<b>' + f + '</b>', n:v[3], say:f};
+  })};
+});
+
+// ------------------------------------------------------------- Probeklausur-Inhalte
+var BLOG = '<p><b>Las líneas de Nazca: un tesoro¹ en el desierto</b></p>' +
+ '<p><b>1</b> En el sur de Perú, cerca del océano Pacífico, hay un desierto muy seco². Allí están las famosas líneas de Nazca: cientos de líneas y unas 800 figuras de animales y plantas en el suelo³. Algunas figuras son inmensas: el colibrí⁴, por ejemplo, es más grande que un campo de fútbol. Las figuras tienen unos 2000 años. Sobre su historia todavía hay muchas preguntas, por eso expertos⁵ de todo el mundo viajan a Nazca para estudiarlas.</p>' +
+ '<p><b>2</b> Desde la tierra es difícil ver las figuras. Por eso casi todos los visitantes toman una avioneta. El vuelo⁶ dura⁷ unos 30 minutos y cuesta entre 80 y 120 dólares. Los turistas con menos dinero pueden subir a una torre⁸ pequeña al lado de la carretera⁹. Desde allí se ven dos o tres figuras. Muchos turistas pasan solo un día en Nazca y después siguen su viaje a Cuzco o al Lago Titicaca.</p>' +
+ '<p><b>3</b> Para la ciudad de Nazca, el turismo es la fuente de ingresos más importante. Todos los años llegan más de 100.000 visitantes. Hay hoteles nuevos, restaurantes, tiendas de productos artesanales y pequeñas empresas de avionetas. Muchos jóvenes trabajan como guías y aprenden inglés con los turistas. Sin el turismo, muchas familias de la región no tienen trabajo.</p>' +
+ '<p><b>4</b> Pero las líneas están en peligro¹⁰. Son muy frágiles¹¹: en el suelo del desierto, un pie o un coche pueden destruir una línea para siempre. En 2018 un camión¹² entró en la zona y destruyó parte de tres figuras. Además, la ciudad crece y hay más casas, más coches y más basura¹³ cerca de las figuras. Y con el cambio del clima¹⁴, hoy llueve¹⁵ más en la región: el agua también destruye las líneas.</p>' +
+ '<p><b>5</b> ¿Qué podemos hacer? Desde hace años está prohibido¹⁶ caminar en la zona de las figuras. Hay guardias¹⁷, pero son pocos para un desierto tan grande. Algunos expertos dicen que necesitamos menos turistas. Otros piensan que el dinero del turismo puede ayudar a proteger¹⁸ las líneas. Una cosa está clara: las figuras de Nazca son un regalo del pasado y tenemos que cuidarlas¹⁹.</p>';
+var BLOG_FN = '¹ el tesoro der Schatz · ² seco/-a trocken · ³ el suelo der Boden · ⁴ el colibrí der Kolibri · ⁵ el/la experto/-a der Experte, die Expertin · ⁶ el vuelo der Flug · ⁷ durar dauern · ⁸ la torre der Turm · ⁹ la carretera die Landstraße · ¹⁰ el peligro die Gefahr · ¹¹ frágil zerbrechlich · ¹² el camión der Lastwagen · ¹³ la basura der Müll · ¹⁴ el cambio del clima der Klimawandel · ¹⁵ llover (o → ue) regnen · ¹⁶ prohibido/-a verboten · ¹⁷ el/la guardia der Wächter, die Wächterin · ¹⁸ proteger schützen · ¹⁹ cuidar algo auf etw. aufpassen';
+var HOSTAL = '', HOSTAL_FN = '';
+
+// [[Lösung|Hinweis]] = Lücke
+var PB1 = 'Hace más de 500 años los incas [[vivieron|vivir]] en Machu Picchu, en los Andes. Cuando los españoles [[llegaron|llegar]] a Perú, no [[encontraron|encontrar]] la ciudad. Durante siglos solo los indígenas de la región [[conocieron|conocer]] el lugar. En 1911 el profesor Hiram Bingham [[viajó|viajar]] con un niño de la región hasta las ruinas¹ y [[sacó|sacar]] muchas fotos. Después [[escribió|escribir]] un artículo² y así el mundo [[descubrió|descubrir]] Machu Picchu. En 1983 Machu Picchu [[pasó|pasar]] a ser Patrimonio Cultural³ de la UNESCO. En 2019 más de un millón de turistas [[visitaron|visitar]] el lugar.<p class="fn">¹ las ruinas die Ruinen · ² el artículo der Artikel · ³ el Patrimonio Cultural das Kulturerbe</p>';
+var PB2 = 'El sábado pasado [[me levanté|levantarse / yo]] a las nueve. Primero [[desayuné|desayunar / yo]] con mis padres y después [[fui|ir / yo]] al mercado con mi hermana. Allí [[compramos|comprar / nosotras]] fruta y [[vimos|ver / nosotras]] a unos amigos. Por la tarde [[tuve que|tener que / yo]] estudiar para un examen de Historia. ¡[[Fue|ser]] muy aburrido! Por la noche mis amigos y yo [[salimos|salir]] a bailar. [[Nos divertimos|divertirse / nosotros]] muchísimo. [[Me acosté|acostarse / yo]] muy tarde. El domingo [[me quedé|quedarse / yo]] en casa todo el día. Por la mañana [[llamé|llamar / yo]] a mi abuela y después [[hice|hacer / yo]] los deberes¹. Por la noche [[leí|leer / yo]] un libro y [[me dormí|dormirse² / yo]] a las diez.<p class="fn">¹ los deberes die Hausaufgaben · ² dormirse (o → ue) einschlafen</p>';
+var PB4_LIST = 'probar · tomar · ponerse · subir · perder · descansar · fundar · matar';
+var PB4 = 'En agosto Marta y su amiga Eva hicieron un viaje por Perú. En un mercado de Lima [[probaron|1]] muchas frutas diferentes. Después las dos [[tomaron|2]] el tren a Cuzco. Allí Eva [[se puso|3]] mal por la altura. Un día las dos [[subieron|4]] a pie hasta Machu Picchu. En el autobús, Marta [[perdió|5]] su cámara. ¡Qué pena! Por la noche, en el hotel, las dos [[descansaron|6]] muchas horas.';
+var PB5_LIST = 'en · hace · desde · desde hace · durante';
+var PB5 = '1. Mis abuelos viven en Lima [[desde|]] 1990.<br>2. Fui a Bolivia [[en|]] 2023.<br>3. [[Hace|]] tres semanas mis padres volvieron de Perú.<br>4. Mi hermano trabaja en el supermercado [[desde hace|]] un año.<br>5. [[Durante|]] las vacaciones visitamos muchos museos.';
+var PB6 = '1. <b>Siempre</b> mi madre [[toma|tomar]] un café por la mañana.<br>2. <b>Ayer</b> mi madre [[tomó|tomar]] un té.<br>3. <b>El mes pasado</b> (nosotros) [[vimos|ver]] una película peruana.<br>4. <b>Normalmente</b> mis amigos [[salen|salir]] los viernes.<br>5. <b>Hace dos días</b> (yo) [[escribí|escribir]] un e-mail a mi tía.';
+
+var PICS = [], PK_PERS = [];
+var A6 = [
+ ['¿Cuándo volvisteis de Chile?','el domingo pasado','Volvimos el domingo pasado.',[['volvimos'],['domingo pasado']]],
+ ['¿Dónde compraste la fruta?','en el mercado','La compré en el mercado.',[['compre '],['mercado']]],
+ ['¿Cómo fueron tus padres a Cuzco?','en avión','Mis padres fueron a Cuzco en avión.',[['fueron'],['en avion']]],
+ ['¿Qué hicisteis en Nazca?','<i>tomar</i> / una avioneta','Tomamos una avioneta.',[['tomamos'],['avioneta']]],
+ ['¿Cuánto tiempo estuvo Ana en Lima?','una semana','Ana estuvo una semana en Lima.',[['estuvo'],['una semana']]],
+ ['¿Adónde fuiste el sábado?','el parque','El sábado fui al parque.',[[' fui al parque']]]
+];
+
+var SECTIONS = [
+ {id:'a1', nr:'A1', title:'Las líneas de Nazca (Globalverstehen)', pts:3, kind:'multi', text:true, topic:'lesen',
+  instr:'Lee el texto y marca las <b>tres</b> respuestas correctas. ¿De qué habla el texto? | <i>Genau drei Kreuze. Jedes Kreuz zu viel kostet einen Punkt.</i>',
+  o:['de qué son las líneas de Nazca y dónde están','de cómo los turistas ven las figuras','de la vida de los indígenas en el desierto','de los peligros para las líneas','de los hoteles más caros de Perú','de cómo dibujar figuras en el desierto'], ok:[0,1,3]},
+ {id:'a2', nr:'A2', title:'Temas y párrafos', pts:10, kind:'themes', topic:'lesen',
+  instr:'<b>a</b> Marca los <b>cinco</b> temas que aparecen en el texto (5 P). <b>b</b> Elige para cada tema marcado el número del párrafo (5 P).',
+  rows:[['el turismo como fuente de ingresos para Nazca',3],['cómo los indígenas dibujaron las figuras',0],['qué son las líneas y dónde están',1],['la comida típica de Nazca',0],['ideas para proteger las figuras',5],['las avionetas y otras formas de ver las figuras',2],['el clima en Cuzco y en el Lago Titicaca',0],['los peligros para las líneas',4]]},
+ {id:'a3', nr:'A3', title:'Detailverstehen', pts:4, kind:'multi', topic:'lesen',
+  instr:'Lee el texto y marca las <b>cuatro</b> respuestas correctas. Muchos turistas visitan Nazca, porque …',
+  o:['las figuras son muy grandes y muy antiguas.','pueden ver las figuras desde una avioneta.','el vuelo en avioneta es gratis.','pueden caminar por las figuras.','hay una torre desde donde se ven algunas figuras.','hay muchas playas bonitas cerca.','en Nazca hay hoteles, restaurantes y tiendas para ellos.','pueden ver muchos animales en el desierto.'], ok:[0,1,4,6]},
+ {id:'a4', nr:'A4', title:'¿Correcto o falso?', pts:10, kind:'tf', topic:'lesen',
+  instr:'Marca «correcto» o «falso» (je 1 P). Corrige las frases falsas en pocas palabras (je 1 P).',
+  qs:[['Las líneas de Nazca están en el norte de Perú.',false,'Están en el sur de Perú.'],['Desde la tierra es difícil ver las figuras.',true,''],['El vuelo en avioneta dura dos horas.',false,'Dura unos 30 minutos.'],['Todos los años más de 100.000 personas visitan Nazca.',true,''],['En 2018 un turista destruyó una figura a pie.',false,'Un camión destruyó parte de tres figuras.'],['Hay muchos guardias en la zona de las figuras.',false,'Hay pocos guardias.']]},
+ {id:'b1', nr:'B1', title:'La historia de Machu Picchu', pts:10, kind:'gaps', src:PB1, topic:'regular',
+  instr:'Completa el texto con las formas del <b>pretérito indefinido</b>.'},
+ {id:'b2', nr:'B2', title:'El fin de semana de Daniela', pts:15, kind:'gaps', src:PB2, topic:'reflex',
+  instr:'Completa el texto con las formas del <b>pretérito indefinido</b>.'},
+ {id:'b3', nr:'B3', title:'Vacaciones en Perú', pts:6, kind:'sent', topic:'preguntas',
+  instr:'Responde las preguntas con frases completas. ¡Ojo con la persona! | <i>Antworte in einem ganzen Satz.</i>'},
+ {id:'b4', nr:'B4', title:'El viaje de Marta y Eva', pts:6, kind:'gaps', src:PB4, list:PB4_LIST, topic:'tiempo',
+  instr:'Elige el verbo correcto de la lista y ponlo en el <b>pretérito indefinido</b>. Usa cada verbo solo una vez. Dos verbos no se usan.'},
+ {id:'b5', nr:'B5', title:'¿en, hace, desde, desde hace o durante?', pts:5, kind:'gaps', src:PB5, list:PB5_LIST, topic:'zeit',
+  instr:'Completa las frases con las palabras de la lista. Usa cada palabra solo una vez.'},
+ {id:'b6', nr:'B6', title:'¿Presente o pretérito indefinido?', pts:5, kind:'gaps', src:PB6, topic:'tiempo',
+  instr:'Mira las palabras marcadas y decide: ¿presente o pretérito indefinido?'},
+ {id:'c', nr:'C', title:'Bolivia – un país andino (Schreiben)', pts:26, kind:'self', topic:'peru',
+  instr:'Du stellst Bolivien für eine spanischsprachige Schülerzeitung vor. Gib die Informationen <b>sinngemäß auf Spanisch</b> wieder und ergänze <b>mindestens zwei eigene Informationen</b> zu Bolivien oder Peru.',
+  qs:[{q:'Übertrage ins Spanische.', fields:['1. Bolivien liegt im Zentrum von Südamerika.','2. La Paz liegt in den Anden, auf fast 3600 Metern Höhe.','3. Bolivien hat mehr als 11 Millionen Einwohner.','4. Vor fast 500 Jahren kamen die Spanier nach Bolivien.','5. Erst 1825 erreichte Bolivien die Unabhängigkeit.','6. Der Titicacasee verbindet Bolivien mit Peru.','Eigene Informationen (mindestens zwei):'],
+   m:'1. Bolivia está en el centro de Sudamérica. · 2. La Paz está en los Andes, a casi 3600 metros de altura. · 3. Bolivia tiene más de 11 millones de habitantes. · 4. Hace casi 500 años los españoles llegaron a Bolivia. · 5. Solo en 1825 Bolivia logró la independencia. · 6. El Lago Titicaca une Bolivia con Perú (y Perú con Bolivia). · Eigene Infos, z. B.: En Bolivia hablan español y lenguas indígenas. · Los uros viven en islas flotantes en el Lago Titicaca.',
+   crit:[['Inhalt: Satz 1 und 2 vollständig (Lage, Anden, Höhe)',2],['Inhalt: Satz 3 und 4 (más de 11 millones · hace casi 500 años)',2],['Inhalt: Satz 5 und 6 (1825, independencia · Titicaca une …)',2],['Inhalt: zwei richtige eigene Infos',2],
+     ['Sprache: alle vergangenen Ereignisse im Indefinido, richtige Person (llegaron, logró)',4],['Sprache: liegen = está (kein „es en“)',2],['Sprache: hace / en / más de / millones de richtig',3],['Sprache: Akzente auf -ó / -é richtig',2],['Sprache: sinngemäß, nicht Wort für Wort (solo en, lograr, une)',3],['Sprache: Satzbau verständlich, Wortschatz passend',2],
+     ['Extra: mehr als zwei eigene Infos, sprachlich korrekt',1],['Extra: Sätze verbunden (además, también, pero, después)',1]]}]}
+];
+
+// ------------------------------------------------------------- App
+function PK_render(app, LOES){
+  var el = U.el, esc = U.esc;
+  document.body.classList.toggle('loesung', !!LOES);
+  var ANS = U.get('pk:answers', {}), SCORE = U.get('pk:score', {});
+  function saveA(){ if (!LOES) U.set('pk:answers', ANS); }
+  function saveS(){ if (!LOES) U.set('pk:score', SCORE); updTotal(); }
+  function bind(inp, key){
+    if (LOES) return;
+    if (ANS[key] != null) inp.value = ANS[key];
+    inp.addEventListener('input', function(){ ANS[key] = inp.value; saveA(); });
+  }
+  var totalEl, timerEl;
+  function updTotal(){
+    var p = 0, chk = 0;
+    SECTIONS.forEach(function(s){ if (SCORE[s.id] != null){ p += SCORE[s.id]; chk += s.pts; } });
+    if (totalEl) totalEl.textContent = p + ' / ' + chk + ' P';
+    SECTIONS.forEach(function(s){ var b = document.getElementById('p-' + s.id); if (b){ b.textContent = (SCORE[s.id] != null ? SCORE[s.id] + ' / ' : '___ / ') + s.pts + ' P'; b.classList.toggle('done', SCORE[s.id] != null); } });
+  }
+
+  // Kopf
+  var top = el('div', 'top');
+  top.innerHTML = '<div class="ttl"><b>Probeklausur · Unidad 6</b><span>' + (LOES ? 'Lösungsblatt' : '90 Minuten · 100 Punkte') + '</span></div>';
+  timerEl = el('button', 'timer', '90:00'); totalEl = el('span', 'pts', '0 / 0 P');
+  top.appendChild(timerEl); top.appendChild(totalEl);
+  app.appendChild(top);
+
+  var intro = el('div', 'card');
+  intro.innerHTML = '<div class="kicker">Generalprobe · Unidad 6</div><h1>Probeklausur</h1>' +
+    '<p class="instr">Genau wie die echte Klausur: Teil A Lesen (27 P), Teil B Grammatik (47 P), Teil C Schreiben (26 P), zusammen 100 Punkte in 90 Minuten. Starte die Uhr oben, arbeite ohne Buch und Handy-Hilfe und prüfe jede Aufgabe erst, wenn du fertig bist. Bei offenen Aufgaben vergleichst du mit der Musterlösung und vergibst deine Punkte selbst, ehrlich!</p>' +
+    '<div class="teacher" style="margin-top:6px">Name: ______________________ &nbsp; Kurs: __________ &nbsp; Datum: __________</div>' +
+    '<p class="small noprint">Deine Antworten werden auf diesem Gerät gespeichert. Akzentfehler kosten keinen Punkt, werden aber angezeigt.</p>';
+  var acts = el('div', 'actions');
+  var pr = el('button', 'secondary', 'Drucken'); pr.onclick = function(){ window.print(); };
+  var rs = el('button', 'secondary', 'Alles zurücksetzen'); rs.onclick = function(){ if (confirm('Alle Antworten und Punkte löschen?')){ U.set('pk:answers', {}); U.set('pk:score', {}); U.set('pk:start', null); window.__route(); } };
+  acts.appendChild(pr); if (!LOES) acts.appendChild(rs);
+  intro.appendChild(acts);
+  app.appendChild(intro);
+
+  // Timer
+  var start = U.get('pk:start', null), tick;
+  function fmt(s){ s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function runTimer(){
+    clearInterval(tick);
+    tick = setInterval(function(){
+      var left = 90 * 60 - Math.floor((Date.now() - start) / 1000);
+      timerEl.textContent = left > 0 ? fmt(left) : 'Zeit!';
+      timerEl.className = 'timer ' + (left > 0 ? 'run' : 'over');
+    }, 500);
+  }
+  timerEl.onclick = function(){
+    if (start){ if (confirm('Uhr neu starten?')){ start = Date.now(); U.set('pk:start', start); runTimer(); } return; }
+    start = Date.now(); U.set('pk:start', start); runTimer();
+  };
+  if (start) runTimer(); else timerEl.textContent = '▶ 90:00';
+
+  function head(s){
+    return '<div class="head"><h2>' + s.nr + ') ' + s.title + '</h2><span class="p" id="p-' + s.id + '">___ / ' + s.pts + ' P</span></div><p class="instr">' + s.instr + '</p>';
+  }
+  function selfBlock(card, s, qi, q){
+    var mb = el('div', 'musterbox');
+    mb.innerHTML = '<div class="m"><b>Musterlösung:</b> ' + q.m + '</div>';
+    q.crit.forEach(function(c, ci){
+      var lab = el('label', 'crit'), key = s.id + '-' + qi + '-' + ci;
+      lab.innerHTML = '<input type="checkbox"><span style="flex:1">' + c[0] + '</span><span class="cp">+' + c[1] + '</span>';
+      var cb = lab.querySelector('input');
+      cb.checked = !!(SCORE['c:' + key]);
+      cb.onchange = function(){ SCORE['c:' + key] = cb.checked ? c[1] : 0; calcSelf(s); };
+      mb.appendChild(lab);
+    });
+    return mb;
+  }
+  function calcSelf(s){
+    var p = 0;
+    s.qs.forEach(function(q, qi){ q.crit.forEach(function(c, ci){ p += SCORE['c:' + s.id + '-' + qi + '-' + ci] || 0; }); });
+    SCORE[s.id] = Math.min(p, s.pts); saveS();
+  }
+
+  SECTIONS.forEach(function(s){
+    var c = el('div', 'card aufg');
+    c.innerHTML = head(s);
+    if (s.text) c.appendChild(el('div', 'text', BLOG + '<p class="fn" style="margin-top:8px">' + BLOG_FN + '</p>'));
+    if (s.hostal) c.appendChild(el('div', 'text', HOSTAL + '<p class="fn">' + HOSTAL_FN + '</p>'));
+    if (s.list) c.appendChild(el('div', 'rule', '<b>Lista:</b> ' + s.list));
+    if (s.id.charAt(0) === 'a' && s.id !== 'a1') c.appendChild(el('p', 'small', '📖 Lies dazu den Text in Aufgabe A1.'));
+    var acts = el('div', 'actions');
+
+    if (s.kind === 'self'){
+      var boxes = [];
+      s.qs.forEach(function(q, qi){
+        var d = el('div', 'q'); d.appendChild(el('div', 'ql', q.q));
+        (q.fields || ['']).forEach(function(f, fi){
+          if (f) d.appendChild(el('div', 'small', '<b>' + f + '</b>'));
+          var ta = el('textarea'); ta.rows = /Eigene/.test(f) ? 3 : 2; bind(ta, s.id + '-' + qi + '-' + fi); d.appendChild(ta);
+        });
+        var mb = selfBlock(c, s, qi, q); boxes.push(mb); d.appendChild(mb);
+        c.appendChild(d);
+      });
+      var show = el('button', 'primary blue', 'Musterlösung zeigen und selbst bewerten');
+      show.onclick = function(){ boxes.forEach(function(b){ b.classList.add('show'); }); show.remove(); calcSelf(s); };
+      if (SCORE[s.id] != null || LOES){ boxes.forEach(function(b){ b.classList.add('show'); }); } else acts.appendChild(show);
+    }
+
+    if (s.kind === 'mc'){
+      var radios = [];
+      s.qs.forEach(function(q, qi){
+        var d = el('div', 'q'); d.appendChild(el('div', 'ql', q[0]));
+        q[1].forEach(function(o, oi){
+          var lab = el('label', 'mcopt'); lab.innerHTML = '<input type="radio" name="' + s.id + qi + '"><span>' + esc(o) + '</span>';
+          var r = lab.querySelector('input'); r.checked = ANS[s.id + qi] === oi;
+          if (LOES && oi === q[2]){ r.checked = true; lab.classList.add('ok'); }
+          r.onchange = function(){ ANS[s.id + qi] = oi; saveA(); };
+          radios.push({lab:lab, qi:qi, oi:oi});
+          d.appendChild(lab);
+        });
+        c.appendChild(d);
+      });
+      var chk = el('button', 'primary blue', 'Aufgabe prüfen');
+      chk.onclick = function(){
+        var p = 0;
+        s.qs.forEach(function(q, qi){ if (ANS[s.id + qi] === q[2]) p++; });
+        radios.forEach(function(x){ x.lab.classList.remove('ok', 'no'); var q = s.qs[x.qi]; if (x.oi === q[2]) x.lab.classList.add('ok'); else if (ANS[s.id + x.qi] === x.oi) x.lab.classList.add('no'); });
+        SCORE[s.id] = p; saveS();
+      };
+      acts.appendChild(chk);
+    }
+
+
+    if (s.kind === 'multi'){
+      var mboxes = [];
+      s.o.forEach(function(o, oi){
+        var lab = el('label', 'mcopt'); lab.innerHTML = '<input type="checkbox"><span>' + esc(o) + '</span>';
+        var cb = lab.querySelector('input'), key = s.id + '-' + oi;
+        cb.checked = !!ANS[key];
+        if (LOES){ cb.checked = s.ok.indexOf(oi) >= 0; if (cb.checked) lab.classList.add('ok'); }
+        cb.onchange = function(){ ANS[key] = cb.checked; saveA(); };
+        mboxes.push({lab:lab, cb:cb, oi:oi}); c.appendChild(lab);
+      });
+      var mmsg = el('div', 'small');
+      var chkM = el('button', 'primary blue', 'Aufgabe prüfen');
+      chkM.onclick = function(){
+        var p = 0, n = 0;
+        mboxes.forEach(function(x){
+          var ok = s.ok.indexOf(x.oi) >= 0; x.lab.classList.remove('ok', 'no');
+          if (x.cb.checked){ n++; if (ok){ p++; x.lab.classList.add('ok'); } else { p--; x.lab.classList.add('no'); } }
+          else if (ok) x.lab.classList.add('ok');
+        });
+        p = Math.max(0, Math.min(p, s.pts));
+        mmsg.innerHTML = n !== s.ok.length ? '<span style="color:var(--orange)">Du hast ' + n + ' statt ' + s.ok.length + ' Kreuze gesetzt. Falsche Kreuze kosten je einen Punkt.</span>' : '';
+        SCORE[s.id] = p; saveS();
+      };
+      c.appendChild(mmsg); acts.appendChild(chkM);
+    }
+
+    if (s.kind === 'themes'){
+      var trows = [];
+      s.rows.forEach(function(r, ri){
+        var lab = el('label', 'mcopt thm');
+        lab.innerHTML = '<input type="checkbox"><span style="flex:1">' + esc(r[0]) + '</span>';
+        var sel = el('select', 'par'); sel.innerHTML = '<option value="0">Párrafo</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>';
+        sel.onclick = function(e){ e.stopPropagation(); };
+        lab.appendChild(sel);
+        var cb = lab.querySelector('input'), key = s.id + '-' + ri;
+        cb.checked = !!ANS[key]; sel.value = String(ANS[key + 'p'] || 0);
+        if (LOES){ cb.checked = r[1] > 0; sel.value = String(r[1]); if (r[1]) lab.classList.add('ok'); }
+        cb.onchange = function(){ ANS[key] = cb.checked; saveA(); };
+        sel.onchange = function(){ ANS[key + 'p'] = +sel.value; if (+sel.value && !cb.checked){ cb.checked = true; ANS[key] = true; } saveA(); };
+        trows.push({lab:lab, cb:cb, sel:sel, r:r}); c.appendChild(lab);
+      });
+      var tmsg = el('div', 'small');
+      var chkT = el('button', 'primary blue', 'Aufgabe prüfen');
+      chkT.onclick = function(){
+        var pa = 0, pb = 0;
+        trows.forEach(function(x){
+          var ok = x.r[1] > 0; x.lab.classList.remove('ok', 'no');
+          if (x.cb.checked){ if (ok){ pa++; if (+x.sel.value === x.r[1]) pb++; } else pa--; }
+          x.lab.classList.add(ok ? 'ok' : (x.cb.checked ? 'no' : 'x'));
+        });
+        pa = Math.max(0, pa);
+        tmsg.innerHTML = 'a) Themen: <b>' + pa + ' / 5</b> · b) Absätze: <b>' + pb + ' / 5</b><br>Richtig: ' + s.rows.filter(function(r){ return r[1]; }).map(function(r){ return esc(r[0]) + ' → ' + r[1]; }).join(' · ');
+        SCORE[s.id] = Math.min(pa + pb, s.pts); saveS();
+      };
+      c.appendChild(tmsg); acts.appendChild(chkT);
+    }
+
+    if (s.kind === 'tf'){
+      var tfs = [];
+      s.qs.forEach(function(q, qi){
+        var d = el('div', 'q'); d.appendChild(el('div', 'ql', (qi + 1) + '. ' + esc(q[0])));
+        var row = el('div', 'tfrow'), key = s.id + '-' + qi, bts = [];
+        [['correcto', true], ['falso', false]].forEach(function(o){
+          var lab = el('label', 'mcopt'); lab.innerHTML = '<input type="radio" name="' + key + '"><span>' + o[0] + '</span>';
+          var r = lab.querySelector('input'); r.checked = ANS[key] === o[1];
+          if (LOES && q[1] === o[1]){ r.checked = true; lab.classList.add('ok'); }
+          r.onchange = function(){ ANS[key] = o[1]; saveA(); };
+          bts.push({lab:lab, v:o[1]}); row.appendChild(lab);
+        });
+        d.appendChild(row);
+        var ta = null, mb = null;
+        if (!q[1]){
+          ta = el('textarea'); ta.rows = 1; ta.placeholder = 'Korrektur, falls falso'; bind(ta, key + 'k'); d.appendChild(ta);
+          mb = el('div', 'musterbox');
+          mb.innerHTML = '<div class="m"><b>Korrektur:</b> ' + esc(q[2]) + '</div>';
+          var cl = el('label', 'crit'); cl.innerHTML = '<input type="checkbox"><span style="flex:1">Meine Korrektur passt sinngemäß.</span><span class="cp">+1</span>';
+          var cb = cl.querySelector('input'); cb.checked = !!SCORE['tf:' + key];
+          cb.onchange = function(){ SCORE['tf:' + key] = cb.checked ? 1 : 0; calcTF(); };
+          mb.appendChild(cl); d.appendChild(mb);
+          if (LOES || SCORE[s.id] != null) mb.classList.add('show');
+        } else if (LOES){ d.appendChild(el('div', 'small', 'correcto: keine Korrektur nötig')); }
+        tfs.push({q:q, key:key, bts:bts, mb:mb});
+        c.appendChild(d);
+      });
+      function calcTF(){
+        var p = 0;
+        tfs.forEach(function(x){ if (ANS[x.key] === x.q[1]) p++; if (!x.q[1] && SCORE['tf:' + x.key]) p++; });
+        SCORE[s.id] = Math.min(p, s.pts); saveS();
+      }
+      var chkF = el('button', 'primary blue', 'Prüfen und Korrekturen bewerten');
+      chkF.onclick = function(){
+        tfs.forEach(function(x){
+          x.bts.forEach(function(b){ b.lab.classList.remove('ok', 'no'); if (b.v === x.q[1]) b.lab.classList.add('ok'); else if (ANS[x.key] === b.v) b.lab.classList.add('no'); });
+          if (x.mb) x.mb.classList.add('show');
+        });
+        calcTF();
+      };
+      acts.appendChild(chkF);
+    }
+
+    if (s.kind === 'gaps'){
+      var gt = el('div', 'gaptext'), gaps = [], k = 0;
+      gt.innerHTML = s.src.replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g, function(m, sol, hint){
+        var id = s.id + '-g' + (k++);
+        return '<input class="gi" data-id="' + id + '" data-sol="' + esc(sol) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + (hint ? '<span class="hint"> (' + hint + ')</span>' : '') + '<span class="sol" data-for="' + id + '"></span>';
+      });
+      c.appendChild(gt);
+      Array.prototype.forEach.call(gt.querySelectorAll('input.gi'), function(inp){
+        gaps.push(inp); bind(inp, inp.getAttribute('data-id'));
+        if (LOES) inp.value = inp.getAttribute('data-sol');
+        inp.style.width = Math.max(96, inp.getAttribute('data-sol').length * 12 + 34) + 'px';
+      });
+      var chk2 = el('button', 'primary blue', 'Aufgabe prüfen');
+      chk2.onclick = function(){
+        var p = 0, accN = 0;
+        gaps.forEach(function(inp){
+          var sol = inp.getAttribute('data-sol'), r = U.check(inp.value, [sol]);
+          inp.classList.remove('ok', 'no'); inp.classList.add(r.ok ? 'ok' : 'no');
+          var sp = gt.querySelector('[data-for="' + inp.getAttribute('data-id') + '"]');
+          sp.textContent = r.ok ? (r.acc ? '→ ' + sol : '') : '→ ' + sol;
+          if (r.ok) p++; if (r.acc) accN++;
+        });
+        SCORE[s.id] = p; saveS();
+        msg.innerHTML = accN ? '<span class="small" style="color:var(--orange)">' + accN + '× Akzent vergessen: zählt, aber in der Klausur sauber schreiben!</span>' : '';
+      };
+      var msg = el('div');
+      acts.appendChild(chk2); c.appendChild(msg);
+    }
+
+    if (s.kind === 'pics'){
+      var pg = el('div', 'pics'), pins = [];
+      PICS.forEach(function(p, i){
+        var d = el('div', 'pic');
+        d.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="e">' + p[0] + '</span>';
+        var w = el('div'); w.style.cssText = 'flex:1;min-width:0';
+        var inp = el('input', 'gi'); inp.placeholder = 'el … / la …'; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocomplete', 'off');
+        bind(inp, s.id + '-' + i); if (LOES) inp.value = p[2];
+        w.appendChild(inp); w.appendChild(el('span', 'de', p[1]));
+        d.appendChild(w); pg.appendChild(d); pins.push(inp);
+      });
+      c.appendChild(pg);
+      var chk3 = el('button', 'primary blue', 'Aufgabe prüfen');
+      chk3.onclick = function(){
+        var p = 0;
+        pins.forEach(function(inp, i){
+          var r = U.check(inp.value, [PICS[i][2]], true);
+          inp.classList.remove('ok', 'no'); inp.classList.add(r.ok ? 'ok' : 'no');
+          var de = inp.parentNode.querySelector('.de');
+          de.innerHTML = r.ok ? PICS[i][1] : '<b style="color:var(--red)">' + PICS[i][2] + '</b>' + (r.hint ? ' · Artikel fehlt' : '');
+          if (r.ok) p++;
+        });
+        SCORE[s.id] = p; saveS();
+      };
+      acts.appendChild(chk3);
+    }
+
+    if (s.kind === 'ir'){
+      var rows = [];
+      PK_PERS.forEach(function(pp, i){
+        var d = el('div', 'row6');
+        d.innerHTML = '<label>' + (i + 1) + '. Person: ' + pp[0] + '</label>';
+        var inp = el('input', 'gi'); inp.placeholder = i === 0 ? 'z. B. Voy al cine.' : 'Satz mit ' + pp[0];
+        inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'sentences');
+        bind(inp, s.id + '-' + i); if (LOES) inp.value = ['Voy al cine.','Vas a la panadería.','Él va a la cafetería.','Vamos al polideportivo.','¿Vais a la tienda?','Ellos van al centro comercial.'][i];
+        var m = el('div', 'msg');
+        d.appendChild(inp); d.appendChild(m); c.appendChild(d); rows.push({inp:inp, m:m, v:pp[1]});
+      });
+      var places = PICS.map(function(p){ var b = U.base(p[2]); return b.indexOf('el ') === 0 ? 'al ' + b.slice(3) : 'a la ' + b.slice(3); });
+      var chk4 = el('button', 'primary blue', 'Aufgabe prüfen');
+      chk4.onclick = function(){
+        var p = 0;
+        rows.forEach(function(r){
+          var t = ' ' + U.base(r.inp.value) + ' ';
+          var verb = t.indexOf(' ' + U.base(r.v) + ' ') >= 0;
+          var place = places.some(function(pl){ return t.indexOf(' ' + pl + ' ') >= 0; });
+          var ok = verb && place;
+          r.inp.classList.remove('ok', 'no'); r.inp.classList.add(ok ? 'ok' : 'no');
+          r.m.innerHTML = ok ? '<span style="color:var(--green)">✓ richtig</span>' : '<span style="color:var(--red)">' + (!verb ? 'Verbform: <b>' + r.v + '</b>. ' : '') + (!place ? 'Ort mit <b>al</b> (el …) oder <b>a la</b> (la …) aus 5a.' : '') + '</span>';
+          if (ok) p++;
+        });
+        SCORE[s.id] = p; saveS();
+      };
+      acts.appendChild(chk4);
+    }
+
+    if (s.kind === 'sent'){
+      var srows = [];
+      A6.forEach(function(q, i){
+        var d = el('div', 'row6');
+        d.innerHTML = '<label>' + (i + 1) + '. ' + q[0] + ' → ' + q[1] + '</label>';
+        var inp = el('input', 'gi'); inp.placeholder = 'ganzer Satz'; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'sentences');
+        bind(inp, s.id + '-' + i); if (LOES) inp.value = q[2];
+        var m = el('div', 'msg');
+        d.appendChild(inp); d.appendChild(m); c.appendChild(d); srows.push({inp:inp, m:m, q:q, i:i});
+      });
+      function recalc(){ var p = 0; srows.forEach(function(r){ if (SCORE['s6:' + r.i]) p++; }); SCORE[s.id] = p; saveS(); }
+      var chk5 = el('button', 'primary blue', 'Aufgabe prüfen');
+      chk5.onclick = function(){
+        srows.forEach(function(r){
+          var t = ' ' + U.base(r.inp.value) + ' ';
+          var ok = r.q[3].every(function(alts){ return alts.some(function(a){ return t.indexOf(a) >= 0; }); });
+          SCORE['s6:' + r.i] = ok ? 1 : 0;
+          r.inp.classList.remove('ok', 'no'); r.inp.classList.add(ok ? 'ok' : 'no');
+          r.m.innerHTML = ok ? '<span style="color:var(--green)">✓ richtig</span>' : '<span style="color:var(--red)">Lösung: <b>' + r.q[2] + '</b></span> ';
+          if (!ok){
+            var ov = el('button', 'override', 'Meine Antwort war richtig, nur anders formuliert');
+            ov.onclick = function(){ SCORE['s6:' + r.i] = 1; r.inp.classList.remove('no'); r.inp.classList.add('ok'); r.m.innerHTML = '<span style="color:var(--green)">✓ selbst als richtig gewertet</span>'; recalc(); };
+            r.m.appendChild(ov);
+          }
+        });
+        recalc();
+      };
+      acts.appendChild(chk5);
+    }
+    c.appendChild(acts);
+    app.appendChild(c);
+  });
+
+  // Auswertung
+  var ev = el('div', 'card');
+  ev.innerHTML = '<div class="kicker">Auswertung</div><h2>Wie gut bist du vorbereitet?</h2><p class="instr">Prüfe zuerst alle 11 Aufgaben. Dann siehst du deine Punkte, deine voraussichtliche Note und was du noch üben solltest.</p>';
+  var evBtn = el('button', 'primary', 'Auswertung anzeigen');
+  var evBox = el('div'); evBox.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+  evBtn.onclick = function(){
+    var missing = SECTIONS.filter(function(s){ return SCORE[s.id] == null; });
+    var p = 0; SECTIONS.forEach(function(s){ p += SCORE[s.id] || 0; });
+    var n = U.np(p);
+    U.set('pk:result', {pts:p, t:Date.now()});
+    var h = '<div style="display:flex;justify-content:center">' + U.ring(170, 14, p, U.npColor(n), '<b style="font-size:46px;color:' + U.npColor(n) + '">' + n + '</b><span class="small" style="font-weight:600">NP · ' + p + ' / 100 P</span>') + '</div>';
+    if (missing.length) h += '<div class="alert warn"><b>Noch nicht geprüft:</b><p>Aufgabe ' + missing.map(function(s){ return s.nr; }).join(', ') + '. Diese zählen hier mit 0 Punkten.</p></div>';
+    SECTIONS.forEach(function(s){
+      var v = SCORE[s.id] || 0, pc = Math.round(v / s.pts * 100);
+      h += '<div class="res-bar"><div class="lab"><span>' + s.nr + ') ' + s.title.replace(/<[^>]+>/g, '') + '</span><span>' + v + ' / ' + s.pts + '</span></div><div class="bar"><div class="track"><div class="fill" style="width:' + pc + '%;background:' + (pc >= 70 ? '#1E7A35' : pc >= 45 ? '#B84A00' : '#C9142B') + '"></div></div></div></div>';
+    });
+    var weak = SECTIONS.filter(function(s){ return (SCORE[s.id] || 0) / s.pts < .7; });
+    var seen = {}, recs = [];
+    weak.forEach(function(s){ if (!seen[s.topic]){ seen[s.topic] = 1; recs.push(s); } });
+    if (n < 10) h += '<div class="alert warn"><b>Unter 10 Notenpunkten: Jetzt gezielt nacharbeiten!</b><p>Übe die Themen unten im Klausur-Check, bis du überall über 70 % bist, und mach die Probeklausur dann noch einmal.</p></div>';
+    else h += '<div class="alert good"><b>¡Muy bien! Du bist gut vorbereitet.</b><p>' + (recs.length ? 'Übe noch die Themen unten, dann bist du richtig sicher.' : 'Alle Aufgaben über 70 %. ¡Mucha suerte!') + '</p></div>';
+    if (recs.length){
+      h += '<div class="kicker">Das solltest du noch üben</div>';
+      recs.forEach(function(s){ h += '<a class="secondary" style="display:flex;align-items:center;justify-content:space-between" href="#/t/' + s.topic + '"><span>Aufgabe ' + s.nr + ' üben</span><span>›</span></a>'; });
+    }
+    evBox.innerHTML = h;
+    evBox.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  ev.appendChild(evBtn); ev.appendChild(evBox);
+  app.appendChild(ev);
+  var back = el('a', 'secondary noprint', '‹ Zurück zum Lernweg'); back.href = '#/';
+  back.style.cssText = 'display:flex;align-items:center;justify-content:center';
+  app.appendChild(back);
+  app.appendChild(el('div', 'foot', 'Unidad 6 · Probeklausur · ¡Mucha suerte! 🍀'));
+  updTotal();
+  return function(){ clearInterval(tick); document.body.classList.remove('loesung'); };
+}
+
+// Lernspiele 1–7 (eins pro Doppelstunde): je 15 Aufgaben, Stufe 1 erkennen, Stufe 2 anwenden, Stufe 3 frei schreiben
+var GAMEDATA = {};
+GAMEDATA[1] = {h:'¡Vamos! Geschichte und Zeitangaben', r:'LB S. 90–91 noch einmal lesen, die Vokabeln LB S. 313–314 lernen und AH S. 56/2 (desde, desde hace, hace, en) ohne Lösung wiederholen. In der Kannliste: Station „Zeitangaben und Jahreszahlen“.', items:[
+ {t:'mc', k:'Wortschatz', q:'Was bedeutet <span class="es">el siglo</span>?', o:['das Jahrhundert','das Jahr','die Geschichte','das Reich']},
+ {t:'ma', k:'Wortschatz', q:'Ordne zu.', pairs:[['la conquista','die Eroberung'],['el imperio','das Reich'],['la independencia','die Unabhängigkeit'],['el habitante','der Einwohner']]},
+ {t:'mc', k:'Wortschatz', q:'Was bedeutet <span class="es">lograr algo</span>?', o:['etwas erreichen','etwas verlieren','etwas gründen','etwas zerstören']},
+ {t:'mc', k:'Zeitangabe', q:'<span class="es">hace 300 años</span> heißt …', o:['vor 300 Jahren','seit 300 Jahren','in 300 Jahren','während 300 Jahren'], x:'hace + Zeitraum = vor.'},
+ {t:'ma', k:'Jahrhunderte', q:'Ordne die Jahrhunderte zu.', pairs:[['siglo XV','15. Jh.'],['siglo XIX','19. Jh.'],['siglo XX','20. Jh.'],['siglo XXI','21. Jh.']]},
+ {t:'cl', k:'Zeitangabe', q:'Welche Zeitangabe passt?', s:'Mi abuelo llegó a Alemania ___ 1975.', o:['en','hace','desde hace','durante'], x:'im Jahr → en.'},
+ {t:'cl', k:'Zeitangabe', q:'Welche Zeitangabe passt?', s:'Vivo en esta ciudad ___ hace diez años.', o:['desde','en','durante','hace'], x:'seit + Zeitraum → desde hace.'},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'Hernán Cortés ___ la conquista de México en 1519.', o:['empezó','empieza','empezaron','empecé'], x:'eine Person → empezó.'},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'México ___ a ser una república en 1824.', o:['pasó','pasaron','paso','pasé'], x:'pasar a ser = zu etw. werden.'},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Vor 200 Jahren erreichte Chile die Unabhängigkeit.“', tokens:['Hace','200','años','Chile','logró','la','independencia'], distractors:['Desde','logro'], x:'hace + Zeitraum, logró mit Akzent.'},
+ {t:'tx', k:'Selbst schreiben', q:'Schreibe auf Spanisch, <b>mit Artikel</b>: das Jahrhundert', a:['el siglo'], art:true, ph:'el … / la …'},
+ {t:'tx', k:'Selbst schreiben', q:'Schreibe auf Spanisch, <b>mit Artikel</b>: die Eroberung', a:['la conquista'], art:true, ph:'el … / la …'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze die Zeitangabe.', s:'___ tres días visité el museo.', a:['Hace'], ph:'ein Wort'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>llegar</b> ein (ellos).', s:'Los españoles ___ a México en 1519.', a:['llegaron'], ph:'Form von llegar'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze „mehr als“.', s:'Bolivia tiene ___ diez millones de habitantes.', a:['más de'], ph:'zwei Wörter'}
+]};
+GAMEDATA[2] = {h:'Un viaje por Perú: Indefinido regelmäßig', r:'Die Tabellen LB S. 95/4b–c abschreiben und die Endungen farbig markieren. AH S. 57/2 und S. 58/3 ohne Lösung noch einmal machen, Vokabeln LB S. 314–315 lernen. In der Kannliste: Station „Indefinido regelmäßig“.', items:[
+ {t:'mc', k:'Person', q:'<span class="es">visitamos</span> – welche Person?', o:['nosotros','vosotros','ellos','yo'], chips:true},
+ {t:'ma', k:'Endungen -ar', q:'Ordne zu.', pairs:[['visité','yo'],['visitaste','tú'],['visitó','él / ella'],['visitaron','ellos']]},
+ {t:'mc', k:'Wortschatz', q:'Was bedeutet <span class="es">ayer</span>?', o:['gestern','morgen','heute','immer'], chips:true},
+ {t:'mc', k:'Akzent', q:'Welche Form ist <b>Präsens</b>?', o:['bailo','bailé','bailó','bailaron'], chips:true, x:'bailo ohne Akzent = ich tanze.'},
+ {t:'ma', k:'Endungen -er', q:'Ordne zu.', pairs:[['comí','yo'],['comiste','tú'],['comió','él / ella'],['comieron','ellos']]},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'El verano pasado mi tía ___ (cocinar) para toda la familia.', o:['cocinó','cocino','cocinaron','cociné']},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'¿___ (vosotros) a bailar el sábado?', o:['Salisteis','Salimos','Salieron','Saliste']},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'En el mercado (yo) ___ (encontrar) muchas frutas diferentes.', o:['encontré','encontró','encuentro','encontramos']},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'Mis primos ___ (aprender) a bailar cumbia.', o:['aprendieron','aprendaron','aprendió','aprenden']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Gestern nahmen wir den Zug nach Puno.“', tokens:['Ayer','tomamos','el','tren','a','Puno'], distractors:['tomaron','tomo']},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>bailar</b> ein (yo).', s:'El sábado ___ toda la noche.', a:['bailé'], ph:'Form von bailar'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>comer</b> ein (nosotros).', s:'Ayer ___ en casa de mis abuelos.', a:['comimos'], ph:'Form von comer'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>vivir</b> ein (ellos).', s:'Mis abuelos ___ diez años en Cuzco.', a:['vivieron'], ph:'Form von vivir'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>ser</b> ein.', s:'El viaje ___ fenomenal.', a:['fue'], ph:'Form von ser'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>ir</b> ein (yo).', s:'El lunes ___ al mercado.', a:['fui'], ph:'Form von ir'}
+]};
+GAMEDATA[3] = {h:'Un lago, dos países: unregelmäßige Verben', r:'Die Tabelle AH S. 60/2a ohne Lösung neu ausfüllen, LB S. 97/2a noch einmal machen und die Vokabeln LB S. 316 lernen. In der Kannliste: Stationen „Schreibweise“ und „ser, ir und Co.“.', items:[
+ {t:'mc', k:'Wortschatz', q:'Was bedeutet <span class="es">la isla</span>?', o:['die Insel','der See','das Boot','die Pflanze']},
+ {t:'ma', k:'Formen', q:'Ordne Infinitiv und yo-Form zu.', pairs:[['tener','tuve'],['poder','pude'],['hacer','hice'],['estar','estuve']]},
+ {t:'mc', k:'Formen', q:'<span class="es">dieron</span> kommt von …', o:['dar','decir','dormir','deber'], chips:true},
+ {t:'ma', k:'Wortschatz', q:'Ordne zu.', pairs:[['el bote','das Boot'],['la altura','die Höhe'],['sacar fotos','Fotos machen'],['impresionante','beeindruckend']]},
+ {t:'mc', k:'Schreibweise', q:'Welche Form ist richtig?', o:['saqué','sacé','saqé','sacqué'], chips:true, x:'c vor e → qu.'},
+ {t:'cl', k:'poder', q:'Wähle die richtige Form.', s:'En la isla (yo) no ___ dormir bien.', o:['pude','podí','pudo','puedo']},
+ {t:'cl', k:'ponerse', q:'Wähle die richtige Form.', s:'Mi amiga ___ mal por la altura.', o:['se puso','se ponió','se pusó','me puse']},
+ {t:'cl', k:'hacer', q:'Wähle die richtige Form.', s:'¿Qué ___ (tú) en Bolivia?', o:['hiciste','haciste','hizo','hicisteis']},
+ {t:'cl', k:'estar', q:'Wähle die richtige Form.', s:'Los turistas ___ dos días en Puno.', o:['estuvieron','estaron','estuvo','estuvimos']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Ich musste viel lernen.“', tokens:['Tuve','que','estudiar','mucho'], distractors:['Tuvo','Tené']},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>tener</b> ein (nosotros).', s:'___ problemas con la altura.', a:['Tuvimos'], ph:'Form von tener'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>dar</b> ein (ella).', s:'Mi tía me ___ un libro.', a:['dio'], ph:'Form von dar'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>sacar</b> ein (yo).', s:'___ muchísimas fotos del lago.', a:['Saqué'], ph:'Form von sacar'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>llegar</b> ein (yo).', s:'Cuando ___ a Puno, estuve muy cansado.', a:['llegué'], ph:'Form von llegar'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>hacer</b> ein (ella).', s:'Mi hermana ___ muchas fotos en el viaje.', a:['hizo'], ph:'Form von hacer'}
+]};
+GAMEDATA[4] = {h:'Del alemán al español: ein Land vorstellen', r:'LB S. 98/7 (Wörter umschreiben) noch einmal mündlich machen, AH S. 62/5 wiederholen und deinen Mini-Steckbrief aus der Stunde überarbeiten. In der Kannliste: Station „Ein Land vorstellen“.', items:[
+ {t:'mc', k:'liegen', q:'„liegen“ (bei Orten) heißt …', o:['estar','ser','hay','tener'], chips:true},
+ {t:'ma', k:'Himmelsrichtungen', q:'Ordne zu.', pairs:[['norte','Norden'],['sur','Süden'],['este','Osten'],['oeste','Westen']]},
+ {t:'mc', k:'Wortschatz', q:'„erreichen“ (ein Ziel) heißt …', o:['lograr','llegar','ganar','pasar'], chips:true},
+ {t:'mc', k:'Umschreiben', q:'Wie erklärst du <b>„der Reiseleiter“</b>?', o:['Es una persona que explica un lugar a los turistas.','Es una cosa que usan los turistas.','Es un lugar para turistas.','Es otra palabra para hotel.']},
+ {t:'mc', k:'Zahlen', q:'„50 Millionen Einwohner“', o:['50 millones de habitantes','50 millones habitantes','50 millón de habitantes','50 mil de habitantes']},
+ {t:'cl', k:'liegen', q:'Welches Verb passt?', s:'Cartagena ___ en el norte de Colombia.', o:['está','es','hay','son']},
+ {t:'cl', k:'Zeitangabe', q:'Welches Wort passt?', s:'Chile es independiente ___ 1818.', o:['desde','hace','en','durante'], x:'seit 1818 (bis heute) → desde.'},
+ {t:'cl', k:'Indefinido', q:'Wähle die richtige Form.', s:'Rodrigo de Bastidas ___ Santa Marta en 1525.', o:['fundó','fundo','fundaron','funda']},
+ {t:'cl', k:'Umschreiben', q:'Welches Wort passt?', s:'Es una persona ___ trabaja en un hotel.', o:['que','donde','como','cuando']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Bogotá liegt in den Anden.“', tokens:['Bogotá','está','en','los','Andes'], distractors:['es','las']},
+ {t:'tx', k:'Selbst schreiben', q:'Himmelsrichtung auf Spanisch: der Nordwesten', a:['el noroeste','noroeste'], ph:'el …'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze „mehr als“.', s:'En Bogotá viven ___ siete millones de personas.', a:['más de'], ph:'zwei Wörter'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze das Verb (liegen).', s:'Cuzco ___ en el sur de Perú.', a:['está'], ph:'ein Wort'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>lograr</b> ein.', s:'En 1816 Argentina ___ la independencia.', a:['logró'], ph:'Form von lograr'},
+ {t:'tx', k:'Selbst schreiben', q:'Schreibe auf Spanisch: „im Westen“', a:['en el oeste'], ph:'en el …'}
+]};
+GAMEDATA[5] = {h:'Mein Wochenende: reflexive Verben und Fragen', r:'AH S. 62/6 (Alfonsos Samstag) noch einmal schreiben und AH S. 61/3 (Fragen bilden) wiederholen. In der Kannliste: Stationen „Reflexive Verben“ und „Fragen beantworten“.', items:[
+ {t:'mc', k:'Pronomen', q:'Welches Pronomen gehört zu <span class="es">nosotros</span>?', o:['nos','se','os','me'], chips:true},
+ {t:'ma', k:'levantarse', q:'Ordne zu.', pairs:[['yo','me levanté'],['tú','te levantaste'],['ella','se levantó'],['ellos','se levantaron']]},
+ {t:'mc', k:'Wortschatz', q:'Was bedeutet <span class="es">quedarse en casa</span>?', o:['zu Hause bleiben','nach Hause gehen','sich zu Hause treffen','das Haus verlassen']},
+ {t:'mc', k:'Personenwechsel', q:'Frage mit <b>vosotros</b> → Antwort mit …', o:['nosotros','vosotros','ellos','yo'], chips:true},
+ {t:'ma', k:'Frage → Antwort', q:'Ordne zu.', pairs:[['¿Llegaste?','Llegué.'],['¿Llegasteis?','Llegamos.'],['¿Fuiste?','Fui.'],['¿Hicisteis?','Hicimos.']]},
+ {t:'cl', k:'reflexiv', q:'Wähle die richtige Form.', s:'El sábado (yo) ___ a las once.', o:['me levanté','levanté','me levantó','me levanto']},
+ {t:'cl', k:'reflexiv', q:'Wähle die richtige Form.', s:'¿A qué hora ___ (tú) el viernes?', o:['te acostaste','te acuestaste','se acostó','te acostó']},
+ {t:'cl', k:'Pronomen', q:'Antworte richtig.', s:'¿Dónde comprasteis el pan? – ___ compramos en la panadería.', o:['Lo','La','Los','Le']},
+ {t:'cl', k:'al', q:'Antworte richtig.', s:'¿Adónde fueron tus amigos? – Fueron ___ polideportivo.', o:['al','a el','a la','del']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Am Sonntag sind wir zu Hause geblieben.“', tokens:['El','domingo','nos','quedamos','en','casa'], distractors:['se','quedaron']},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>divertirse</b> ein (nosotros).', s:'En la fiesta ___ mucho.', a:['nos divertimos'], ph:'Pronomen + Verb'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>irse</b> ein (ella).', s:'Ana ___ a casa a las diez.', a:['se fue'], ph:'Pronomen + Verb'},
+ {t:'tx', k:'Selbst schreiben', q:'Antworte: ¿Qué hicisteis el domingo? → <i>descansar</i>', s:'___ todo el día.', a:['Descansamos'], ph:'Verbform'},
+ {t:'tx', k:'Selbst schreiben', q:'Antworte: ¿Dónde estuviste ayer? → en la biblioteca', s:'___ en la biblioteca.', a:['Estuve'], ph:'Verbform'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>dormirse</b> ein (yo).', s:'Después de la película ___ en el sofá.', a:['me dormí'], ph:'Pronomen + Verb'}
+]};
+GAMEDATA[6] = {h:'Übungsklausur: Präsens oder Indefinido? Zeitangaben', r:'Die Übungsklausur mit dem Lösungsbogen verbessern und jeden Fehler mit Regel ins Heft schreiben. In der Kannliste: Stationen „Präsens oder Indefinido?“ und „Zeitangaben und Jahreszahlen“.', items:[
+ {t:'mc', k:'Signalwort', q:'Welches Signalwort verlangt das <b>Indefinido</b>?', o:['la semana pasada','normalmente','siempre','ahora']},
+ {t:'ma', k:'Signalwörter', q:'Ordne zu.', pairs:[['ayer','gestern'],['la semana pasada','letzte Woche'],['siempre','immer'],['normalmente','normalerweise']]},
+ {t:'mc', k:'desde hace', q:'Nach <span class="es">desde hace</span> kommt …', o:['ein Zeitraum: desde hace dos años','eine Jahreszahl: desde hace 2019','eine Uhrzeit: desde hace las tres','ein Ort: desde hace Lima']},
+ {t:'mc', k:'Zeitform', q:'Welcher Satz ist richtig?', o:['Normalmente voy en bici al instituto.','Normalmente fui en bici al instituto.','Ayer voy en bici al instituto.','Ayer vamos en bici al instituto.']},
+ {t:'ma', k:'Zeitangaben', q:'Ordne zu.', pairs:[['en','im Jahr'],['hace','vor'],['durante','während'],['desde','seit']]},
+ {t:'cl', k:'Zeitform', q:'Präsens oder Indefinido?', s:'La semana pasada mi hermano ___ (escribir) un examen.', o:['escribió','escribe','escribo','escribieron']},
+ {t:'cl', k:'Zeitform', q:'Präsens oder Indefinido?', s:'Siempre (nosotros) ___ (comer) a las dos.', o:['comemos','comimos','comieron','comen']},
+ {t:'cl', k:'Verb wählen', q:'Welches Verb passt?', s:'En el viaje Pablo ___ su móvil y no pudo llamar.', o:['perdió','sacó','construyó','visitó']},
+ {t:'cl', k:'Zeitangabe', q:'Welches Wort passt?', s:'___ las vacaciones leí tres libros.', o:['Durante','Desde','Hace','En']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Seit drei Monaten wohne ich in Köln.“', tokens:['Vivo','en','Colonia','desde','hace','tres','meses'], distractors:['viví','durante']},
+ {t:'tx', k:'Selbst schreiben', q:'Präsens oder Indefinido? Setze <b>ir</b> ein (yo).', s:'Todos los sábados ___ al mercado.', a:['voy'], ph:'Form von ir'},
+ {t:'tx', k:'Selbst schreiben', q:'Präsens oder Indefinido? Setze <b>ir</b> ein (yo).', s:'El sábado pasado no ___ al mercado.', a:['fui'], ph:'Form von ir'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze die Zeitangabe.', s:'Mi padre trabaja aquí ___ 2010.', a:['desde'], ph:'ein Wort'},
+ {t:'tx', k:'Selbst schreiben', q:'Präsens oder Indefinido? Setze <b>ver</b> ein.', s:'Ayer mis padres ___ una película.', a:['vieron'], ph:'Form von ver'},
+ {t:'tx', k:'Selbst schreiben', q:'Wähle aus <i>tomar · perder · subir</i> (nosotros).', s:'Ayer ___ a pie hasta el museo.', a:['subimos'], ph:'Verbform'}
+]};
+GAMEDATA[7] = {h:'¿Estoy listo/-a? Alles gemischt', r:'Mach die Probeklausur in der Kannliste unter Zeitdruck (90 Minuten). Geh alle Stationen unter 10 NP noch einmal durch und speichere die Merkbilder als Screenshot.', items:[
+ {t:'mc', k:'Schreibweise', q:'Welche Form ist richtig geschrieben?', o:['empecé','empezé','empiecé','empezè'], chips:true},
+ {t:'ma', k:'él/ella', q:'Ordne Infinitiv und él-Form zu.', pairs:[['ser','fue'],['hacer','hizo'],['construir','construyó'],['dar','dio']]},
+ {t:'mc', k:'ser / ir', q:'„ich ging“ heißt …', o:['fui','fue','fuimos','voy'], chips:true},
+ {t:'mc', k:'Lesen', q:'„Marca las tres respuestas.“ Du kreuzt vier an. Was passiert?', o:['Für das Kreuz zu viel gibt es einen Punkt Abzug.','Nichts, das beste Kreuz zählt.','Die ganze Aufgabe zählt 0 Punkte.','Du bekommst einen Bonuspunkt.']},
+ {t:'ma', k:'Schreibteil', q:'Ordne zu.', pairs:[['hace','vor'],['está','liegt'],['logró','erreichte'],['más de','mehr als']]},
+ {t:'cl', k:'hacer', q:'Wähle die richtige Form.', s:'¿Qué ___ (vosotros) en Cuzco? – Visitamos muchas iglesias.', o:['hicisteis','hacéis','hicieron','hicimos']},
+ {t:'cl', k:'reflexiv', q:'Wähle die richtige Form.', s:'Mis amigas ___ a las ocho.', o:['se fueron','se fue','nos fuimos','fueron se']},
+ {t:'cl', k:'leer', q:'Wähle die richtige Form.', s:'El año pasado (yo) ___ un libro sobre Perú.', o:['leí','leyí','leyó','leo']},
+ {t:'cl', k:'liegen', q:'Welches Verb passt?', s:'Montevideo ___ en el sur de Uruguay.', o:['está','es','hay','son']},
+ {t:'or', k:'Satzbau', q:'Bilde den Satz: „Wir sind sehr spät ins Bett gegangen.“', tokens:['Nos','acostamos','muy','tarde'], distractors:['Se','acuestamos']},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>llegar</b> ein (yo).', s:'El lunes ___ tarde a clase.', a:['llegué'], ph:'Form von llegar'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>tener que</b> ein (yo).', s:'Ayer ___ trabajar hasta las ocho.', a:['tuve que'], ph:'zwei Wörter'},
+ {t:'tx', k:'Selbst schreiben', q:'Antworte: ¿Cuándo volvisteis? → el lunes', s:'___ el lunes.', a:['Volvimos'], ph:'Verbform'},
+ {t:'tx', k:'Selbst schreiben', q:'Ergänze: „vor zehn Jahren“', s:'___ diez años mis padres compraron la casa.', a:['Hace'], ph:'ein Wort'},
+ {t:'tx', k:'Selbst schreiben', q:'Setze <b>quedarse</b> ein (ellos).', s:'Mis abuelos ___ una semana en Lima.', a:['se quedaron'], ph:'Pronomen + Verb'}
+]};
+
+// ================================================================ App: Lernweg, Spiele, Karten, Probeklausur
+var GAMES = [
+ [1,'¡Vamos! Geschichte und Zeitangaben'],[2,'Un viaje por Perú: Indefinido regelmäßig'],[3,'Un lago, dos países: unregelmäßige Verben'],[4,'Del alemán al español: ein Land vorstellen'],
+ [5,'Mein Wochenende: reflexiv und Fragen'],[6,'Übungsklausur: Präsens oder Indefinido?'],[7,'¿Estoy listo/-a? Alles gemischt']
+];
+var ORDER = ['zeit','regular','orto','serir','reflex','tiempo','preguntas','lesen','peru'];
+var META = {
+ zeit:{goal:'sagen, wann etwas passiert ist und seit wann: <b>en 1975, hace tres años, desde hace dos años</b>.', min:15, games:[1,6], decks:['v-tiempo']},
+ regular:{goal:'regelmäßige Verben im Indefinido in jeder Person bilden: <b>visité, comió, vivieron</b>.', min:20, games:[2], decks:['verb-hablar','verb-comer','verb-vivir','g-reglas']},
+ orto:{goal:'Verben mit Schreibbesonderheiten richtig schreiben: <b>llegué, saqué, empecé, construyeron</b>.', min:10, games:[3,7], decks:['verb-llegar','verb-sacar','verb-empezar','verb-construir']},
+ serir:{goal:'die wichtigsten unregelmäßigen Formen sicher bilden: <b>fui, fue, tuve que, hizo, vimos</b>.', min:20, games:[3,2], decks:['verb-ser-ir','verb-tener','verb-estar','verb-poder','verb-hacer','verb-dar','verb-ver']},
+ reflex:{goal:'reflexive Verben in der Vergangenheit bilden: <b>me levanté, nos quedamos, se fueron</b>.', min:15, games:[5], decks:['verb-levantarse','verb-quedarse','verb-irse','verb-acostarse']},
+ tiempo:{goal:'nach dem Signalwort die richtige Zeit wählen und passende Verben finden: <b>Normalmente como … · Ayer comí …</b>', min:15, games:[6], decks:['v-tiempo','v-viaje']},
+ preguntas:{goal:'Fragen in der Vergangenheit mit einem ganzen Satz beantworten: <b>¿Llegasteis? → Llegamos el lunes.</b>', min:15, games:[5,7], decks:['v-preguntas']},
+ lesen:{goal:'einen spanischen Sachtext verstehen, Themen den Absätzen zuordnen und falsche Aussagen korrigieren.', min:20, games:[7], decks:['v-lago','v-viaje']},
+ peru:{goal:'ein Land auf Spanisch vorstellen: <b>Bolivia está en … · logró la independencia en …</b>', min:25, games:[4,1], decks:['v-historia','v-geo']}
+};
+var LV = [
+ {name:'Stufe 1 · Erkennen', color:'#34A853', info:'Antippen und Zuordnen'},
+ {name:'Stufe 2 · Anwenden', color:'#0066CC', info:'Die richtige Form im Satz wählen'},
+ {name:'Stufe 3 · Frei schreiben', color:'#6A3FB5', info:'Ohne Vorgabe selbst schreiben'}
+];
+
+(function(){
+  var app = document.getElementById('app'), el = U.el, esc = U.esc, cleanup = null;
+  function T(id){ return TOPICS.filter(function(x){ return x.id === id; })[0]; }
+  function score(id){ return U.get('kl:' + id, null); }
+  function isDone(id){ var s = score(id); return !!(s && s.best >= 70); }
+  function pos(id){ return U.get('pos:' + id, 0); }
+  function color(p){ return p == null ? '#AEAEB2' : U.npColor(U.np(p)); }
+  function nextStation(){ for (var i = 0; i < ORDER.length; i++) if (!isDone(ORDER[i])) return ORDER[i]; return null; }
+  function overall(){
+    var sum = 0, w = 0;
+    TOPICS.forEach(function(t){ if (!t.pts) return; var s = score(t.id); w += t.pts; if (s) sum += t.pts * s.best; });
+    return Math.round(sum / w);
+  }
+  function go(h){ if (location.hash === h) route(); else location.hash = h; }
+  function top(){ window.scrollTo(0, 0); }
+  function gameBest(n){
+    var s = U.get('quiz:' + n, null), b = s ? s.best : null;
+    try { var o = JSON.parse(localStorage.getItem('quiz:u6-' + ('0' + n).slice(-2)) || 'null'); if (o && (b == null || o.np > b)) b = o.np; } catch(e){}
+    return b;
+  }
+  function deckById(id){ var d = null; GROUPS.forEach(function(g){ g.decks.forEach(function(x){ if (x.id === id) d = x; }); }); return d; }
+  function extras(t){
+    var m = META[t.id], box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+    m.games.forEach(function(n){
+      var g = GAMES[n - 1], b = gameBest(n);
+      var a = el('a', 'linkrow'); a.href = '#/s/' + n;
+      a.innerHTML = '<span class="ic2">🎮</span><span class="t2">Lernspiel ' + n + ': ' + esc(g[1]) + '</span><span class="r2" style="color:' + (b == null ? 'var(--ink3)' : U.npColor(b)) + '">' + (b == null ? '›' : b + ' NP') + '</span>';
+      box.appendChild(a);
+    });
+    m.decks.forEach(function(id){
+      var d = deckById(id); if (!d) return;
+      var a = el('a', 'linkrow'); a.href = '#/k/' + id;
+      a.innerHTML = '<span class="ic2">🃏</span><span class="t2">Lernkarten: ' + esc(d.name) + '</span><span class="r2">›</span>';
+      box.appendChild(a);
+    });
+    return box;
+  }
+
+  // ------------------------------------------------------------ Lernweg
+  function home(){
+    var o = overall(), n = U.np(o), nx = nextStation(), doneN = ORDER.filter(isDone).length;
+    var h = el('div', 'card anim');
+    h.innerHTML = '<div class="kicker">Unidad 6 · Perú – un país andino</div>' +
+      '<div class="hero2">' + U.ring(104, 11, o, U.npColor(n), '<b style="font-size:26px;letter-spacing:-.02em">' + o + ' %</b><span class="small" style="font-weight:700">≈ ' + n + ' NP</span>') +
+      '<div class="txt"><h1 style="font-size:27px">Dein Weg zur Klausur</h1><span class="chip ' + (doneN === ORDER.length ? 'green' : '') + '">' + doneN + ' von ' + ORDER.length + ' Stationen geschafft</span></div></div>' +
+      '<p class="calm"><b>Keine Panik.</b> Du musst nicht alles auf einmal können. Geh einfach den Weg entlang, eine Station nach der anderen. Jede Station erklärt dir alles von vorn, auch wenn du im Unterricht gefehlt hast.</p>';
+    app.appendChild(h);
+
+    var now = el('div', 'now anim' + (nx ? '' : ' done'));
+    if (nx){
+      var t = T(nx), p = pos(nx);
+      now.innerHTML = '<div class="kicker">Jetzt dran · Station ' + (ORDER.indexOf(nx) + 1) + '</div><h2><span>' + t.ic + '</span>' + esc(t.name) + '</h2><p>Danach kannst du ' + META[nx].goal + '</p><p>⏱ ca. ' + META[nx].min + ' Minuten</p>';
+      var b = el('button', 'go', p > 0 ? 'Weitermachen ›' : 'Station starten ›'); b.onclick = function(){ go('#/t/' + nx); };
+      now.appendChild(b);
+    } else {
+      now.innerHTML = '<div class="kicker">Alle Stationen geschafft</div><h2><span>🏁</span>Generalprobe</h2><p>Du hast alle Themen über 10 Notenpunkten. Jetzt die Probeklausur: 90 Minuten, wie in echt.</p>';
+      var b2 = el('button', 'go', 'Probeklausur starten ›'); b2.onclick = function(){ go('#/probe'); };
+      now.appendChild(b2);
+    }
+    app.appendChild(now);
+
+    app.appendChild(el('div', 'kicker', 'Der Weg · tippe eine Station an'));
+    var path = el('div', 'path');
+    ORDER.forEach(function(id, i){
+      var t = T(id), s = score(id), d = isDone(id), cur = id === nx, p = pos(id);
+      var b = el('button', 'stn' + (d ? ' done' : '') + (cur ? ' cur' : ''));
+      var st = d ? '<span style="color:var(--green)">✓ ' + U.np(s.best) + ' NP</span>' :
+        (s ? '<span style="color:' + color(s.best) + '">' + U.np(s.best) + ' NP</span><br><span class="small">nochmal</span>' :
+        (p > 0 ? '<span style="color:var(--blue)">angefangen</span>' : (cur ? '<span style="color:var(--blue)">jetzt</span>' : '<span style="color:var(--ink3)">›</span>')));
+      b.innerHTML = '<span class="rail"><span class="dot">' + (d ? '✓' : i + 1) + '</span><span class="line"></span></span>' +
+        '<span class="box"><span style="font-size:26px">' + t.ic + '</span><span class="mid"><b>' + esc(t.name) + '</b><span class="meta">ca. ' + META[id].min + ' Min. · ' + (t.pts ? 'Klausur ' + t.pts + ' P' : 'Basis für alles') + '</span></span><span class="st2">' + st + '</span></span>';
+      b.onclick = function(){ go('#/t/' + id); };
+      path.appendChild(b);
+    });
+    var g = el('button', 'stn goal');
+    var pk = U.get('pk:result', null);
+    g.innerHTML = '<span class="rail"><span class="dot">🏁</span><span class="line"></span></span><span class="box"><span style="font-size:26px">📝</span><span class="mid"><b>Generalprobe: Probeklausur</b><span class="meta">90 Min. · 100 Punkte · wie in echt</span></span><span class="st2">' + (pk ? '<span style="color:' + U.npColor(U.np(pk.pts)) + '">' + U.np(pk.pts) + ' NP</span>' : '<span style="color:var(--ink3)">›</span>') + '</span></span>';
+    g.onclick = function(){ go('#/probe'); };
+    path.appendChild(g);
+    app.appendChild(path);
+
+    var tips = el('div', 'card');
+    tips.innerHTML = '<div class="kicker">Wenn es sich nach zu viel anfühlt</div><div class="tips">' +
+      '<div><span>🎯</span><span><b>Heute nur eine Station.</b> Mehr nicht. Morgen die nächste.</span></div>' +
+      '<div><span>🔁</span><span><b>Unter 10 NP ist beim ersten Mal normal.</b> Erklärung noch einmal ansehen, neue Runde: Die Aufgaben sind jedes Mal andere.</span></div>' +
+      '<div><span>📱</span><span><b>5 Minuten in der Bahn?</b> Dann Lernkarten. Unten auf „Karten“ tippen.</span></div>' +
+      '<div><span>⏳</span><span><b>Wenig Zeit bis zur Klausur?</b> Die meisten Punkte bringen Lesen (27 P), Schreiben (26 P) und die Verb-Lückentexte B1 und B2 (25 P).</span></div></div>';
+    app.appendChild(tips);
+
+    var kl = el('details', 'more');
+    kl.innerHTML = '<summary>📋 So ist die Klausur aufgebaut (90 Min. · 100 P)</summary>';
+    var kt = el('div', 'ktab'); kt.style.marginTop = '10px';
+    KLAUSUR.forEach(function(k){
+      var a = el('a', 'krow'); a.href = '#/t/' + k[3];
+      var sc = score(k[3]);
+      a.innerHTML = '<span class="kn">' + k[0] + '</span><span class="kt">' + esc(k[1]) + '</span><span class="kp">' + k[2] + ' P</span><span style="color:' + color(sc ? sc.best : null) + ';font-weight:800;min-width:42px;text-align:right">' + (sc ? sc.best + '%' : '›') + '</span>';
+      kt.appendChild(a);
+    });
+    kl.appendChild(kt);
+    app.appendChild(kl);
+    app.appendChild(el('div', 'foot', 'Dein Fortschritt wird nur auf diesem Gerät gespeichert. ¡Mucha suerte! 🍀'));
+  }
+
+  // ------------------------------------------------------------ Station Schritt für Schritt
+  function screensOf(t){
+    var L = LEARN[t.id], s = [{k:'start'}];
+    L.steps.forEach(function(x, i){ s.push({k:'step', i:i}); });
+    s.push({k:'merk'}); s.push({k:'fehler'}); s.push({k:'ueben'});
+    return s;
+  }
+  function flow(t, i){
+    var L = LEARN[t.id], S = screensOf(t), nSteps = L.steps.length;
+    i = Math.max(0, Math.min(i, S.length - 1));
+    U.set('pos:' + t.id, i);
+    var sc = S[i], stNo = ORDER.indexOf(t.id) + 1;
+    var tp = el('div', 'flowtop');
+    var back = el('button', 'back', '‹ Weg'); back.onclick = function(){ go('#/'); };
+    tp.appendChild(back); tp.appendChild(el('span', 'chip', 'Station ' + stNo + ' · ' + t.ic + ' ' + esc(t.name)));
+    app.appendChild(tp);
+    var segs = '<div class="fsegs">'; for (var k = 0; k < S.length; k++) segs += '<i class="' + (k < i ? 'ok' : k === i ? 'cur' : '') + '"></i>'; segs += '</div>';
+    var lab = {start:'Worum geht es?', step:'Verstehen', merk:'Einprägen', fehler:'Fehler erkennen', ueben:'Üben'}[sc.k];
+    app.appendChild(el('div', '', segs));
+    app.appendChild(el('div', 'flabel', '<span>' + lab + '</span><span>' + (i + 1) + ' / ' + S.length + '</span>'));
+    var c = el('div', 'card anim'); app.appendChild(c);
+    var nextLabel = 'Weiter ›', canNext = true;
+
+    if (sc.k === 'start'){
+      c.innerHTML = '<div style="display:flex;gap:12px;align-items:center"><span style="font-size:40px">' + t.ic + '</span><div><div class="kicker">' + (t.pts ? 'Klausur · ' + t.aufg + ' · ' + t.pts + ' Punkte' : t.aufg) + '</div><h2 class="big2">' + esc(t.name) + '</h2></div></div>' +
+        '<div class="goalbox">🎯 <b>Danach kannst du</b> ' + META[t.id].goal + '</div>' +
+        '<div><div class="kicker" style="margin-bottom:6px">So kommt es in der Klausur</div><div class="kbox">' + L.klausur + '</div></div>' +
+        (t.ab ? '<div class="rule orange" style="font-size:14px"><b>Im Unterricht:</b> ' + esc(t.ab) + '. Du kannst es dir hier schon jetzt selbst erarbeiten.</div>' : '') +
+        '<p class="small">⏱ ca. ' + META[t.id].min + ' Minuten · ' + nSteps + ' kleine Erklär-Schritte · 1 Merkbild · 8 Übungsaufgaben</p>';
+      nextLabel = 'Los geht’s ›';
+      var al = el('a', 'small', '📋 Alles auf einer Seite (zum schnellen Wiederholen)'); al.href = '#/t/' + t.id + '/alle'; al.style.color = 'var(--blue)';
+      c.appendChild(al);
+    }
+    if (sc.k === 'step'){
+      var x = L.steps[sc.i];
+      var known = '';
+      if (sc.i > 0){ known = '<div class="known"><span class="kicker" style="font-size:11px">Das weißt du schon</span>'; for (var j = 0; j < sc.i; j++) known += '<span><b>✓</b> ' + L.steps[j][0] + '</span>'; known += '</div>'; }
+      c.innerHTML = known + '<div class="kicker">Schritt ' + (sc.i + 1) + ' von ' + nSteps + '</div><h2 class="big2">' + x[0] + '</h2><div class="stepbody">' + x[1] + '</div>';
+    }
+    if (sc.k === 'merk'){
+      c.className = 'anim'; c.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+      c.innerHTML = '<div class="merk"><div class="mt"><span>🧠 Merkbild</span><span style="color:var(--ink2)">' + esc(t.name) + '</span></div>' + L.merk + '</div>' +
+        '<div class="card" style="gap:6px"><b>So prägst du es dir ein</b><span class="small" style="font-size:15px;line-height:1.5">1. Schau dir das Bild 30 Sekunden lang an.<br>2. Augen zu: Kannst du es vor dir sehen? Farben, Formen, Wörter?<br>3. Mach einen Screenshot und schau ihn vor der Klausur noch einmal an.</span></div>';
+      nextLabel = 'Hab ich mir eingeprägt ›';
+    }
+    if (sc.k === 'fehler'){
+      c.innerHTML = '<div class="kicker">Mini-Check</div><h2>Welche Version ist richtig?</h2><p class="small">Diese Fehler passieren in Klausuren am häufigsten. Tippe die richtige Version an.</p>';
+      var answered = 0;
+      L.fehler.forEach(function(f){
+        var p = el('div', 'pair');
+        var two = el('div', 'two');
+        var opts = U.shuffle([{t:f[1], ok:true}, {t:f[0], ok:false}]);
+        var btns = opts.map(function(o){ var b = el('button', '', o.t); b._ok = o.ok; two.appendChild(b); return b; });
+        btns.forEach(function(b){ b.onclick = function(){
+          if (p.classList.contains('answered')) return;
+          p.classList.add('answered'); answered++;
+          btns.forEach(function(x){ x.classList.add(x._ok ? 'ok' : 'no'); });
+          p.querySelector('.why2').innerHTML = (b._ok ? '✓ <b style="color:var(--green)">Richtig!</b> ' : '✗ <b style="color:var(--red)">Genau das ist der typische Fehler.</b> ') + f[2];
+        }; });
+        p.appendChild(two); p.appendChild(el('div', 'why2', ''));
+        c.appendChild(p);
+      });
+    }
+    if (sc.k === 'ueben'){
+      var s = score(t.id);
+      c.innerHTML = '<div style="font-size:44px;text-align:center">💪</div><h2 style="text-align:center">Jetzt bist du dran!</h2>' +
+        '<p class="stepbody" style="text-align:center">8 Aufgaben, jede Runde andere. Ab <b>10 Notenpunkten</b> ist die Station geschafft.</p>' +
+        (s ? '<p class="small" style="text-align:center">Dein bestes Ergebnis bisher: <b style="color:' + color(s.best) + '">' + U.np(s.best) + ' NP</b></p>' : '');
+      var b = el('button', 'primary blue', '8 Aufgaben starten'); b.onclick = function(){ run(t); };
+      c.appendChild(b);
+      var d = el('details', 'more'); d.innerHTML = '<summary>📋 Alle Formen zum Nachschlagen</summary><div class="sheet" style="margin-top:10px">' + t.sheet + '</div>';
+      app.appendChild(d);
+      canNext = false;
+    }
+
+    var nb = el('div', 'navbtns' + (i === 0 ? ' one' : ''));
+    if (i > 0){ var pv = el('button', 'secondary', '‹ Zurück'); pv.onclick = function(){ go('#/t/' + t.id + '/' + (i - 1)); }; nb.appendChild(pv); }
+    if (canNext){ var nx = el('button', 'primary', nextLabel); nx.onclick = function(){ go('#/t/' + t.id + '/' + (i + 1)); }; nb.appendChild(nx); }
+    else if (i > 0){ nb.className = 'navbtns one'; }
+    app.appendChild(nb);
+  }
+
+  function allOnOne(t){
+    var L = LEARN[t.id];
+    var back = el('button', 'back', '‹ ' + esc(t.name)); back.onclick = function(){ go('#/t/' + t.id + '/0'); }; app.appendChild(back);
+    var c = el('div', 'card anim');
+    c.innerHTML = '<div class="kicker">Alles auf einer Seite</div><h2>' + t.ic + ' ' + esc(t.name) + '</h2><div class="kbox">' + L.klausur + '</div>';
+    app.appendChild(c);
+    var s2 = el('div', 'card sec'), h2 = '<h3>Schritt für Schritt</h3><div class="steps">';
+    L.steps.forEach(function(x, i){ h2 += '<div class="st"><span class="n">' + (i + 1) + '</span><div><b>' + x[0] + '</b>' + x[1] + '</div></div>'; });
+    s2.innerHTML = h2 + '</div>'; app.appendChild(s2);
+    app.appendChild(el('div', 'merk', '<div class="mt"><span>🧠 Merkbild</span><span style="color:var(--ink2)">' + esc(t.name) + '</span></div>' + L.merk));
+    var s4 = el('div', 'card sec'), h4 = '<h3>Typische Fehler</h3><div class="err">';
+    L.fehler.forEach(function(f){ h4 += '<div class="er"><span class="w">' + f[0] + '</span><span class="r">' + f[1] + '</span><span class="why">' + f[2] + '</span></div>'; });
+    s4.innerHTML = h4 + '</div>'; app.appendChild(s4);
+    var d = el('details', 'more'); d.innerHTML = '<summary>📋 Alle Formen zum Nachschlagen</summary><div class="sheet" style="margin-top:10px">' + t.sheet + '</div>';
+    app.appendChild(d);
+    var b = el('button', 'primary blue', '8 Aufgaben üben'); b.onclick = function(){ run(t); }; app.appendChild(b);
+  }
+
+  function run(t){
+    var N = 8, items = U.shuffle(t.pool).slice(0, N), i = 0, res = [];
+    function show(){
+      app.innerHTML = '';
+      var tp = el('div', 'flowtop');
+      var back = el('button', 'back', '‹ ' + esc(t.name)); back.onclick = function(){ go('#/t/' + t.id + '/' + (screensOf(t).length - 1)); };
+      tp.appendChild(back); tp.appendChild(el('span', 'chip', 'Aufgabe ' + (i + 1) + ' / ' + N));
+      app.appendChild(tp);
+      var h = '<div class="segs" style="grid-template-columns:repeat(' + N + ',1fr)">';
+      for (var k = 0; k < N; k++) h += '<div class="seg ' + (res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'cur' : '') + '"></div>';
+      app.appendChild(el('div', '', h + '</div>'));
+      var c = el('div', 'card anim'); app.appendChild(c);
+      var box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:12px'; c.appendChild(box);
+      U.task(items[i], box, function(ok){
+        res[i] = ok;
+        var last = i === N - 1;
+        var b = el('button', 'primary', last ? 'Ergebnis anzeigen' : 'Weiter');
+        b.onclick = function(){ if (last) result(); else { i++; show(); top(); } };
+        c.appendChild(b);
+        setTimeout(function(){ b.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 80);
+      });
+    }
+    function result(){
+      var r = res.filter(Boolean).length, p = Math.round(r / N * 100), n = U.np(p);
+      var s = score(t.id) || {best:0, n:0};
+      U.set('kl:' + t.id, {best: Math.max(s.best, p), last: p, n: s.n + 1});
+      app.innerHTML = '';
+      var c = el('div', 'card anim'); c.style.alignItems = 'center'; c.style.textAlign = 'center';
+      c.innerHTML = '<div class="kicker">' + t.ic + ' ' + esc(t.name) + '</div>' + U.ring(170, 14, p, U.npColor(n), '<b style="font-size:46px;letter-spacing:-.03em;color:' + U.npColor(n) + '">' + n + '</b><span class="small" style="font-weight:600">von 15 NP · ' + r + ' / ' + N + ' richtig</span>');
+      var nx = nextStation();
+      if (n >= 10){
+        c.appendChild(el('div', 'alert good', '<b>' + (n === 15 ? '¡Perfecto! ' : '¡Muy bien! ') + 'Station geschafft ✓</b><p>' + (n === 15 ? 'Dieses Thema sitzt.' : 'Wenn du willst: noch eine Runde für mehr Sicherheit.') + '</p>'));
+        var g1 = el('button', 'primary blue', nx ? 'Nächste Station: ' + T(nx).name + ' ›' : 'Zur Probeklausur ›');
+        g1.onclick = function(){ go(nx ? '#/t/' + nx : '#/probe'); };
+        c.appendChild(g1);
+        var a2 = el('button', 'secondary', 'Noch eine Runde'); a2.onclick = function(){ run(t); }; c.appendChild(a2);
+      } else {
+        c.appendChild(el('div', 'alert warn', '<b>Bitte zu Hause nacharbeiten!</b><p>Unter 10 Notenpunkten, damit du nicht abgehängt wirst. Das ist beim ersten Versuch normal. So geht es weiter: Erklärung und Merkbild noch einmal ansehen, dann eine neue Runde. Die Aufgaben sind jedes Mal andere.</p>'));
+        var e1 = el('button', 'primary blue', 'Erklärung noch einmal ›'); e1.onclick = function(){ go('#/t/' + t.id + '/1'); }; c.appendChild(e1);
+        var e2 = el('button', 'secondary', 'Gleich neue Runde'); e2.onclick = function(){ run(t); }; c.appendChild(e2);
+      }
+      [].forEach.call(c.querySelectorAll('.alert'), function(a){ a.style.textAlign = 'left'; a.style.width = '100%'; });
+      app.appendChild(c);
+      var more = el('div', 'card'); more.appendChild(el('div', 'kicker', 'Extra-Training zu diesem Thema'));
+      more.appendChild(extras(t)); app.appendChild(more);
+      var hm = el('button', 'secondary', 'Zum Weg'); hm.onclick = function(){ go('#/'); }; app.appendChild(hm);
+      top();
+    }
+    show(); top();
+  }
+
+  // ------------------------------------------------------------ Lernspiele
+  function gamesHome(){
+    var h = el('div', 'card anim');
+    h.innerHTML = '<div class="kicker">7 Lernspiele · eins pro Doppelstunde</div><h1 style="font-size:27px">Lernspiele</h1><p class="small" style="font-size:15px;line-height:1.5">Jedes Spiel hat 15 Aufgaben in drei Stufen: erst erkennen, dann anwenden, dann frei schreiben. Jede richtige Antwort ist 1 Notenpunkt. Gut zum Wiederholen einer Doppelstunde, die du verpasst hast.</p>';
+    app.appendChild(h);
+    var l = el('div', 'glist');
+    GAMES.forEach(function(g){
+      var b = gameBest(g[0]);
+      var a = el('a', 'grow2'); a.href = '#/s/' + g[0];
+      a.innerHTML = '<span class="n">' + g[0] + '</span><span class="t">' + esc(g[1]) + '<span>Doppelstunde ' + g[0] + ' · Std. ' + (2 * g[0] - 1) + '–' + (2 * g[0]) + ' · 15 Aufgaben</span></span><span class="np2" style="color:' + (b == null ? 'var(--ink3)' : U.npColor(b)) + '">' + (b == null ? '›' : b + ' NP') + '</span>';
+      l.appendChild(a);
+    });
+    app.appendChild(l);
+  }
+  function game(n){
+    var G = GAMEDATA[n], title = GAMES[n - 1][1], i = 0, np = 0, res = [];
+    function lv(k){ return k < 5 ? 0 : (k < 10 ? 1 : 2); }
+    function start(){
+      app.innerHTML = '';
+      var back = el('button', 'back', '‹ Alle Spiele'); back.onclick = function(){ go('#/spiele'); }; app.appendChild(back);
+      var c = el('div', 'card anim'), b = gameBest(n);
+      c.innerHTML = '<div class="kicker">Lernspiel ' + n + ' · Doppelstunde ' + n + '</div><h1 style="font-size:27px">' + esc(G.h) + '</h1><p class="small" style="font-size:15px">15 Aufgaben, jede richtige ist 1 Notenpunkt. Es wird von Stufe zu Stufe schwerer.</p>';
+      var lvs = el('div', 'levels');
+      LV.forEach(function(v, k){ lvs.appendChild(el('div', 'lv', '<i style="background:' + v.color + '">' + (k + 1) + '</i><div><b>' + v.name + ' · Aufgaben ' + (k * 5 + 1) + '–' + (k * 5 + 5) + '</b><span>' + v.info + '</span></div>')); });
+      c.appendChild(lvs);
+      c.appendChild(el('p', 'small', 'Nur ein Versuch pro Aufgabe. Akzente sind kein Fehler, werden aber gezeigt.' + (b != null ? '<br>Dein bestes Ergebnis: <b>' + b + ' NP</b>' : '')));
+      var s = el('button', 'primary blue', '¡Vamos! Spiel starten'); s.onclick = function(){ show(); top(); };
+      c.appendChild(s);
+      app.appendChild(c);
+    }
+    function show(){
+      app.innerHTML = '';
+      var tp = el('div', 'flowtop');
+      var back = el('button', 'back', '‹ Spiel ' + n); back.onclick = function(){ if (confirm('Spiel abbrechen?')) go('#/spiele'); };
+      tp.appendChild(back); tp.appendChild(el('span', 'chip dark', np + ' / 15 NP'));
+      app.appendChild(tp);
+      var h = '<div class="segs" style="grid-template-columns:repeat(15,1fr)">';
+      for (var k = 0; k < 15; k++) h += '<div class="seg ' + (res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'cur' : '') + '"></div>';
+      app.appendChild(el('div', '', h + '</div>'));
+      var v = LV[lv(i)];
+      app.appendChild(el('div', 'stufe2', '<span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + v.color + ';margin-right:6px"></span>' + v.name + '</span><span>Aufgabe ' + (i + 1) + ' von 15</span>'));
+      var c = el('div', 'card anim'); app.appendChild(c);
+      var it = G.items[i];
+      if (it.k) c.appendChild(el('div', 'kind2', esc(it.k)));
+      var box = el('div'); box.style.cssText = 'display:flex;flex-direction:column;gap:12px'; c.appendChild(box);
+      U.task(it, box, function(ok){
+        res[i] = ok; if (ok) np++;
+        app.querySelector('.chip.dark').textContent = np + ' / 15 NP';
+        var last = i === 14;
+        var b = el('button', 'primary', last ? 'Ergebnis anzeigen' : 'Weiter');
+        b.onclick = function(){ if (last) result(); else { i++; show(); top(); } };
+        c.appendChild(b);
+        setTimeout(function(){ b.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 80);
+      });
+    }
+    function result(){
+      var s = U.get('quiz:' + n, null);
+      U.set('quiz:' + n, {best: Math.max(s ? s.best : 0, np), last: np});
+      app.innerHTML = '';
+      var c = el('div', 'card anim'); c.style.alignItems = 'center'; c.style.textAlign = 'center';
+      c.innerHTML = '<div class="kicker">Lernspiel ' + n + ' · ' + esc(title) + '</div>' + U.ring(170, 14, np / 15 * 100, U.npColor(np), '<b style="font-size:46px;color:' + U.npColor(np) + '">' + np + '</b><span class="small" style="font-weight:600">von 15 Notenpunkten</span>');
+      var bars = el('div'); bars.style.cssText = 'width:100%;display:flex;flex-direction:column;gap:8px;text-align:left';
+      LV.forEach(function(v, k){
+        var m = 0; for (var j = k * 5; j < k * 5 + 5; j++) if (res[j]) m++;
+        bars.appendChild(el('div', 'bar', '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink2)"><span>' + v.name + '</span><span>' + m + ' / 5</span></div><div class="track"><div class="fill" style="width:' + (m * 20) + '%;background:' + v.color + '"></div></div>'));
+      });
+      c.appendChild(bars);
+      var a = np < 10 ?
+        el('div', 'alert warn', '<b>Bitte zu Hause nacharbeiten!</b><p>Du hast weniger als 10 Notenpunkte. Arbeite den Stoff dieser Doppelstunde heute zu Hause nach, damit du nicht abgehängt wirst.</p><p><b>Das hilft dir:</b> ' + G.r + '</p>') :
+        el('div', 'alert good', '<b>' + (np === 15 ? '¡Perfecto! Volle Punktzahl.' : '¡Muy bien! Du bist sicher im Stoff.') + '</b><p>' + (np < 15 ? 'Schau dir die rot markierten Aufgaben noch einmal an, dann sitzt alles.' : 'Du kannst den Stoff dieser Doppelstunde frei anwenden.') + '</p>');
+      a.style.cssText = 'text-align:left;width:100%';
+      c.appendChild(a);
+      var tid = null; Object.keys(META).forEach(function(id){ if (META[id].games.indexOf(n) >= 0 && !tid) tid = id; });
+      if (tid){ var tl = el('button', 'secondary', 'Erklärung: ' + T(tid).name + ' ›'); tl.onclick = function(){ go('#/t/' + tid + '/1'); }; c.appendChild(tl); }
+      var again = el('button', 'primary blue', 'Noch einmal spielen'); again.onclick = function(){ game(n); };
+      var all = el('button', 'secondary', 'Alle Spiele'); all.onclick = function(){ go('#/spiele'); };
+      c.appendChild(again); c.appendChild(all);
+      app.appendChild(c); top();
+    }
+    start();
+  }
+
+  // ------------------------------------------------------------ Lernkarten
+  function known(id){ var c = U.get('cards', {}); return c[id] || []; }
+  function setKnown(id, arr){ var c = U.get('cards', {}); c[id] = arr; U.set('cards', c); }
+  function cardsHome(){
+    var all = 0, k = 0;
+    GROUPS.forEach(function(g){ g.decks.forEach(function(d){ all += d.cards.length; k += Math.min(known(d.id).length, d.cards.length); }); });
+    var pct = Math.round(k / all * 100), n = U.np(pct);
+    var h = el('div', 'card anim');
+    h.innerHTML = '<div class="kicker">Unidad 6 · Lernkarten</div><div style="display:flex;gap:16px;align-items:center">' +
+      U.ring(100, 11, pct, U.npColor(n), '<b style="font-size:22px">' + pct + ' %</b><span class="small" style="font-weight:700">' + k + ' / ' + all + '</span>') +
+      '<div style="display:flex;flex-direction:column;gap:6px"><h1 style="font-size:26px">Lernkarten</h1><p class="small">Karte antippen zum Umdrehen. Dann ehrlich entscheiden: „Kann ich“ oder „Noch nicht“. Was du noch nicht kannst, kommt wieder.</p></div></div>';
+    app.appendChild(h);
+    var gr = el('div', 'groups');
+    GROUPS.forEach(function(g){
+      var box = el('div', 'decks'); box.appendChild(el('div', 'kicker', g.name));
+      g.decks.forEach(function(d){
+        var kn = Math.min(known(d.id).length, d.cards.length), p = Math.round(kn / d.cards.length * 100);
+        var b = el('button', 'deck');
+        b.innerHTML = '<span class="ic">' + d.ic + '</span><span class="mid"><b>' + esc(d.name) + '</b><span class="bar"><span class="track" style="display:block"><span class="fill" style="display:block;width:' + p + '%;background:' + (p === 100 ? '#1E7A35' : '#0066CC') + '"></span></span></span></span><span class="cnt">' + kn + '/' + d.cards.length + '</span>';
+        b.onclick = function(){ go('#/k/' + d.id); };
+        box.appendChild(b);
+      });
+      gr.appendChild(box);
+    });
+    app.appendChild(gr);
+  }
+  function deck(d){
+    var rev = false, kn = known(d.id).slice();
+    var queue = U.shuffle(d.cards.map(function(_, i){ return i; }).filter(function(i){ return kn.indexOf(i) < 0; }));
+    if (!queue.length) queue = U.shuffle(d.cards.map(function(_, i){ return i; }));
+    function render(){
+      app.innerHTML = '';
+      var tp = el('div', 'flowtop');
+      var back = el('button', 'back', '‹ Alle Stapel'); back.onclick = function(){ go('#/karten'); };
+      tp.appendChild(back);
+      tp.appendChild(el('span', 'chip ' + (kn.length >= d.cards.length ? 'green' : ''), Math.min(kn.length, d.cards.length) + ' / ' + d.cards.length + ' gekonnt'));
+      app.appendChild(tp);
+      app.appendChild(el('h2', '', esc(d.name)));
+      if (d.dir){
+        var dir = el('div', 'dir');
+        var b1 = el('button', rev ? '' : 'on', 'Spanisch → Deutsch'), b2 = el('button', rev ? 'on' : '', 'Deutsch → Spanisch');
+        b1.onclick = function(){ rev = false; render(); }; b2.onclick = function(){ rev = true; render(); };
+        dir.appendChild(b1); dir.appendChild(b2); app.appendChild(dir);
+      }
+      if (!queue.length){
+        var c = el('div', 'card anim'); c.style.alignItems = 'center'; c.style.textAlign = 'center';
+        var all = kn.length >= d.cards.length;
+        c.innerHTML = '<div style="font-size:48px">' + (all ? '🎉' : '💪') + '</div><h2>' + (all ? '¡Perfecto! Alle Karten gekonnt.' : 'Runde geschafft!') + '</h2><p class="small">' + (all ? 'Wiederhole den Stapel in ein paar Tagen, damit er sitzt.' : 'Du kannst ' + kn.length + ' von ' + d.cards.length + ' Karten. Starte eine neue Runde mit den übrigen.') + '</p>';
+        var again = el('button', 'primary blue', all ? 'Alle Karten noch einmal' : 'Weiter üben');
+        again.onclick = function(){ queue = U.shuffle(d.cards.map(function(_, i){ return i; }).filter(function(i){ return all || kn.indexOf(i) < 0; })); render(); };
+        var reset = el('button', 'secondary', 'Stapel zurücksetzen');
+        reset.onclick = function(){ kn = []; setKnown(d.id, kn); queue = U.shuffle(d.cards.map(function(_, i){ return i; })); render(); };
+        c.appendChild(again); c.appendChild(reset); app.appendChild(c);
+        return;
+      }
+      var idx = queue[0], card = d.cards[idx];
+      var front = rev ? card.b : card.f, backS = rev ? card.f : card.b;
+      var fl = el('div', 'flip anim');
+      fl.innerHTML = '<div class="inner"><div class="face"><span class="lbl">' + (rev ? 'Deutsch' : (d.id.indexOf('g-') === 0 ? 'Frage' : 'Español')) + '</span><div class="big">' + front + '</div><span class="tap">Antippen zum Umdrehen</span></div>' +
+        '<div class="face back"><span class="lbl">' + (rev ? 'Español' : 'Antwort') + '</span><div class="big">' + backS + '</div>' + (card.n ? '<div class="note">' + card.n + '</div>' : '') + '</div></div>';
+      var btns = el('div', 'btns');
+      var no = el('button', 'no2', '↺ Noch nicht'), yes = el('button', 'yes2', '✓ Kann ich');
+      no.disabled = yes.disabled = true;
+      fl.onclick = function(){ fl.classList.toggle('on'); no.disabled = yes.disabled = false; if (fl.classList.contains('on') && (d.say || card.say)) U.speak(card.say || card.f); };
+      no.onclick = function(){ queue.shift(); queue.splice(Math.min(3, queue.length), 0, idx); render(); };
+      yes.onclick = function(){ queue.shift(); if (kn.indexOf(idx) < 0) kn.push(idx); setKnown(d.id, kn); render(); };
+      btns.appendChild(no); btns.appendChild(yes);
+      app.appendChild(fl); app.appendChild(btns);
+      var sp = el('div'); sp.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+      sp.appendChild(el('span', 'small', 'Noch ' + queue.length + ' Karte' + (queue.length === 1 ? '' : 'n') + ' in dieser Runde'));
+      if (d.id.indexOf('g-') !== 0){ var s = el('button', 'speak', '🔊 Anhören'); s.onclick = function(e){ e.stopPropagation(); U.speak(card.say || card.f); }; sp.appendChild(s); }
+      app.appendChild(sp);
+    }
+    render();
+  }
+
+  // ------------------------------------------------------------ Router
+  function tabs(h){
+    var on = /^(s\/|spiele)/.test(h) ? 1 : /^(k\/|karten)/.test(h) ? 2 : /^probe/.test(h) ? 3 : 0;
+    [].forEach.call(document.querySelectorAll('.tabs a'), function(a, k){ a.classList.toggle('on', k === on); });
+  }
+  function route(){
+    if (cleanup){ try { cleanup(); } catch(e){} cleanup = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    var h = location.hash.replace(/^#\/?/, ''), m;
+    tabs(h);
+    app.innerHTML = '';
+    top();
+    if ((m = h.match(/^t\/(\w+)\/alle/))){ var t0 = T(m[1]); if (t0) return allOnOne(t0); }
+    if ((m = h.match(/^t\/(\w+)(?:\/(\d+))?/))){ var t = T(m[1]); if (t) return flow(t, m[2] != null ? +m[2] : pos(t.id)); }
+    if (h === 'spiele') return gamesHome();
+    if ((m = h.match(/^s\/(\d+)/)) && GAMEDATA[+m[1]]) return game(+m[1]);
+    if (h === 'karten') return cardsHome();
+    if ((m = h.match(/^k\/([\w-]+)/))){ var d = deckById(m[1]); if (d) return deck(d); }
+    if (/^probe/.test(h)){ cleanup = PK_render(app, /loesung/.test(h) || /loesung/.test(location.search)); return; }
+    home();
+  }
+  window.__route = route;
+  window.addEventListener('hashchange', route);
+  if (/loesung/.test(location.search) && !location.hash) location.hash = '#/probe/loesung';
+  route();
+})();
+
+</script>
+</body>
+</html>
